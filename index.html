@@ -46,7 +46,7 @@ p{margin:0}.soft{color:var(--soft)}
     <p>Gira la bola disco, escucha la rola y contesta antes que se acabe el tiempo. Si le atinas, tachas una casilla. Gana la primera línea completa: fila, columna o diagonal.</p>
     <div class="acts">
       <button class="go" id="bNew">Crear una sala</button>
-      <div class="join" id="joinRow"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" aria-label="Código de la sala"><button id="bJoin">Entrar</button></div>
+      <label for="code" id="codeL" style="margin:6px 0 -4px">¿Ya hay una sala? Escribe su código</label><div class="join" id="joinRow"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" aria-label="Código de la sala"><button id="bJoin">Entrar</button></div>
       <button id="bDemo">Probar contra jugadores automáticos</button>
       <button id="bResume" hidden>Continuar la partida anterior</button>
     </div>
@@ -109,10 +109,16 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:p
 .board button.w{box-shadow:0 0 0 4px var(--dark)}
 .board.pick button:not(.can){opacity:.35}
 @keyframes pulse{to{transform:scale(1.08)}}
-.val{display:grid;gap:10px}.val>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
-.val b{font-size:18px;overflow-wrap:anywhere;display:block;line-height:1.2}
-.val button{padding:0 14px;min-width:58px;background:var(--up)}
-.val button[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+.val{display:grid;gap:10px}.val>div{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:18px;padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
+.val>div.yes{box-shadow:inset 0 0 0 2px var(--tit)}.val>div.nope{box-shadow:inset 0 0 0 2px var(--ano)}.val>div.nope>span:first-child{opacity:.6}
+.val b{font-size:19px;overflow-wrap:anywhere;display:block;line-height:1.2}.val small{font-size:14px;color:var(--soft)}
+.yn{display:flex;gap:10px;flex:none}.tal{text-align:right;flex:none}
+.yn button{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--k);box-shadow:inset 0 0 0 2.5px var(--k);transition:transform .15s}
+.yn .y{--k:var(--tit)}.yn .n{--k:var(--ano)}
+.yn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.yn button[aria-pressed=true]{background:var(--k);color:var(--dark);transform:scale(1.08)}
+.yn button:active{transform:scale(.92)}
+.share{display:grid;gap:8px;justify-items:center}.share b{overflow-wrap:anywhere}
 .yr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center}.yr label{margin:0}
 .ask.plain input{background:var(--bg);color:var(--ink);border-color:var(--up)}
 .ask a{color:inherit;font-weight:800}
@@ -371,7 +377,7 @@ function view(id){
     players:G.players.map(q=>({id:q.id,name:q.name,on:q.on,dj:q.id===G.dj,board:q.board,marks:q.marks,best:best(q),wins:q.wins,done:!!G.ans[q.id]?.done,say:shown?G.ans[q.id]?.v||'':'',ok:rev&&G.hits.includes(q.id),pend:G.pend.includes(q.id)})),
     song:rev?{t:G.song.t,a:G.song.a,y:G.song.y}:null,winners:ph==='bingo'?G.winners.map(x=>P(x).name):[]};
   if(ph==='reveal'&&!auto(G.cat)){const gs=groups();v.vote=gs.find(g=>g.vote)?{who:P(G.dj).name,what:G.ans[G.dj].v,n:tally(),mine:G.votes[id]}:null;
-    if(dj)v.groups=gs.map(g=>({k:g.k,v:G.cat==='sing'?P(g.ids[0]).name:g.v,names:g.ids.map(x=>P(x).name),vote:g.vote,val:G.val[g.k]}))}
+    if(dj)v.groups=gs.map(g=>({k:g.k,v:G.cat==='sing'?P(g.ids[0]).name:g.v,names:g.ids.map(x=>P(x).name),vote:g.vote,val:G.val[g.k]??null}))}
   if(ph==='play'&&G.audio==='none'){const s=G.song;v.clue=G.cat==='art'?`«${s.t}»`:G.cat==='tit'?`es de ${s.a} y salió en ${s.y}`:`«${s.t}», de ${s.a}`}
   if(ph==='play'&&G.audio==='manual'&&dj)v.peek=G.peek?{t:G.song.t,a:G.song.a}:true;
   if(p)v.me={id,name:p.name,dj:id===G.dj,board:p.board,marks:p.marks,done:!!G.ans[id]?.done,say:G.ans[id]?.v||'',ok:rev&&G.hits.includes(id),pend:G.pend.includes(id),can:G.pend.includes(id)?free(p):[],win:G.winners.includes(id),line:ph==='bingo'?LINES.filter(l=>l.filter(i=>p.marks.includes(i)).length>=G.opt.need).flat().filter(i=>p.marks.includes(i)):[],out:id===G.dj&&G.peek};
@@ -411,15 +417,16 @@ const how=v=>v.cat==='ref'?`Di si la canción salió antes o después de ${v.ref
 const pill=v=>`<span class="pill ${v.cat}">${title(v)}</span>`;
 function keepFocus(el,html){const f=document.activeElement,id=el.contains(f)&&f.id,val=id&&'value'in f?f.value:null,open=[...el.querySelectorAll('details[open]')].map(d=>d.id);
   el.innerHTML=html;open.forEach(i=>$(i)&&($(i).open=true));if(id&&$(id)){const n=$(id);if(val!=null&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true})}}
-function valHtml(v,pre){return `<div class="val">${v.groups.length?v.groups.map((g,i)=>`<div><span><b>${esc(g.v)}</b><small>${v.cat==='sing'?'¿La siguió bien?':esc(g.names.join(', '))}</small></span>${g.vote?`<span>Vota el grupo</span><b>${v.vote.n[0]} a ${v.vote.n[1]}</b>`:`<button id="${pre}y${i}" data-val="1" data-k="${esc(g.k)}" aria-pressed="${g.val===true}" aria-label="Vale: ${esc(g.v)}">Vale</button><button id="${pre}n${i}" data-val="0" data-k="${esc(g.k)}" aria-pressed="${g.val===false}" aria-label="No vale: ${esc(g.v)}">No</button>`}</div>`).join(''):'<p>Nadie contestó.</p>'}</div>`}
+const OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19.2 7.4"/></svg>',NO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></svg>';
+function valHtml(v,pre){return `<div class="val">${v.groups.length?v.groups.map((g,i)=>`<div class="${g.val===true?'yes':g.val===false?'nope':''}"><span><b>${esc(g.v)}</b><small>${v.cat==='sing'?'¿La siguió bien?':esc(g.names.join(', '))}</small></span>${g.vote?`<span class="tal"><small>Vota el grupo</small><b>${v.vote.n[0]} a ${v.vote.n[1]}</b></span>`:`<span class="yn"><button class="y" id="${pre}y${i}" data-val="1" data-k="${esc(g.k)}" aria-pressed="${g.val===true}" aria-label="Vale: ${esc(g.v)}">${OK}</button><button class="n" id="${pre}n${i}" data-val="0" data-k="${esc(g.k)}" aria-pressed="${g.val===false}" aria-label="No vale: ${esc(g.v)}">${NO}</button></span>`}</div>`).join(''):'<p>Nadie contestó.</p>'}</div>`}
 const forceHtml=(v,pre)=>v.demo?`<div style="text-align:left"><label for="${pre}force">Reto que quieres probar</label><select id="${pre}force" data-force><option value="">Al azar</option>${[...KEYS,'sing'].map(k=>`<option value="${k}" ${v.force===k?'selected':''}>${CATS[k].n}</option>`).join('')}</select></div>`:'';
 function djHtml(v,pre){
   const b=(a,t,x='')=>`<button class="go" id="${pre}${a}" data-dj="${a}" ${x}>${t}</button>`;
   if(v.phase==='ready')return forceHtml(v,pre)+b('spin',v.busy?'Buscando canción…':'Girar la bola',v.busy?'disabled':'');
   if(v.phase==='play')return (v.peek?(v.peek===true?`<button id="${pre}peek" data-dj="peek">Ver qué canción poner</button><p class="soft">No hay audio automático: el DJ la pone en Spotify y no contesta esta ronda.</p>`:`<p><b>${esc(v.peek.t)}</b>, de ${esc(v.peek.a)}. <a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(v.peek.t+' '+v.peek.a)}">Abrir en Spotify</a></p>`):'')+`<button id="${pre}close" data-dj="close">Cerrar respuestas ya</button>`;
   if(v.phase==='answers')return b('reveal','Revelar la canción');
-  if(v.phase==='reveal'){const miss=v.groups?v.groups.filter(g=>!g.vote&&g.val===undefined).length:0;
-    return (v.groups?valHtml(v,pre):'')+`<div class="yr"><label for="${pre}yr">Año de la canción (corrígelo si está mal)</label><input id="${pre}yr" type="number" inputmode="numeric" data-year value="${v.song.y}"></div>`+b('ok',miss?`Faltan ${miss} por validar`:'Confirmar aciertos',miss?'disabled':'')}
+  if(v.phase==='reveal'){const miss=v.groups?v.groups.filter(g=>!g.vote&&g.val==null).length:0;
+    return (v.groups?valHtml(v,pre):'')+(auto(v.cat)?`<div class="yr"><label for="${pre}yr">Año de la canción (corrígelo si está mal)</label><input id="${pre}yr" type="number" inputmode="numeric" data-year value="${v.song.y}"></div>`:'')+b('ok',miss?`${miss===1?'Falta 1':'Faltan '+miss} por validar`:'Confirmar aciertos',miss?'disabled':'')}
   if(v.phase==='mark')return b('next','Siguiente ronda');
   if(v.phase==='bingo')return b('again','Jugar otra con tableros nuevos');
   return '';
@@ -450,7 +457,7 @@ function drawTv(v){
 function drawLobby(el,v){
   const o=G.opt,url=location.origin+location.pathname+'#'+v.code,sel=(id,val,a)=>`<select id="${id}">${a.map(([x,t])=>`<option value="${x}" ${String(x)===String(val)?'selected':''}>${t}</option>`).join('')}</select>`;
   keepFocus(el,`${v.net?`<p class="warn">${esc(v.net)}</p>`:''}<div class="tvgrid"><div class="lobby" style="text-align:center">
-  ${v.demo?'<h2 style="font-size:44px">Demo</h2><p>Tú eres DJ y también juegas.</p>'+forceHtml(v,'lob'):`<p>Escanea para entrar</p><div class="qr">${qrSvg(url)}</div><div class="big code">${v.code}</div><p class="soft">Todos en el mismo wifi de preferencia. Quien entre primero es DJ.</p>`}
+  ${v.demo?'<h2 style="font-size:44px">Demo</h2><p>Tú eres DJ y también juegas.</p>'+forceHtml(v,'lob'):`<p>Escanea para entrar</p><div class="qr">${qrSvg(url)}</div><div class="big code">${v.code}</div><div class="share"><p>¿Sin cámara? Entra a <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b> y escribe el código.</p><button id="copy" data-url="${esc(url)}">Copiar enlace de la sala</button></div><p class="soft">Todos en el mismo wifi de preferencia. Quien entre primero es DJ.</p>`}
   <button class="go" id="start" ${v.players.length&&!v.busy?'':'disabled'}>${v.busy?'Buscando canción…':v.players.length?`Empezar con ${v.players.length}`:'Esperando jugadores…'}</button></div>
   <div style="display:grid;gap:16px"><div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}">${mini(p)}<div><strong>${esc(p.name)}</strong><small>${p.dj?'DJ':''}</small>${v.demo?'':`<div class="mini2">${p.dj?'':`<button data-mkdj="${esc(p.id)}">Hacer DJ</button>`}<button data-kick="${esc(p.id)}">Sacar</button></div>`}</div></div>`).join('')}</div>
   <div class="set"><div class="two"><div><label for="oLang">Canciones</label>${sel('oLang',o.lang,[['todas','Todas'],['e','En español'],['i','En inglés']])}</div><div><label for="oFrom">Desde</label>${sel('oFrom',o.from,DECS.map(d=>[d,d]))}</div>
@@ -527,6 +534,7 @@ $('game').addEventListener('click',e=>{
   if(d.a!=null){draft=d.a;send({t:'ans',v:draft,done:true});b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   if(d.cell!=null)send({t:'mark',i:+d.cell});
   if(d.vote!=null)send({t:'vote',v:d.vote==='1'});
+  if(b.id==='copy'){const t=x=>{b.textContent=x;setTimeout(()=>{if(b.isConnected)b.textContent='Copiar enlace de la sala'},2500)};(navigator.clipboard?.writeText(d.url)||Promise.reject()).then(()=>t('¡Copiado! Pégalo en WhatsApp'),()=>t('No se pudo copiar'))}
   if(b.id==='start'){unlock();awake();spin()}
   if(b.id==='unmute'){G.mute=false;player.play().catch(()=>{});push()}
   if(d.mkdj){G.dj=d.mkdj;push()}
@@ -550,7 +558,7 @@ $('bDemo').onclick=()=>nameForm('',n=>{unlock();G=newGame('DEMO',true);G.opt.nee
 const join=c=>{c=c.toUpperCase();if(!/^[A-Z]{4}$/.test(c))return note('El código tiene 4 letras.');if(!HOSTED||typeof Peer==='undefined')return note('Para entrar a una sala, abre el juego en su propia dirección web.');nameForm(c,n=>joinRoom(c,n))};
 $('bJoin').onclick=()=>join($('code').value.trim());$('code').onkeydown=e=>{if(e.key==='Enter')$('bJoin').click()};
 function note(t){$('note').hidden=false;$('note').textContent=t}
-if(!HOSTED){$('joinRow').hidden=$('bNew').hidden=true;$('bDemo').className='go';note('Esta es la demo: sin música y con pistas escritas. Con el juego publicado en su propia dirección se activan las salas y el audio.')}
+if(!HOSTED){$('codeL').hidden=$('joinRow').hidden=$('bNew').hidden=true;$('bDemo').className='go';note('Esta es la demo: sin música y con pistas escritas. Con el juego publicado en su propia dirección se activan las salas y el audio.')}
 new Ball($('homeBall'));
 const saved=HOSTED&&store.get('game');
 if(saved&&Date.now()-saved.at<6*36e5&&saved.players.length){$('bResume').hidden=false;$('bResume').onclick=()=>{unlock();awake();G=saved;G.players.forEach(p=>p.on=false);if(['spin','call','play','answers','reveal'].includes(G.phase)){G.phase='ready'}ahead=null;hostStart()}}
