@@ -105,6 +105,13 @@ button.ghost,.ask:not(.plain) button.ghost{background:transparent;color:inherit;
 .sug{display:grid;gap:6px;max-height:min(300px,40vh);overflow-y:auto;overscroll-behavior:contain;padding:2px;align-content:start}
 .ask .sug button{background:#ffffff8c;color:var(--dark);text-align:left;min-height:46px;padding:8px 14px;font-weight:600;border-radius:12px}
 .ask .sug button[aria-selected=true]{background:var(--dark);color:#fff}
+.gens{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ask.plain .gens button{min-height:50px;padding:6px 10px;font-size:15px;font-weight:600;line-height:1.15;box-shadow:inset 0 0 0 1px #4a4a52}.ask.plain .gens button[aria-pressed=true]{background:var(--ink);color:var(--dark);font-weight:800}
+.got{display:flex;gap:14px;align-items:center}.got b{flex:none;font:400 34px Shrikhand,serif}
+.lb{display:grid;gap:8px}.lb h3{margin:0 0 4px;font:400 28px Shrikhand,serif}
+.row{display:grid;grid-template-columns:1.6em 46px minmax(0,1fr) auto 4.2em;gap:14px;align-items:center;background:var(--deep);border-radius:14px;padding:9px 16px;min-height:66px}
+.row.ok{background:var(--c);color:var(--dark)}.row.off{opacity:.45}.row strong{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.row small{font-size:14px;color:var(--soft)}.row.ok small{color:#26262a}
+.row.ok .mini{background:#000;padding:4px;border-radius:6px}.pos{font:400 26px Shrikhand,serif}.gain{font-weight:800;font-size:18px}.pts{font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.row{grid-template-columns:1.2em 38px minmax(0,1fr) auto;gap:10px;padding:8px 12px}.row .gain{display:none}}
 .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.opts.o2{grid-template-columns:1fr 1fr}
 .opts button{padding:8px 4px}.ask .opts button[aria-pressed=true]{background:#fff;color:var(--dark);box-shadow:0 0 0 3px var(--dark)}
 .board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--deep);padding:10px;border-radius:20px}
@@ -138,76 +145,259 @@ button.ghost,.ask:not(.plain) button.ghost{background:transparent;color:inherit;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
-/* CANCIONES: título | artista | año | idioma (e = español, i = inglés).
-   El año es el del lanzamiento original. Puedes agregar más aquí o desde la sala. */
-const SONGS = `La bamba|Ritchie Valens|1958|e
-La chica ye ye|Concha Velasco|1965|e
-El triste|José José|1970|e
-Querida|Juan Gabriel|1984|e
-Devuélveme a mi chica|Hombres G|1985|e
-Ahora te puedes marchar|Luis Miguel|1987|e
-Rayando el sol|Maná|1990|e
-De música ligera|Soda Stereo|1990|e
-La célula que explota|Caifanes|1990|e
-Oye mi amor|Maná|1992|e
-Como la flor|Selena|1992|e
-Macarena|Los del Río|1993|e
-Amor prohibido|Selena|1994|e
-Afuera|Caifanes|1994|e
-La ingrata|Café Tacvba|1994|e
-Lamento boliviano|Enanitos Verdes|1994|e
-La Chona|Los Tucanes de Tijuana|1995|e
-Cómo te voy a olvidar|Los Ángeles Azules|1996|e
-Gimme tha power|Molotov|1997|e
-Livin' la vida loca|Ricky Martin|1999|e
-Suerte|Shakira|2001|e
-A Dios le pido|Juanes|2002|e
-Obsesión|Aventura|2002|e
-Eres|Café Tacvba|2003|e
-Frijolero|Molotov|2003|e
-Gasolina|Daddy Yankee|2004|e
-Rebelde|RBD|2004|e
-Limón y sal|Julieta Venegas|2006|e
-Danza kuduro|Don Omar|2010|e
-Nunca es suficiente|Natalia Lafourcade|2015|e
-Despacito|Luis Fonsi|2017|e
-Tití me preguntó|Bad Bunny|2022|e
-Ella baila sola|Eslabon Armado y Peso Pluma|2023|e
-La bebé (remix)|Yng Lvcas y Peso Pluma|2023|e
-TQG|Karol G y Shakira|2023|e
-Monaco|Bad Bunny|2023|e
-Si antes te hubiera conocido|Karol G|2024|e
-DtMF|Bad Bunny|2025|e
-Hound dog|Elvis Presley|1956|i
-Twist and shout|The Beatles|1963|i
-(I can't get no) Satisfaction|The Rolling Stones|1965|i
-Bohemian rhapsody|Queen|1975|i
-Dancing queen|ABBA|1976|i
-Stayin' alive|Bee Gees|1977|i
-I will survive|Gloria Gaynor|1978|i
-Billie Jean|Michael Jackson|1982|i
-Girls just want to have fun|Cyndi Lauper|1983|i
-Sweet child o' mine|Guns N' Roses|1987|i
-Like a prayer|Madonna|1989|i
-Smells like teen spirit|Nirvana|1991|i
-Wannabe|Spice Girls|1996|i
-...Baby one more time|Britney Spears|1998|i
-In the end|Linkin Park|2000|i
-Crazy in love|Beyoncé|2003|i
-Mr. Brightside|The Killers|2003|i
-Poker face|Lady Gaga|2008|i
-Rolling in the deep|Adele|2010|i
-Get lucky|Daft Punk|2013|i
-Uptown funk|Mark Ronson y Bruno Mars|2014|i
-Shape of you|Ed Sheeran|2017|i
-Blinding lights|The Weeknd|2019|i
-As it was|Harry Styles|2022|i
-Flowers|Miley Cyrus|2023|i
-Espresso|Sabrina Carpenter|2024|i
-Birds of a feather|Billie Eilish|2024|i
-APT.|ROSÉ y Bruno Mars|2024|i
-Golden|HUNTR/X|2025|i`;
-
+/* CANCIONES: título | artista | año de lanzamiento original.
+   Cada bloque empieza con #género|idioma (e = español, i = inglés). */
+const GENRES={rk:'Rock en español',pl:'Pop latino',rg:'Reguetón y urbano',rm:'Regional mexicano',cs:'Cumbia, salsa y bachata',ba:'Baladas y clásicos',pi:'Pop en inglés',ri:'Rock en inglés'};
+const SONGS = `#rk|e
+De música ligera|Soda Stereo|1990
+Persiana americana|Soda Stereo|1986
+Cuando pase el temblor|Soda Stereo|1985
+La célula que explota|Caifanes|1990
+Afuera|Caifanes|1994
+No dejes que...|Caifanes|1992
+Viento|Caifanes|1988
+Rayando el sol|Maná|1990
+Oye mi amor|Maná|1992
+De pies a cabeza|Maná|1992
+Clavado en un bar|Maná|1997
+En el muelle de San Blas|Maná|1997
+La ingrata|Café Tacvba|1994
+Las flores|Café Tacvba|1994
+Chilanga banda|Café Tacvba|1996
+Eres|Café Tacvba|2003
+Lamento boliviano|Enanitos Verdes|1994
+Gimme tha power|Molotov|1997
+Frijolero|Molotov|2003
+Devuélveme a mi chica|Hombres G|1985
+Marta tiene un marcapasos|Hombres G|1986
+Matador|Los Fabulosos Cadillacs|1993
+Kumbala|Maldita Vecindad|1991
+Pachuco|Maldita Vecindad|1991
+Flaca|Andrés Calamaro|1997
+La flaca|Jarabe de Palo|1996
+Entre dos tierras|Héroes del Silencio|1990
+Soñé|Zoé|2006
+Labios rotos|Zoé|2011
+Fuentes de Ortiz|Ed Maverick|2018
+#pl|e
+Estoy aquí|Shakira|1995
+Ojos así|Shakira|1998
+Suerte|Shakira|2001
+Livin' la vida loca|Ricky Martin|1999
+Macarena|Los del Río|1993
+A Dios le pido|Juanes|2002
+Fotografía|Juanes|2002
+La camisa negra|Juanes|2004
+Rebelde|RBD|2004
+Sálvame|RBD|2004
+Andar conmigo|Julieta Venegas|2003
+Limón y sal|Julieta Venegas|2006
+Me voy|Julieta Venegas|2006
+Todo cambió|Camila|2006
+La playa|La Oreja de Van Gogh|2000
+Rosas|La Oreja de Van Gogh|2003
+¡Corre!|Jesse & Joy|2011
+Entra en mi vida|Sin Bandera|2001
+Aserejé|Las Ketchup|2002
+Pelo suelto|Gloria Trevi|1991
+Todos me miran|Gloria Trevi|2006
+Bailando|Enrique Iglesias|2014
+Nunca es suficiente|Natalia Lafourcade|2015
+Hasta la raíz|Natalia Lafourcade|2015
+La bicicleta|Carlos Vives y Shakira|2016
+Robarte un beso|Carlos Vives y Sebastián Yatra|2017
+Despacito|Luis Fonsi|2017
+Tacones rojos|Sebastián Yatra|2021
+#rg|e
+Dile|Don Omar|2003
+Danza kuduro|Don Omar|2010
+Gasolina|Daddy Yankee|2004
+Lo que pasó, pasó|Daddy Yankee|2004
+Rompe|Daddy Yankee|2005
+Rakata|Wisin & Yandel|2005
+Atrévete-te-te|Calle 13|2005
+Ay vamos|J Balvin|2014
+Ginza|J Balvin|2015
+Mi gente|J Balvin|2017
+Reggaetón lento|CNCO|2016
+Felices los 4|Maluma|2017
+Hawái|Maluma|2020
+Taki taki|DJ Snake|2018
+Callaíta|Bad Bunny|2019
+Dákiti|Bad Bunny|2020
+Yonaguni|Bad Bunny|2021
+Tití me preguntó|Bad Bunny|2022
+Me porto bonito|Bad Bunny|2022
+Tusa|Karol G|2019
+Bichota|Karol G|2020
+Provenza|Karol G|2022
+TQG|Karol G y Shakira|2023
+Si antes te hubiera conocido|Karol G|2024
+Todo de ti|Rauw Alejandro|2021
+Pepas|Farruko|2021
+La bebé (remix)|Yng Lvcas y Peso Pluma|2023
+#rm|e
+El rey|José Alfredo Jiménez|1971
+Volver, volver|Vicente Fernández|1972
+Por tu maldito amor|Vicente Fernández|1989
+La puerta negra|Los Tigres del Norte|1986
+Jefe de jefes|Los Tigres del Norte|1997
+La Chona|Los Tucanes de Tijuana|1995
+Secreto de amor|Joan Sebastian|2000
+Hermosa experiencia|Banda MS|2014
+Te metiste|Ariel Camacho|2015
+Adiós amor|Christian Nodal|2017
+De los besos que te di|Christian Nodal|2019
+Botella tras botella|Gera MX y Christian Nodal|2021
+Ya no somos ni seremos|Christian Nodal|2022
+No se va|Grupo Frontera|2022
+Que vuelvas|Carin León y Grupo Frontera|2022
+Primera cita|Carin León|2022
+Bebe dame|Fuerza Regida y Grupo Frontera|2022
+Ch y la pizza|Fuerza Regida y Natanael Cano|2022
+Un x100to|Grupo Frontera y Bad Bunny|2023
+Ella baila sola|Eslabon Armado y Peso Pluma|2023
+PRC|Peso Pluma y Natanael Cano|2023
+Lady Gaga|Peso Pluma|2023
+Sabor fresa|Fuerza Regida|2023
+La diabla|Xavi|2023
+Tu boda|Óscar Maydon y Fuerza Regida|2024
+Madonna|Natanael Cano y Óscar Maydon|2024
+#cs|e
+Periódico de ayer|Héctor Lavoe|1976
+El cantante|Héctor Lavoe|1978
+Pedro Navaja|Rubén Blades|1978
+Conga|Miami Sound Machine|1985
+Ojalá que llueva café|Juan Luis Guerra|1989
+Burbujas de amor|Juan Luis Guerra|1990
+La bilirrubina|Juan Luis Guerra|1990
+Baila esta cumbia|Selena|1990
+Como la flor|Selena|1992
+Bidi bidi bom bom|Selena|1994
+Amor prohibido|Selena|1994
+La gota fría|Carlos Vives|1993
+La tierra del olvido|Carlos Vives|1995
+Idilio|Willie Colón|1993
+Cómo te voy a olvidar|Los Ángeles Azules|1996
+La vida es un carnaval|Celia Cruz|1998
+La negra tiene tumbao|Celia Cruz|2001
+Suavemente|Elvis Crespo|1998
+Obsesión|Aventura|2002
+Ella y yo|Aventura|2005
+Valió la pena|Marc Anthony|2004
+Vivir mi vida|Marc Anthony|2013
+Yo no sé mañana|Luis Enrique|2009
+Corazón sin cara|Prince Royce|2010
+Darte un beso|Prince Royce|2013
+Propuesta indecente|Romeo Santos|2013
+Eres mía|Romeo Santos|2014
+#ba|e
+La bamba|Ritchie Valens|1958
+La chica ye ye|Concha Velasco|1965
+El triste|José José|1970
+La nave del olvido|José José|1970
+Gavilán o paloma|José José|1977
+Lo pasado, pasado|José José|1978
+No tengo dinero|Juan Gabriel|1971
+Se me olvidó otra vez|Juan Gabriel|1975
+El Noa Noa|Juan Gabriel|1980
+Querida|Juan Gabriel|1984
+Hasta que te conocí|Juan Gabriel|1986
+Un beso y una flor|Nino Bravo|1972
+Libre|Nino Bravo|1972
+Eres tú|Mocedades|1973
+Por qué te vas|Jeanette|1974
+Vivir así es morir de amor|Camilo Sesto|1978
+La maldita primavera|Yuri|1981
+Yo no te pido la luna|Daniela Romo|1984
+Amante bandido|Miguel Bosé|1984
+Tú y yo somos uno mismo|Timbiriche|1984
+Con todos menos conmigo|Timbiriche|1987
+Cómo te va mi amor|Pandora|1985
+Tu cárcel|Los Bukis|1987
+Ahora te puedes marchar|Luis Miguel|1987
+Cuando calienta el sol|Luis Miguel|1987
+La incondicional|Luis Miguel|1988
+Suave|Luis Miguel|1993
+Te amo|Franco de Vita|1988
+Hacer el amor con otro|Alejandra Guzmán|1991
+#pi|i
+Dancing queen|ABBA|1976
+Stayin' alive|Bee Gees|1977
+I will survive|Gloria Gaynor|1978
+Billie Jean|Michael Jackson|1982
+Girls just want to have fun|Cyndi Lauper|1983
+Material girl|Madonna|1984
+Like a prayer|Madonna|1989
+Take on me|a-ha|1985
+I wanna dance with somebody|Whitney Houston|1987
+Wannabe|Spice Girls|1996
+...Baby one more time|Britney Spears|1998
+Oops!... I did it again|Britney Spears|2000
+Toxic|Britney Spears|2003
+I want it that way|Backstreet Boys|1999
+Crazy in love|Beyoncé|2003
+Umbrella|Rihanna|2007
+Poker face|Lady Gaga|2008
+Bad romance|Lady Gaga|2009
+Firework|Katy Perry|2010
+Rolling in the deep|Adele|2010
+Party rock anthem|LMFAO|2011
+Get lucky|Daft Punk|2013
+Uptown funk|Mark Ronson y Bruno Mars|2014
+Shake it off|Taylor Swift|2014
+Sorry|Justin Bieber|2015
+Shape of you|Ed Sheeran|2017
+Thank u, next|Ariana Grande|2018
+Bad guy|Billie Eilish|2019
+Blinding lights|The Weeknd|2019
+Levitating|Dua Lipa|2020
+As it was|Harry Styles|2022
+Flowers|Miley Cyrus|2023
+Espresso|Sabrina Carpenter|2024
+Birds of a feather|Billie Eilish|2024
+Good luck, babe!|Chappell Roan|2024
+APT.|ROSÉ y Bruno Mars|2024
+Golden|HUNTR/X|2025
+#ri|i
+Hound dog|Elvis Presley|1956
+Twist and shout|The Beatles|1963
+Hey Jude|The Beatles|1968
+Let it be|The Beatles|1970
+(I can't get no) Satisfaction|The Rolling Stones|1965
+Stairway to heaven|Led Zeppelin|1971
+Bohemian rhapsody|Queen|1975
+We will rock you|Queen|1977
+Don't stop me now|Queen|1978
+Hotel California|Eagles|1976
+Another brick in the wall|Pink Floyd|1979
+I was made for lovin' you|KISS|1979
+Highway to hell|AC/DC|1979
+Back in black|AC/DC|1980
+Every breath you take|The Police|1983
+Livin' on a prayer|Bon Jovi|1986
+With or without you|U2|1987
+Sweet child o' mine|Guns N' Roses|1987
+Smells like teen spirit|Nirvana|1991
+Enter sandman|Metallica|1991
+Losing my religion|R.E.M.|1991
+Creep|Radiohead|1992
+Zombie|The Cranberries|1994
+Basket case|Green Day|1994
+Boulevard of broken dreams|Green Day|2004
+Wonderwall|Oasis|1995
+Don't speak|No Doubt|1995
+All the small things|blink-182|1999
+Californication|Red Hot Chili Peppers|1999
+Yellow|Coldplay|2000
+Viva la vida|Coldplay|2008
+In the end|Linkin Park|2000
+Mr. Brightside|The Killers|2003
+Seven nation army|The White Stripes|2003
+Use somebody|Kings of Leon|2008
+Radioactive|Imagine Dragons|2012
+Do I wanna know?|Arctic Monkeys|2013
+Stressed out|Twenty One Pilots|2015`;
 const CATS = {
   dec:{n:'Década',ti:'Adivina la década',how:'Elige en qué década salió esta canción.',hex:'#ffc93c'},
   ano:{n:'Año',ti:'Adivina el año',how:'Escribe en qué año salió. Se vale fallar por 2.',hex:'#ff6f91'},
@@ -224,7 +414,8 @@ const rnd = n => Math.floor(Math.random()*n), pick = a => a[rnd(a.length)];
 const shuf = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const store = {get(k){try{return JSON.parse(localStorage.getItem('rb_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('rb_'+k,JSON.stringify(v))}catch{}}};
 const uid = () => Math.random().toString(36).slice(2,10);
-const parseSongs = t => t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&p[1]&&/^(19|20)\d\d$/.test(p[2])).map(p=>({t:p[0],a:p[1],y:+p[2],l:p[3]||'x'}));
+const parseSongs = t => t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&p[1]&&/^(19|20)\d\d$/.test(p[2])).map(p=>({t:p[0],a:p[1],y:+p[2],l:'x',g:'x'}));
+let curG=[];const CATALOG=SONGS.split('\n').flatMap(l=>{if(l[0]==='#'){curG=l.slice(1).split('|');return[]}return parseSongs(l).map(x=>({...x,g:curG[0],l:curG[1]}))});
 const HOSTED = location.protocol.startsWith('http') && !window.claude && !/claude/.test(location.hostname);
 const PREFIX = 'rolabingo-v1-';
 const peerOpts = () => window.RB_PEER||{};
@@ -287,7 +478,7 @@ let G=null, conns={}, tick=null;
 /* Cada fila, columna y diagonal lleva los cinco colores una sola vez */
 const makeBoard=()=>{const k=shuf(KEYS),m=2+rnd(2),h=shuf([[0,4],[1,3]]).map(x=>rnd(2)?x:[x[1],x[0]]),o=[h[0][0],h[1][0],2,h[1][1],h[0][1]];return o.flatMap(a=>o.map(b=>k[(a+m*b)%5]))};
 const newBoard=()=>{let b,t=0;do b=makeBoard();while(++t<200&&G?.players.some(p=>p.board.join()===b.join()));return b};
-const newPlayer=(id,name,bot)=>({id,name,bot:!!bot,board:newBoard(),marks:[],on:true,seen:Date.now(),wins:0});
+const newPlayer=(id,name,bot)=>({id,name,bot:!!bot,board:newBoard(),marks:[],on:true,seen:Date.now(),wins:0,pts:0,streak:0,gain:0,gen:bot?shuf(Object.keys(GENRES)).slice(0,2):[]});
 function newGame(code,demo){
   return {code,demo,phase:'lobby',round:0,players:[],dj:null,cat:null,song:null,refY:0,ans:{},val:{},votes:{},hits:[],pend:[],winners:[],
     opt:Object.assign({secs:25,need:5,lang:'todas',from:1950,sing:true,extra:''},store.get('opt')||{}),used:store.get('used')||[],audio:HOSTED?'preview':'none',fails:0}
@@ -296,13 +487,29 @@ const P=id=>G.players.find(p=>p.id===id);
 const online=()=>G.players.filter(p=>p.on);
 const LINES=[0,1,2,3,4].flatMap(i=>[[0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i)]).concat([[0,6,12,18,24],[4,8,12,16,20]]);
 const best=p=>Math.max(...LINES.map(l=>l.filter(i=>p.marks.includes(i)).length));
-function pool(){const o=G.opt;return [...parseSongs(SONGS),...parseSongs(o.extra)].filter(s=>(o.lang==='todas'||s.l===o.lang||s.l==='x')&&s.y>=o.from)}
-function takeSong(){let all=pool();if(!all.length)all=parseSongs(SONGS);const k=s=>norm(s.t+s.a);let left=all.filter(s=>!G.used.includes(k(s)));if(!left.length){G.used=[];left=all}
-  const s={...pick(left)};G.used.push(k(s));store.set('used',G.used);return s}
+function pool(){const o=G.opt;return [...CATALOG,...parseSongs(o.extra)].filter(s=>(o.lang==='todas'||s.l===o.lang||s.l==='x')&&s.y>=o.from)}
+/* Música pareja: cada vuelta le toca una canción a cada jugador, alternando sus géneros.
+   Quien no eligió recibe un género al azar; las canciones agregadas cuentan como un turno más. */
+function nextGen(){
+  const has=new Set(pool().map(s=>s.g)),all=Object.keys(GENRES).filter(g=>has.has(g));
+  G.turns=(G.turns||[]).filter(id=>id==='x'?has.has('x'):P(id)?.on);
+  if(!G.turns.length){G.turns=shuf(online().map(p=>p.id));if(has.has('x'))G.turns.splice(rnd(G.turns.length+1),0,'x')}
+  const id=G.turns.shift();if(id==='x')return 'x';
+  const p=P(id),mine=(p?.gen||[]).filter(g=>has.has(g));if(!mine.length)return pick(all.length?all:['x']);
+  p.gi=(p.gi??rnd(2))+1;return mine[p.gi%mine.length];
+}
+function takeSong(gen){
+  const k=s=>norm(s.t+s.a),lead=s=>norm(s.a.split(/ y | & /)[0]);let all=pool();if(!all.length)all=CATALOG;
+  const mine=all.filter(s=>s.g===gen);if(mine.length)all=mine;
+  let left=all.filter(s=>!G.used.includes(k(s)));if(!left.length){const ks=new Set(all.map(k));G.used=G.used.filter(x=>!ks.has(x));left=all}
+  G.recent??=[];for(const f of [s=>!G.recent.some(x=>x.a===lead(s)),s=>G.recent.at(-1)?.d!==Math.floor(s.y/10)]){const x=left.filter(f);if(x.length)left=x}
+  const s={...pick(left)};G.recent=[...G.recent,{a:lead(s),d:Math.floor(s.y/10)}].slice(-5);
+  G.used.push(k(s));store.set('used',G.used);return s;
+}
 async function nextSong(){
-  if(G.audio!=='preview')return takeSong();
-  for(let i=0;i<6;i++){const s=takeSong();try{s.url=await findPreview(s);if(s.url){G.fails=0;return s}}catch{if(++G.fails>=3){G.audio='manual';return s}}}
-  G.audio='manual';return takeSong();
+  const g=nextGen();if(G.audio!=='preview')return takeSong(g);
+  for(let i=0;i<6;i++){const s=takeSong(g);try{s.url=await findPreview(s);if(s.url){G.fails=0;return s}}catch{if(++G.fails>=3){G.audio='manual';return s}}}
+  G.audio='manual';return takeSong(g);
 }
 /* Sorteo parejo: los cinco colores salen una vez cada cinco giros, en orden al azar y sin repetir seguido.
    «¡A cantar!» entra una vez cada diez giros. */
@@ -326,7 +533,7 @@ function play(){
   G.phase='play';G.end=Date.now()+G.opt.secs*1000;
   if(G.song.url){player.src=G.song.url;player.loop=true;player.play().catch(()=>{G.mute=true;push()})}
   push();if(G.audio==='preview')ahead=nextSong();
-  G.players.filter(p=>p.bot).forEach(p=>T(()=>{if(G.phase==='play'){G.ans[p.id]={v:botAnswer(),done:true};allDone();push()}},1500+rnd(7000)));
+  G.players.filter(p=>p.bot).forEach(p=>T(()=>{if(G.phase==='play'){G.ans[p.id]={v:botAnswer(),done:true,at:Date.now()};allDone();push()}},1500+rnd(7000)));
 }
 function allDone(){const w=online().filter(p=>!(p.id===G.dj&&G.peek));if(w.length&&w.every(p=>G.ans[p.id]?.done))T(close,500)}
 function close(){if(G.phase!=='play')return;G.phase='answers';if(G.cat==='sing')player.pause();push()}
@@ -345,9 +552,18 @@ function reveal(){
   if(G.phase!=='answers')return;G.phase='reveal';judge();score();push();
   if(!auto(G.cat)&&groups().some(g=>g.vote))G.players.filter(p=>p.bot).forEach(p=>T(()=>{if(G.phase==='reveal'){G.votes[p.id]=rnd(3)>0;score();push()}},900+rnd(2500)));
 }
+/* Puntos: 500 por acertar, hasta 500 más por rapidez y 100 extra por cada acierto seguido (tope 500) */
+const table=()=>[...G.players].sort((a,b)=>(b.pts||0)-(a.pts||0)).map(p=>p.id);
+function award(){
+  table().forEach((id,i)=>P(id).was=i);
+  for(const p of G.players){if(p.id===G.dj&&G.peek){p.gain=0;continue}
+    if(!G.hits.includes(p.id)){p.gain=0;p.streak=0;continue}
+    p.streak=(p.streak||0)+1;const f=Math.min(1,Math.max(0,(G.end-(G.ans[p.id].at||G.end))/(G.opt.secs*1000)));
+    p.gain=(G.cat==='sing'?1000:Math.round((500+500*f)/10)*10)+Math.min(5,p.streak-1)*100;p.pts=(p.pts||0)+p.gain}
+}
 function confirmHits(){
   if(G.phase!=='reveal')return;if(!auto(G.cat)&&groups().some(g=>!g.vote&&G.val[g.k]===undefined))return;
-  score();G.phase='mark';G.pend=G.hits.filter(id=>free(P(id)).length);push();
+  score();award();G.phase='mark';G.pend=G.hits.filter(id=>free(P(id)).length);push();
   G.players.filter(p=>p.bot&&G.pend.includes(p.id)).forEach(p=>T(()=>mark(p.id,smart(p)),700+rnd(1500)));
 }
 const free=p=>p.board.map((c,i)=>i).filter(i=>!p.marks.includes(i)&&(G.cat==='sing'||p.board[i]===G.cat));
@@ -363,19 +579,21 @@ function next(){
   if(G.phase!=='mark')return;for(const id of [...G.pend])mark(id,smart(P(id)));
   if(G.phase==='bingo')return;player.pause();G.phase='ready';push();
 }
-function again(){player.pause();G.players.forEach(p=>{p.board=newBoard();p.marks=[]});G.winners=[];G.phase='ready';push()}
+function again(){player.pause();G.players.forEach(p=>{p.board=newBoard();p.marks=[];p.pts=p.gain=p.streak=0});G.winners=[];G.phase='ready';push()}
 const djDo={spin,close,reveal,ok:confirmHits,next,again,
   val(m){if(G.phase==='reveal'&&!groups().some(g=>g.lock&&g.k===m.k)){G.val[m.k]=!!m.v;score();push()}},
   year(m){if(G.phase==='reveal'&&+m.v>=1900&&+m.v<=2100){G.song.y=+m.v;score();push()}},
   peek(){if(G.phase==='play'){G.peek=true;delete G.ans[G.dj];push()}}};
+const cleanGen=g=>Array.isArray(g)?[...new Set(g)].filter(x=>Object.hasOwn(GENRES,x)).slice(-2):[];
 function recv(id,m){
   const p=P(id);if(!p)return;p.seen=Date.now();
-  if(m.t==='ans'&&G.phase==='play'&&!(id===G.dj&&G.peek)){const was=G.ans[id]?.done;G.ans[id]={v:String(m.v??'').slice(0,60),done:!!m.done};if(m.done){allDone();push()}else if(was)push()}
+  if(m.t==='ans'&&G.phase==='play'&&!(id===G.dj&&G.peek)){const old=G.ans[id],was=old?.done,val=String(m.v??'').slice(0,60);G.ans[id]={v:val,done:!!m.done,at:old&&old.v===val?old.at:Date.now()};if(m.done){allDone();push()}else if(was)push()}
   if(m.t==='mark')mark(id,+m.i);
+  if(m.t==='gen'){p.gen=cleanGen(m.g);ahead=null;push()}
   if(m.t==='vote'&&G.phase==='reveal'&&id!==G.dj){G.votes[id]=!!m.v;score();push()}
   if(m.t==='dj'&&id===G.dj&&Object.hasOwn(djDo,m.a))djDo[m.a](m);
 }
-function botAnswer(){const s=G.song,hit=Math.random()<.5,o=pick(parseSongs(SONGS));
+function botAnswer(){const s=G.song,hit=Math.random()<.5,o=pick(CATALOG);
   return{dec:()=>String(hit?Math.floor(s.y/10)*10:pick(DECS)),ano:()=>String(s.y+(hit?rnd(5)-2:rnd(24)-12)),ref:()=>hit===(s.y<G.refY)?'antes':'despues',
     art:()=>hit?s.a:pick([o.a,'La de la boda de mi prima','El del bigote']),tit:()=>hit?s.t:pick([o.t,'La que ponen en el súper','Tararará']),sing:()=>rnd(3)?'':'canto'}[G.cat]()}
 const options=c=>{const k=c==='tit'?'t':'a',m=new Map();for(const x of [...pool(),G.song])m.set(norm(x[k]),x[k]);return [...m.values()].sort((a,b)=>norm(a).localeCompare(norm(b)))};
@@ -385,14 +603,14 @@ function judge(){G.sure={};if(G.cat!=='tit'&&G.cat!=='art')return;const right=no
 function view(id){
   const p=P(id),ph=G.phase,shown=['answers','reveal','mark','bingo'].includes(ph),rev=['reveal','mark','bingo'].includes(ph),dj=id==='tv'||id===G.dj;
   const v={phase:ph,busy:!!G.busy,round:G.round,code:G.code,demo:G.demo,audio:G.audio,mute:G.mute,force:G.force||'',cat:G.cat,refY:G.refY,left:ph==='play'?Math.max(0,G.end-Date.now()):0,opt:{secs:G.opt.secs,need:G.opt.need},
-    players:G.players.map(q=>({id:q.id,name:q.name,on:q.on,dj:q.id===G.dj,board:q.board,marks:q.marks,best:best(q),wins:q.wins,done:!!G.ans[q.id]?.done,say:shown?G.ans[q.id]?.v||'':'',ok:rev&&G.hits.includes(q.id),pend:G.pend.includes(q.id)})),
-    song:rev?{t:G.song.t,a:G.song.a,y:G.song.y}:null,winners:ph==='bingo'?G.winners.map(x=>P(x).name):[]};
+    players:G.players.map(q=>({id:q.id,name:q.name,on:q.on,dj:q.id===G.dj,board:q.board,marks:q.marks,best:best(q),wins:q.wins,pts:q.pts||0,gain:q.gain||0,streak:q.streak||0,was:q.was??0,gen:(q.gen||[]).map(g=>GENRES[g]),done:!!G.ans[q.id]?.done,say:shown?G.ans[q.id]?.v||'':'',ok:rev&&G.hits.includes(q.id),pend:G.pend.includes(q.id)})),
+    song:rev?{t:G.song.t,a:G.song.a,y:G.song.y,g:GENRES[G.song.g]||'',fans:G.players.filter(q=>q.gen?.includes(G.song.g)).map(q=>q.name)}:null,winners:ph==='bingo'?G.winners.map(x=>P(x).name):[]};
   if(ph==='reveal'&&!auto(G.cat)){const gs=groups();v.vote=gs.find(g=>g.vote)?{who:P(G.dj).name,what:G.ans[G.dj].v,n:tally(),mine:G.votes[id]}:null;
     if(dj)v.groups=gs.map(g=>({k:g.k,v:G.cat==='sing'?P(g.ids[0]).name:g.v,names:g.ids.map(x=>P(x).name),vote:g.vote,lock:g.lock,val:G.val[g.k]??null}))}
   if(ph==='play'&&(G.cat==='tit'||G.cat==='art'))v.list=options(G.cat);
   if(ph==='play'&&G.audio==='none'){const s=G.song;v.clue=G.cat==='art'?`«${s.t}»`:G.cat==='tit'?`es de ${s.a} y salió en ${s.y}`:`«${s.t}», de ${s.a}`}
   if(ph==='play'&&G.audio==='manual'&&dj)v.peek=G.peek?{t:G.song.t,a:G.song.a}:true;
-  if(p)v.me={id,best:best(p),name:p.name,dj:id===G.dj,board:p.board,marks:p.marks,done:!!G.ans[id]?.done,say:G.ans[id]?.v||'',ok:rev&&G.hits.includes(id),pend:G.pend.includes(id),can:G.pend.includes(id)?free(p):[],win:G.winners.includes(id),line:ph==='bingo'?LINES.filter(l=>l.filter(i=>p.marks.includes(i)).length>=G.opt.need).flat().filter(i=>p.marks.includes(i)):[],out:id===G.dj&&G.peek};
+  if(p)v.me={id,best:best(p),gen:p.gen||[],pts:p.pts||0,gain:p.gain||0,streak:p.streak||0,place:table().indexOf(id)+1,name:p.name,dj:id===G.dj,board:p.board,marks:p.marks,done:!!G.ans[id]?.done,say:G.ans[id]?.v||'',ok:rev&&G.hits.includes(id),pend:G.pend.includes(id),can:G.pend.includes(id)?free(p):[],win:G.winners.includes(id),line:ph==='bingo'?LINES.filter(l=>l.filter(i=>p.marks.includes(i)).length>=G.opt.need).flat().filter(i=>p.marks.includes(i)):[],out:id===G.dj&&G.peek};
   return v;
 }
 function push(){
@@ -403,7 +621,7 @@ function push(){
 function startTick(){clearInterval(tick);tick=setInterval(()=>{if(!G)return;
   if(G.phase==='play'&&Date.now()>=G.end)close();
   let ch=false;G.players.forEach(p=>{if(p.net&&p.on&&Date.now()-p.seen>14000){p.on=false;ch=true}});if(ch){if(G.phase==='play')allDone();push()}},300)}
-function localPlayer(name){const id=store.get('pid')||uid();store.set('pid',id);if(!P(id))G.players.push(newPlayer(id,name));P(id).on=true;conns[id]=drawPh;send=m=>recv(id,m);return id}
+function localPlayer(name){const id=store.get('pid')||uid();store.set('pid',id);if(!P(id))G.players.push(newPlayer(id,name));P(id).on=true;if(!P(id).gen?.length)P(id).gen=cleanGen(store.get('gen'));conns[id]=drawPh;send=m=>recv(id,m);return id}
 let send=()=>{},hostPeer=null;
 function openRoom(){
   if(typeof Peer==='undefined'){netMsg='No se pudo cargar la conexión entre celulares. Revisa tu internet y recarga.';return push()}
@@ -414,13 +632,26 @@ function openRoom(){
   hostPeer.on('connection',c=>{let id=null;
     c.on('data',m=>{if(!m||typeof m!=='object')return;
       if(m.t==='join'){id=String(m.pid).slice(0,20);const name=String(m.name||'').trim().slice(0,18)||'Sin nombre';let p=P(id);if(!p){if(G.players.length>=20)return;p=newPlayer(id,name);G.players.push(p)}
-        p.name=name;p.on=true;p.net=true;p.seen=Date.now();conns[id]=v=>{if(c.open)c.send(v)};conns[id].c=c;push()}
+        p.name=name;if(m.gen)p.gen=cleanGen(m.gen);p.on=true;p.net=true;p.seen=Date.now();conns[id]=v=>{if(c.open)c.send(v)};conns[id].c=c;push()}
       else if(m.t==='ping'){if(P(id)){const p=P(id);p.seen=Date.now();if(!p.on){p.on=true;push()}}if(c.open)c.send({pong:1})}
       else if(id)recv(id,m)});
     c.on('close',()=>{if(id&&conns[id]?.c===c){delete conns[id];if(P(id)){P(id).on=false;push()}}})});
 }
 
 /* ---------- Pantalla principal ---------- */
+const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+const cheer=v=>{const ok=v.players.filter(p=>p.ok),n=v.players.filter(p=>p.on).length;return !ok.length?'Nadie le atinó':ok.length===1?`¡${n>1?'Solo ':''}${esc(ok[0].name)} le atinó!`:ok.length>=n?'¡Todos le atinaron!':`¡Le atinaron ${ok.length}!`};
+const fmt=n=>Math.round(n).toLocaleString('es-MX');
+function board(v){const rows=[...v.players].sort((a,b)=>b.pts-a.pts),c=v.cat;
+  return `<div class="lb"><h3>Tabla de líderes</h3>${rows.map((p,i)=>`<div class="row ${p.ok?'ok '+c:''}${p.on?'':' off'}" data-move="${p.was-i}"><b class="pos">${i+1}</b>${mini(p)}<div><strong>${esc(p.name)}</strong><small>${[p.streak>1&&`racha de ${p.streak}`,p.pend?'eligiendo casilla':p.best===v.opt.need-1&&v.phase!=='bingo'?'¡le falta 1 para bingo!':`${p.best} de ${v.opt.need} en línea`,p.was>i&&`subió ${p.was-i}`].filter(Boolean).join(' · ')}</small></div><span class="gain">${p.gain?'+'+fmt(p.gain):''}</span><b class="pts" data-to="${p.pts}" data-gain="${p.gain}">${fmt(p.pts)}</b></div>`).join('')}</div>`}
+/* La tabla sube y suma solo la primera vez que aparece en cada ronda */
+let lbRound=0;
+function animateBoard(v){if(calm||lbRound===v.round||v.phase!=='mark')return;lbRound=v.round;const el=$('tv').querySelector('.lb');if(!el)return;
+  const rs=[...el.querySelectorAll('.row')],h=rs[1]?rs[1].offsetTop-rs[0].offsetTop:0,ps=[...el.querySelectorAll('.pts')],show=k=>ps.forEach(e=>{e.textContent=fmt(+e.dataset.to-e.dataset.gain*(1-k))});
+  rs.forEach(x=>{x.animate([{transform:`translateY(${x.dataset.move*h}px)`},{transform:`translateY(${x.dataset.move*h}px)`,offset:.45},{transform:'none'}],{duration:1900,easing:'ease-in-out'})});
+  el.querySelectorAll('.gain').forEach(x=>x.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.35)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:600}));
+  show(0);const t0=performance.now();(function f(){const k=Math.min(1,Math.max(0,(performance.now()-t0-300)/900));show(k);if(k<1&&el.isConnected)requestAnimationFrame(f)})();
+}
 let netMsg='',tvKey='',tvBall=null,lastSpin=0,myLocal=false;
 const mini=p=>`<div class="mini" aria-hidden="true">${p.board.map((c,i)=>`<i class="${c}${p.marks.includes(i)?' x':''}"></i>`).join('')}</div>`;
 const sayTxt=(cat,s)=>cat==='dec'?(s<2000?'Los '+String(s).slice(2):'Los '+s):cat==='ref'?(s==='antes'?'Antes':'Después'):cat==='sing'?'¡Yo canto!':s;
@@ -453,11 +684,11 @@ function drawTv(v){
   if(v.phase==='call')s=`<div class="chal ${c}"><h2>${title(v)}</h2><p>${how(v)}</p></div><p class="soft">Ahí viene la canción…</p>`;
   if(v.phase==='play')s=`<div class="chal ${c}"><h2>${title(v)}</h2><p>${how(v)}</p></div>${v.clue?`<p class="soft">Demo sin audio. Pista: ${esc(v.clue)}</p>`:''}${v.mute?'<button id="unmute">Toca para activar el sonido</button>':''}<div class="time"><div class="bar ${c}"><i data-bar></i></div><b data-sec></b></div><p>${v.players.filter(p=>p.done).length} de ${v.players.filter(p=>p.on).length} listos</p>`;
   if(v.phase==='answers')s=`${pill(v)}<h2>${c==='sing'?(v.players.some(p=>p.say)?'¡Que se escuche!':'Nadie se animó'):'Esto contestaron'}</h2><p>${c==='sing'?'La música paró: siga cada quien donde se quedó.':'¿Quién le habrá atinado?'}</p>`;
-  if(['reveal','mark'].includes(v.phase))s=`${pill(v)}<h2>${esc(v.song.t)}</h2><p>${esc(v.song.a)}, ${v.song.y}</p><p class="soft">${v.phase==='mark'?(v.players.some(p=>p.pend)?'Elijan qué casilla tachar en su celular':'Listos para la que sigue'):v.vote?`El grupo decide si vale «${esc(v.vote.what)}» de ${esc(v.vote.who)}`:auto(c)?'':'El DJ está validando'}</p>`;
+  if(['reveal','mark'].includes(v.phase))s=`${pill(v)}<h2>${v.phase==='mark'?cheer(v):esc(v.song.t)}</h2><p>${v.phase==='mark'?`<b>${esc(v.song.t)}</b>, `:''}${esc(v.song.a)}, ${v.song.y}</p>${v.song.g?`<p class="soft">${esc(v.song.g)}${v.song.fans.length?', del gusto de '+esc(names(v.song.fans)):''}</p>`:''}<p class="soft">${v.phase==='mark'?(v.players.some(p=>p.pend)?'Elijan qué casilla tachar en su celular':'Listos para la que sigue'):v.vote?`El grupo decide si vale «${esc(v.vote.what)}» de ${esc(v.vote.who)}`:auto(c)?'':'El DJ está validando'}</p>`;
   if(v.phase==='bingo')s=`<h2 style="font-size:clamp(64px,11vw,130px)">¡Bingo!</h2><p style="font-size:26px"><b>${esc(v.winners.join(' y '))}</b></p>`;
   keepFocus(el,`<div class="head"><b>Rolabingo</b><span class="soft">${v.demo?'Demo':'Sala '+v.code} · gana con ${v.opt.need} en línea</span></div>${v.net?`<p class="warn">${esc(v.net)}</p>`:''}
   <div class="tvgrid"><div class="stage"><div id="ballBox" style="display:contents"></div>${s}</div>
-  <div style="display:grid;gap:16px"><div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}${p.ok&&v.phase!=='bingo'?' ok '+c:''}${p.best===v.opt.need-1&&v.phase!=='bingo'?' near':''}">${mini(p)}<div>${p.say&&v.phase!=='bingo'?`<span class="say">${esc(sayTxt(c,p.say))}</span>`:''}<strong>${esc(p.name)}</strong><small>${[p.dj&&'DJ',!p.on&&'desconectado',v.phase==='play'?(p.done?'listo':'pensando…'):p.pend?'eligiendo casilla':(p.best===v.opt.need-1&&v.phase!=='bingo'?'¡le falta 1!':`${p.best} de ${v.opt.need}`),p.wins&&(p.wins===1?'1 bingo ganado':p.wins+' bingos ganados')].filter(Boolean).join(' · ')}</small></div></div>`).join('')}</div>
+  <div style="display:grid;gap:16px">${['mark','bingo'].includes(v.phase)?board(v):`<div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}${p.ok&&v.phase!=='bingo'?' ok '+c:''}${p.best===v.opt.need-1&&v.phase!=='bingo'?' near':''}">${mini(p)}<div>${p.say&&v.phase!=='bingo'?`<span class="say">${esc(sayTxt(c,p.say))}</span>`:''}<strong>${esc(p.name)}</strong><small>${[p.dj&&'DJ',!p.on&&'desconectado',v.phase==='play'?(p.done?'listo':'pensando…'):p.pend?'eligiendo casilla':(p.best===v.opt.need-1&&v.phase!=='bingo'?'¡le falta 1!':`${p.best} de ${v.opt.need}`),p.wins&&(p.wins===1?'1 bingo ganado':p.wins+' bingos ganados')].filter(Boolean).join(' · ')}</small></div></div>`).join('')}</div>`}
   ${myLocal&&v.players.find(p=>p.dj)?.id===store.get('pid')&&innerWidth>820?'':`<details id="ctl"><summary>Mostrar controles del DJ aquí</summary><div class="ask plain">${djHtml(v,'tv')||'<p>Espera un momento…</p>'}</div></details>`}</div></div>`);
   if(!tvBall||!balls.has(tvBall)&&!tvBall.cv){const cv=document.createElement('canvas');tvBall=new Ball(cv)}
   $('ballBox').append(tvBall.cv);tvBall.cv.style.setProperty('--glow',c&&['call','play','answers','reveal','mark'].includes(v.phase)?CATS[c].hex:'#fff');balls.add(tvBall);
@@ -465,13 +696,14 @@ function drawTv(v){
   if(v.phase==='ready'){tvBall.cat=null;tvBall.mix=0}
   secs=v.opt.secs;if(v.phase==='play')barEnd=Date.now()+v.left;
   if(v.phase==='bingo')confetti();
+  animateBoard(v);
 }
 function drawLobby(el,v){
   const o=G.opt,url=location.origin+location.pathname+'#'+v.code,sel=(id,val,a)=>`<select id="${id}">${a.map(([x,t])=>`<option value="${x}" ${String(x)===String(val)?'selected':''}>${t}</option>`).join('')}</select>`;
   keepFocus(el,`${v.net?`<p class="warn">${esc(v.net)}</p>`:''}<div class="tvgrid"><div class="lobby" style="text-align:center">
-  ${v.demo?'<h2 style="font-size:44px">Demo</h2><p>Tú eres DJ y también juegas.</p>'+forceHtml(v,'lob'):`<p>Escanea para entrar</p><div class="qr">${qrSvg(url)}</div><div class="big code">${v.code}</div><div class="share"><p>¿Sin cámara? Entra a <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b> y escribe el código.</p><button id="copy" data-url="${esc(url)}">Copiar enlace de la sala</button></div><p class="soft">Todos en el mismo wifi de preferencia. Quien entre primero es DJ.</p>`}
+  ${v.demo?'<h2 style="font-size:44px">Demo</h2><p>Tú eres DJ y también juegas.</p>'+forceHtml(v,'lob'):`<p>Escanea para entrar</p><div class="qr">${qrSvg(url)}</div><div class="big code">${v.code}</div><div class="share"><p>¿Sin cámara? Entra a <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b> y escribe el código.</p><button id="copy" data-url="${esc(url)}">Copiar enlace de la sala</button></div><p class="soft">Todos en el mismo wifi de preferencia. Quien entre primero es DJ. Cada quien elige hasta dos géneros en su celular.</p>`}
   <button class="go" id="start" ${v.players.length&&!v.busy?'':'disabled'}>${v.busy?'Buscando canción…':v.players.length?`Empezar con ${v.players.length}`:'Esperando jugadores…'}</button></div>
-  <div style="display:grid;gap:16px"><div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}">${mini(p)}<div><strong>${esc(p.name)}</strong><small>${p.dj?'DJ':''}</small>${v.demo?'':`<div class="mini2">${p.dj?'':`<button data-mkdj="${esc(p.id)}">Hacer DJ</button>`}<button data-kick="${esc(p.id)}">Sacar</button></div>`}</div></div>`).join('')}</div>
+  <div style="display:grid;gap:16px"><div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}">${mini(p)}<div><strong>${esc(p.name)}</strong><small>${[p.dj&&'DJ',...p.gen].filter(Boolean).map(esc).join(' · ')||'sin géneros elegidos'}</small>${v.demo?'':`<div class="mini2">${p.dj?'':`<button data-mkdj="${esc(p.id)}">Hacer DJ</button>`}<button data-kick="${esc(p.id)}">Sacar</button></div>`}</div></div>`).join('')}</div>
   <div class="set"><div class="two"><div><label for="oLang">Canciones</label>${sel('oLang',o.lang,[['todas','Todas'],['e','En español'],['i','En inglés']])}</div><div><label for="oFrom">Desde</label>${sel('oFrom',o.from,DECS.map(d=>[d,d]))}</div>
   <div><label for="oSecs">Tiempo</label>${sel('oSecs',o.secs,[[15,'15 s'],[25,'25 s'],[40,'40 s']])}</div><div><label for="oNeed">Partida</label>${sel('oNeed',o.need,[[5,'5 en línea'],[4,'Rápida: 4'],[3,'Exprés: 3']])}</div></div>
   <label class="chk"><input type="checkbox" id="oSing" ${o.sing?'checked':''}>Reto sorpresa «¡A cantar!»</label>
@@ -501,9 +733,11 @@ function drawPh(v){
     else if(c==='sing')a+=`<div class="opts o2"><button data-a="canto" aria-pressed="${draft==='canto'}">¡Yo canto!</button><button data-a="" aria-pressed="${m.done&&!draft}">Paso</button></div>`;
     else a+=`<form id="af" style="display:grid;gap:10px"><input id="ai" ${v.list?`placeholder="${c==='tit'?'Busca la canción':'Busca al artista'}" maxlength="60"`:c==='ano'?'type="text" inputmode="numeric" maxlength="4" placeholder="1998"':'maxlength="60"'} autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Tu respuesta" value="${esc(draft)}">${v.list?'<div class="sug" id="sug" role="listbox" aria-label="Respuestas posibles"></div>':''}<button ${v.list?'id="free" hidden':''}>${m.done&&!v.list?'Listo. Puedes cambiarla':'Enviar'}</button></form>`}
   if(v.phase==='answers')a=`<h2>${c==='sing'?(m.say?'¡Te toca cantar!':'Oídos listos'):'¡Tiempo!'}</h2><p>${c==='sing'?(m.say?'Síguele donde se quedó.':'A ver quién se la sabe.'):m.say?`Pusiste: <b>${esc(sayTxt(c,m.say))}</b>`:'No alcanzaste a contestar.'}</p>`;
+  if(['lobby','ready'].includes(v.phase)&&m.gen)a+=`<div><p style="margin-bottom:8px"><b>Tus géneros</b> <span class="soft">elige hasta dos</span></p><div class="gens">${Object.entries(GENRES).map(([k,n])=>`<button data-gen="${k}" aria-pressed="${m.gen.includes(k)}">${n}</button>`).join('')}</div></div>`;
   const canVote=v.vote&&!m.dj;
   if(v.phase==='reveal')a=`<h2>${esc(v.song.t)}</h2><p>${esc(v.song.a)}, ${v.song.y}</p>${canVote?`<p>¿Le valemos «${esc(sayTxt(c,v.vote.what))}» a ${esc(v.vote.who)}?</p><div class="opts o2"><button data-vote="1" aria-pressed="${v.vote.mine===true}">Sí vale</button><button data-vote="0" aria-pressed="${v.vote.mine===false}">No vale</button></div>`:auto(c)?`<p><b>${m.ok?'¡Le atinaste!':'Esta vez no.'}</b></p>`:m.dj?'':'<p>El DJ está validando…</p>'}`;
   if(v.phase==='mark')a=m.pend?`<h2>¡Acertaste!</h2><p>Toca la casilla que quieres tachar.</p>`:`<h2>${m.ok?'¡Bien ahí!':'A la próxima'}</h2><p>${esc(v.song.t)}, de ${esc(v.song.a)}, ${v.song.y}</p>`;
+  if(v.phase==='mark'&&m.place)a+=`<div class="got"><b>${m.gain?'+'+fmt(m.gain):'+0'}</b><span>${fmt(m.pts)} puntos, vas en ${m.place}.º lugar${m.streak>1?`. ¡Racha de ${m.streak}!`:''}</span></div>`;
   if(v.phase==='bingo'){a=`<h2>${m.win?'¡Bingo! Ganaste':'¡Bingo!'}</h2><p>${m.win?'Presume, te lo ganaste.':'Ganó '+esc(v.winners.join(' y '))+'.'}</p>`;if(m.win)confetti()}
   if(['answers','reveal','mark'].includes(v.phase))a=`<div>${pill(v)}</div>`+a;
   if(m.dj)a+=djHtml(v,'ph');
@@ -528,7 +762,7 @@ function joinRoom(code,name){
   const status=t=>{phKey='';$('ph').innerHTML=`<div class="ask plain"><h2>${t}</h2><p>Sala ${esc(code)}. Si tarda, revisa el código y que estés en el mismo wifi que la pantalla principal.</p><button id="chg">Cambiar de sala</button></div>`;$('chg').onclick=()=>{location.hash='';location.reload()}};
   let gen=0;const go=()=>{if(gone)return;const my=++gen,lost=()=>{if(my===gen)again()};clearTimeout(retry);try{peer?.destroy()}catch{}last=Date.now();peer=new Peer(peerOpts());
     peer.on('open',()=>{conn=peer.connect(PREFIX+code,{reliable:true});
-      conn.on('open',()=>{last=Date.now();conn.send({t:'join',pid,name})});
+      conn.on('open',()=>{last=Date.now();conn.send({t:'join',pid,name,gen:store.get('gen')||[]})});
       conn.on('data',v=>{if(my!==gen)return;last=Date.now();if(v.kick){gone=true;peer.destroy();return nameForm(code,n=>{gone=false;joinRoom(code,n)},'Te sacaron de la sala.')}if(v.phase){seenView=true;drawPh(v)}});
       conn.on('close',lost)});
     peer.on('error',lost)};
@@ -551,6 +785,7 @@ $('game').addEventListener('click',e=>{
   if(d.val!=null)act({a:'val',k:d.k,v:d.val==='1'});
   if(d.a!=null){draft=d.a;send({t:'ans',v:draft,done:true});b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   if(d.pick!=null){draft=d.pick;sugTop=$('sug').scrollTop;$('ai').value=draft;$('ai').blur();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('free').hidden=true;send({t:'ans',v:draft,done:true})}
+  if(d.gen){let g=[...$('ph').querySelectorAll('[data-gen][aria-pressed=true]')].map(x=>x.dataset.gen);const mem=(store.get('gen')||[]).filter(x=>g.includes(x));g=[...mem,...g.filter(x=>!mem.includes(x))];g=g.includes(d.gen)?g.filter(x=>x!==d.gen):[...g,d.gen].slice(-2);store.set('gen',g);send({t:'gen',g})}
   if(d.cell!=null)send({t:'mark',i:+d.cell});
   if(d.vote!=null)send({t:'vote',v:d.vote==='1'});
   if(b.id==='copy'){const t=x=>{b.textContent=x;setTimeout(()=>{if(b.isConnected)b.textContent='Copiar enlace de la sala'},2500)};(navigator.clipboard?.writeText(d.url)||Promise.reject()).then(()=>t('¡Copiado! Pégalo en WhatsApp'),()=>t('No se pudo copiar'))}
