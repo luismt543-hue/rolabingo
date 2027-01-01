@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--deep:#141416;--up:#2a2a2f;--ink:#fff;--soft:#b4b4bd;--dark:#0a0a0b;
---dec:#ffc93c;--ano:#ff6f91;--ref:#66ccf5;--art:#ff9248;--tit:#b9e45a;--sing:#fff}
+--dec:#ffc93c;--ano:#ff6f91;--ref:#66ccf5;--art:#ff9248;--tit:#b9e45a;--sing:#fff;--alb:#b99cff}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -31,7 +31,7 @@ input,textarea,select{width:100%;min-height:50px;padding:10px 14px;border:2px so
 label{display:block;font-weight:600;margin-bottom:6px}
 p{margin:0}.soft{color:var(--soft)}
 [hidden]{display:none!important}
-.dec{--c:var(--dec)}.ano{--c:var(--ano)}.ref{--c:var(--ref)}.art{--c:var(--art)}.tit{--c:var(--tit)}.sing{--c:var(--sing)}
+.dec{--c:var(--dec)}.ano{--c:var(--ano)}.ref{--c:var(--ref)}.art{--c:var(--art)}.tit{--c:var(--tit)}.sing{--c:var(--sing)}.alb{--c:var(--alb)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -121,7 +121,7 @@ button.ghost,.ask:not(.plain) button.ghost{background:transparent;color:inherit;
 .row{display:grid;grid-template-columns:1.6em 46px minmax(0,1fr) auto 4.2em;gap:14px;align-items:center;background:var(--deep);border-radius:14px;padding:9px 16px;min-height:66px}
 .lb.many{gap:5px}.lb.many .row{min-height:48px;padding:4px 14px;grid-template-columns:1.6em 34px minmax(0,1fr) auto 4.2em}.lb.many .row strong{font-size:17px}.lb.many .pos{font-size:21px}
 .hb{display:flex;gap:8px}.hb button{min-height:44px;padding:6px 16px}.invite{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;background:var(--deep);border-radius:18px;padding:14px;overflow-wrap:anywhere}.invite .qr{background:#fff;border-radius:12px;padding:10px}
-.mg{display:flex;gap:8px;align-items:center}.mg strong{margin-right:auto;overflow-wrap:anywhere}.mg button{min-height:44px;padding:6px 14px;flex:none}
+.mg{flex-wrap:wrap;display:flex;gap:8px;align-items:center}.mg strong{margin-right:auto;overflow-wrap:anywhere}.mg button{min-height:44px;padding:6px 14px;flex:none}
 .row.ok{background:var(--c);color:var(--dark)}.row.off{opacity:.45}.row strong{display:block;font-size:19px;line-height:1.2;overflow-wrap:anywhere}.row small{font-size:14px;color:var(--soft)}.row.ok small{color:#26262a}
 .row.ok .mini{background:#000;padding:4px;border-radius:6px}.pos{font:400 26px Shrikhand,serif}.gain{font-weight:800;font-size:18px}.pts{font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.row{grid-template-columns:1.2em 38px minmax(0,1fr) auto;gap:10px;padding:8px 12px}.row .gain{display:none}}
@@ -131,11 +131,11 @@ button.ghost,.ask:not(.plain) button.ghost{background:transparent;color:inherit;
 .board button{aspect-ratio:1;min-height:0;padding:2px;border-radius:9px;background:var(--c);color:var(--dark);font-size:clamp(10.5px,3vw,13px);line-height:1.1;font-weight:800;position:relative;opacity:1}
 .board button.x{background:#000;color:transparent;box-shadow:inset 0 0 0 3px var(--c)}
 .board button.x::after{content:"";position:absolute;left:36%;top:20%;width:28%;height:46%;border:solid var(--c);border-width:0 5px 5px 0;transform:rotate(42deg);border-radius:2px}
-.board button.can{animation:pulse .9s infinite alternate;box-shadow:0 0 0 3px #000,0 0 0 6px #fff}
+.board button.can{animation:pulse .9s infinite alternate;box-shadow:0 0 0 2.5px #fff}
 .pball{justify-self:center;width:min(64vw,230px)}.pball canvas{display:block;width:100%;aspect-ratio:1}
 .board button.w{background:var(--c)}.board button.w::after{border-color:#000}
 .board.pick button:not(.can){opacity:.35}
-@keyframes pulse{to{transform:scale(1.08)}}
+@keyframes pulse{to{transform:scale(1.03);filter:brightness(1.12)}}
 .val{display:grid;gap:10px}.val>div{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:18px;padding:12px 12px 12px 16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
 .val>div.yes{box-shadow:inset 0 0 0 2px var(--tit)}.val>div.nope{box-shadow:inset 0 0 0 2px var(--ano)}.val>div.nope>span:first-child{opacity:.6}
 .val b{font-size:19px;overflow-wrap:anywhere;display:block;line-height:1.2}.val small{font-size:14px;color:var(--soft)}
@@ -158,365 +158,365 @@ button.ghost,.ask:not(.plain) button.ghost{background:transparent;color:inherit;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
-/* CANCIONES: título | artista | año de lanzamiento original.
+/* CANCIONES: título | artista | año de lanzamiento original | álbum (opcional).
    Cada bloque empieza con #género|idioma (e = español, i = inglés). */
 const GENRES={pl:'Pop latino',p8:'Pop en español 80 y 90',rk:'Rock en español',ba:'Baladas románticas',rg:'Reguetón clásico',ur:'Urbano actual',rm:'Rancheras y mariachi',bn:'Banda y norteño',ct:'Corridos y regional nuevo',cu:'Cumbia y grupera',sa:'Salsa y merengue',bc:'Bachata',c6:'Clásicos del ayer',
   pi:'Pop actual',p0:'Pop 90 y 2000',di:'Disco y pop 80',hh:'Hip hop y R&B',el:'Electrónica y dance',kp:'K-pop',rc:'Rock clásico',r8:'Rock de los 80',me:'Hard rock y metal',al:'Alternativo de los 90',ri:'Rock e indie 2000',pk:'Pop punk y emo'};
 const ES_GEN=13;
 const SONGS = `#pl|e
-Suerte|Shakira|2001
-A Dios le pido|Juanes|2002
-Fotografía|Juanes|2002
-La camisa negra|Juanes|2004
+Suerte|Shakira|2001|Servicio de lavandería
+A Dios le pido|Juanes|2002|Un día normal
+Fotografía|Juanes|2002|Un día normal
+La camisa negra|Juanes|2004|Mi sangre
 Rebelde|RBD|2004
-Sálvame|RBD|2004
-Andar conmigo|Julieta Venegas|2003
+Sálvame|RBD|2004|Rebelde
+Andar conmigo|Julieta Venegas|2003|Sí
 Limón y sal|Julieta Venegas|2006
-Me voy|Julieta Venegas|2006
+Me voy|Julieta Venegas|2006|Limón y sal
 Todo cambió|Camila|2006
-La playa|La Oreja de Van Gogh|2000
-Rosas|La Oreja de Van Gogh|2003
-¡Corre!|Jesse & Joy|2011
-Entra en mi vida|Sin Bandera|2001
-Aserejé|Las Ketchup|2002
+La playa|La Oreja de Van Gogh|2000|El viaje de Copperpot
+Rosas|La Oreja de Van Gogh|2003|Lo que te conté mientras te hacías la dormida
+¡Corre!|Jesse & Joy|2011|¿Con quién se queda el perro?
+Entra en mi vida|Sin Bandera|2001|Sin Bandera
+Aserejé|Las Ketchup|2002|Hijas del tomate
 Todos me miran|Gloria Trevi|2006
-Bailando|Enrique Iglesias|2014
-Nunca es suficiente|Natalia Lafourcade|2015
+Bailando|Enrique Iglesias|2014|Sex and Love
+Nunca es suficiente|Natalia Lafourcade|2015|Hasta la raíz
 Hasta la raíz|Natalia Lafourcade|2015
-La bicicleta|Carlos Vives y Shakira|2016
-Robarte un beso|Carlos Vives y Sebastián Yatra|2017
-Despacito|Luis Fonsi|2017
-Tacones rojos|Sebastián Yatra|2021
-La tortura|Shakira y Alejandro Sanz|2005
-Loca|Shakira|2010
-Chantaje|Shakira y Maluma|2016
-Monotonía|Shakira y Ozuna|2022
-Es por ti|Juanes|2002
-Nada valgo sin tu amor|Juanes|2004
-Para tu amor|Juanes|2004
-Me enamora|Juanes|2007
-Sólo quédate en silencio|RBD|2004
+La bicicleta|Carlos Vives y Shakira|2016|Vives
+Robarte un beso|Carlos Vives y Sebastián Yatra|2017|Vives
+Despacito|Luis Fonsi|2017|Vida
+Tacones rojos|Sebastián Yatra|2021|Dharma
+La tortura|Shakira y Alejandro Sanz|2005|Fijación oral, vol. 1
+Loca|Shakira|2010|Sale el sol
+Chantaje|Shakira y Maluma|2016|El Dorado
+Monotonía|Shakira y Ozuna|2022|Las mujeres ya no lloran
+Es por ti|Juanes|2002|Un día normal
+Nada valgo sin tu amor|Juanes|2004|Mi sangre
+Para tu amor|Juanes|2004|Mi sangre
+Me enamora|Juanes|2007|La vida... es un ratico
+Sólo quédate en silencio|RBD|2004|Rebelde
 Nuestro amor|RBD|2005
-Ser o parecer|RBD|2006
-Lento|Julieta Venegas|2003
-Algo está cambiando|Julieta Venegas|2003
-Eres para mí|Julieta Venegas|2006
-El presente|Julieta Venegas|2008
-Coleccionista de canciones|Camila|2006
-Mientes|Camila|2009
-Bésame|Camila|2010
-Yo quisiera|Reik|2005
-Noviembre sin ti|Reik|2005
-Creo en ti|Reik|2011
+Ser o parecer|RBD|2006|Celestial
+Lento|Julieta Venegas|2003|Sí
+Algo está cambiando|Julieta Venegas|2003|Sí
+Eres para mí|Julieta Venegas|2006|Limón y sal
+El presente|Julieta Venegas|2008|MTV Unplugged
+Coleccionista de canciones|Camila|2006|Todo cambió
+Mientes|Camila|2009|Dejarte de amar
+Bésame|Camila|2010|Dejarte de amar
+Yo quisiera|Reik|2005|Reik
+Noviembre sin ti|Reik|2005|Reik
+Creo en ti|Reik|2011|Peligro
 Me niego|Reik|2018
-No te quiero nada|HA*ASH|2008
-Te dejo en libertad|HA*ASH|2011
-Lo aprendí de ti|HA*ASH|2014
-Perdón, perdón|HA*ASH|2014
-Espacio sideral|Jesse & Joy|2006
-La de la mala suerte|Jesse & Joy|2011
-Ecos de amor|Jesse & Joy|2015
-Puedes contar conmigo|La Oreja de Van Gogh|2003
-20 de enero|La Oreja de Van Gogh|2003
-Dulce locura|La Oreja de Van Gogh|2006
-Muñeca de trapo|La Oreja de Van Gogh|2006
-Por ti|Belanova|2005
-Me pregunto|Belanova|2005
-Rosa pastel|Belanova|2005
-Baila mi corazón|Belanova|2007
-Y yo sigo aquí|Paulina Rubio|2000
-Te quise tanto|Paulina Rubio|2004
-Ni una sola palabra|Paulina Rubio|2006
+No te quiero nada|HA*ASH|2008|Habitación doble
+Te dejo en libertad|HA*ASH|2011|A tiempo
+Lo aprendí de ti|HA*ASH|2014|Primera fila: Hecho realidad
+Perdón, perdón|HA*ASH|2014|Primera fila: Hecho realidad
+Espacio sideral|Jesse & Joy|2006|Esta es mi vida
+La de la mala suerte|Jesse & Joy|2011|¿Con quién se queda el perro?
+Ecos de amor|Jesse & Joy|2015|Un besito más
+Puedes contar conmigo|La Oreja de Van Gogh|2003|Lo que te conté mientras te hacías la dormida
+20 de enero|La Oreja de Van Gogh|2003|Lo que te conté mientras te hacías la dormida
+Dulce locura|La Oreja de Van Gogh|2006|Guapa
+Muñeca de trapo|La Oreja de Van Gogh|2006|Guapa
+Por ti|Belanova|2005|Dulce beat
+Me pregunto|Belanova|2005|Dulce beat
+Rosa pastel|Belanova|2005|Dulce beat
+Baila mi corazón|Belanova|2007|Fantasía pop
+Y yo sigo aquí|Paulina Rubio|2000|Paulina
+Te quise tanto|Paulina Rubio|2004|Pau-Latina
+Ni una sola palabra|Paulina Rubio|2006|Ananda
 Arrasando|Thalía|2000
-Entre el mar y una estrella|Thalía|2000
-No me enseñaste|Thalía|2002
-Torero|Chayanne|2002
-Y tú te vas|Chayanne|2002
-Humanos a Marte|Chayanne|2014
-Tal vez|Ricky Martin|2003
-Tu recuerdo|Ricky Martin|2006
-La mordidita|Ricky Martin|2015
+Entre el mar y una estrella|Thalía|2000|Arrasando
+No me enseñaste|Thalía|2002|Thalía
+Torero|Chayanne|2002|Grandes éxitos
+Y tú te vas|Chayanne|2002|Grandes éxitos
+Humanos a Marte|Chayanne|2014|En todo estaré
+Tal vez|Ricky Martin|2003|Almas del silencio
+Tu recuerdo|Ricky Martin|2006|MTV Unplugged
+La mordidita|Ricky Martin|2015|A quien quiera escuchar
 Vente pa' ca|Ricky Martin y Maluma|2016
-Cuando me enamoro|Enrique Iglesias|2010
+Cuando me enamoro|Enrique Iglesias|2010|Euphoria
 Duele el corazón|Enrique Iglesias|2016
 Súbeme la radio|Enrique Iglesias|2017
-En el 2000|Natalia Lafourcade|2002
-Tú sí sabes quererme|Natalia Lafourcade|2017
-Traicionera|Sebastián Yatra|2016
-Cómo te atreves|Morat|2015
-Besos en guerra|Morat y Juanes|2017
-Cuando nadie ve|Morat|2018
-Kilómetros|Sin Bandera|2001
-Sirena|Sin Bandera|2001
-Te vi venir|Sin Bandera|2001
-Mientes tan bien|Sin Bandera|2003
-Color esperanza|Diego Torres|2001
-Enloquéceme|OV7|2000
-Shabadabada|OV7|2001
-Ángel|Belinda|2003
-Boba niña nice|Belinda|2003
-Bella traición|Belinda|2006
-Ni Freud ni tu mamá|Belinda|2006
-Ni tú ni nadie|Moenia|2003
+En el 2000|Natalia Lafourcade|2002|Natalia Lafourcade
+Tú sí sabes quererme|Natalia Lafourcade|2017|Musas
+Traicionera|Sebastián Yatra|2016|Mantra
+Cómo te atreves|Morat|2015|Sobre el amor y sus efectos secundarios
+Besos en guerra|Morat y Juanes|2017|Balas perdidas
+Cuando nadie ve|Morat|2018|Balas perdidas
+Kilómetros|Sin Bandera|2001|Sin Bandera
+Sirena|Sin Bandera|2001|Sin Bandera
+Te vi venir|Sin Bandera|2001|Sin Bandera
+Mientes tan bien|Sin Bandera|2003|De viaje
+Color esperanza|Diego Torres|2001|Un mundo diferente
+Enloquéceme|OV7|2000|CD00
+Shabadabada|OV7|2001|CD00
+Ángel|Belinda|2003|Belinda
+Boba niña nice|Belinda|2003|Belinda
+Bella traición|Belinda|2006|Utopía
+Ni Freud ni tu mamá|Belinda|2006|Utopía
+Ni tú ni nadie|Moenia|2003|Televisor
 Duele el amor|Aleks Syntek y Ana Torroja|2004
-No me doy por vencido|Luis Fonsi|2008
-Échame la culpa|Luis Fonsi y Demi Lovato|2017
-Don|Miranda!|2004
-Perfecta|Miranda!|2007
+No me doy por vencido|Luis Fonsi|2008|Palabras del silencio
+Échame la culpa|Luis Fonsi y Demi Lovato|2017|Vida
+Don|Miranda!|2004|Sin restricciones
+Perfecta|Miranda!|2007|El disco de tu corazón
 Me cambiaste la vida|Río Roma|2011
 Colgando en tus manos|Carlos Baute y Marta Sánchez|2008
-Tutu|Camilo|2019
-Vida de rico|Camilo|2020
+Tutu|Camilo|2019|Por primera vez
+Vida de rico|Camilo|2020|Mis manos
 Calma|Pedro Capó|2018
-Tu falta de querer|Mon Laferte|2015
-Amárrame|Mon Laferte y Juanes|2017
-Ave María|David Bisbal|2002
+Tu falta de querer|Mon Laferte|2015|Mon Laferte, Vol. 1
+Amárrame|Mon Laferte y Juanes|2017|La trenza
+Ave María|David Bisbal|2002|Corazón latino
 #p8|e
-Estoy aquí|Shakira|1995
-Ojos así|Shakira|1998
-Livin' la vida loca|Ricky Martin|1999
+Estoy aquí|Shakira|1995|Pies descalzos
+Ojos así|Shakira|1998|¿Dónde están los ladrones?
+Livin' la vida loca|Ricky Martin|1999|Ricky Martin
 Macarena|Los del Río|1993
-Pelo suelto|Gloria Trevi|1991
-Antología|Shakira|1995
-¿Dónde estás corazón?|Shakira|1995
-Ciega, sordomuda|Shakira|1998
-Inevitable|Shakira|1998
-El 28|La Oreja de Van Gogh|1998
-Cuéntame al oído|La Oreja de Van Gogh|1998
-Mío|Paulina Rubio|1992
-Piel morena|Thalía|1995
-María la del barrio|Thalía|1995
+Pelo suelto|Gloria Trevi|1991|Tu ángel de la guarda
+Antología|Shakira|1995|Pies descalzos
+¿Dónde estás corazón?|Shakira|1995|Pies descalzos
+Ciega, sordomuda|Shakira|1998|¿Dónde están los ladrones?
+Inevitable|Shakira|1998|¿Dónde están los ladrones?
+El 28|La Oreja de Van Gogh|1998|Dile al sol
+Cuéntame al oído|La Oreja de Van Gogh|1998|Dile al sol
+Mío|Paulina Rubio|1992|La chica dorada
+Piel morena|Thalía|1995|En éxtasis
+María la del barrio|Thalía|1995|En éxtasis
 Amor a la mexicana|Thalía|1997
 Provócame|Chayanne|1992
-Dejaría todo|Chayanne|1998
-Salomé|Chayanne|1998
-María|Ricky Martin|1995
-Te extraño, te olvido, te amo|Ricky Martin|1995
-La copa de la vida|Ricky Martin|1998
+Dejaría todo|Chayanne|1998|Atado a tu amor
+Salomé|Chayanne|1998|Atado a tu amor
+María|Ricky Martin|1995|A medio vivir
+Te extraño, te olvido, te amo|Ricky Martin|1995|A medio vivir
+La copa de la vida|Ricky Martin|1998|Vuelve
 Vuelve|Ricky Martin|1998
-Experiencia religiosa|Enrique Iglesias|1995
-Si tú te vas|Enrique Iglesias|1995
-Media naranja|Fey|1995
-Gatos en el balcón|Fey|1995
-Azúcar amargo|Fey|1996
-Muévelo|Fey|1996
+Experiencia religiosa|Enrique Iglesias|1995|Enrique Iglesias
+Si tú te vas|Enrique Iglesias|1995|Enrique Iglesias
+Media naranja|Fey|1995|Fey
+Gatos en el balcón|Fey|1995|Fey
+Azúcar amargo|Fey|1996|Tierna la noche
+Muévelo|Fey|1996|Tierna la noche
 La calle de las sirenas|Kabah|1996
 Vive|Kabah|1998
 Sexo, pudor y lágrimas|Aleks Syntek|1999
 Yo no te pido la luna|Daniela Romo|1984
-Amante bandido|Miguel Bosé|1984
+Amante bandido|Miguel Bosé|1984|Bandido
 Tú y yo somos uno mismo|Timbiriche|1984
-Con todos menos conmigo|Timbiriche|1987
+Con todos menos conmigo|Timbiriche|1987|Timbiriche VII
 Cómo te va mi amor|Pandora|1985
-Hacer el amor con otro|Alejandra Guzmán|1991
+Hacer el amor con otro|Alejandra Guzmán|1991|Flor de papel
 Cuando baja la marea|Yuri|1987
-Detrás de mi ventana|Yuri|1993
-De mí enamórate|Daniela Romo|1986
-Besos de ceniza|Timbiriche|1987
-Bazar|Flans|1985
-No controles|Flans|1985
-Las mil y una noches|Flans|1987
+Detrás de mi ventana|Yuri|1993|Nueva era
+De mí enamórate|Daniela Romo|1986|Mujer de todos, mujer de nadie
+Besos de ceniza|Timbiriche|1987|Timbiriche VII
+Bazar|Flans|1985|Flans
+No controles|Flans|1985|Flans
+Las mil y una noches|Flans|1987|Luz y sombra
 Eternamente bella|Alejandra Guzmán|1990
-Mala hierba|Alejandra Guzmán|1993
-Volverte a amar|Alejandra Guzmán|2004
-Dr. Psiquiatra|Gloria Trevi|1989
-Con los ojos cerrados|Gloria Trevi|1991
-El recuento de los daños|Gloria Trevi|1994
+Mala hierba|Alejandra Guzmán|1993|Libre
+Volverte a amar|Alejandra Guzmán|2006|Indeleble
+Dr. Psiquiatra|Gloria Trevi|1989|¿Qué hago aquí?
+Con los ojos cerrados|Gloria Trevi|1991|Tu ángel de la guarda
+El recuento de los daños|Gloria Trevi|1994|Más turbada que nunca
 Soldado del amor|Mijares|1987
 El privilegio de amar|Mijares y Lucero|1998
 Vuela, vuela|Magneto|1991
 40 grados|Magneto|1991
 Súbete a mi moto|Menudo|1981
-Si tú no vuelves|Miguel Bosé|1993
-Morena mía|Miguel Bosé|2001
-Hoy no me puedo levantar|Mecano|1981
-Maquillaje|Mecano|1982
-Hijo de la luna|Mecano|1986
-Me cuesta tanto olvidarte|Mecano|1986
-Cruz de navajas|Mecano|1986
-Mujer contra mujer|Mecano|1988
-La fuerza del destino|Mecano|1988
+Si tú no vuelves|Miguel Bosé|1993|Bajo el signo de Caín
+Morena mía|Miguel Bosé|2001|Sereno
+Hoy no me puedo levantar|Mecano|1981|Mecano
+Maquillaje|Mecano|1982|Mecano
+Hijo de la luna|Mecano|1986|Entre el cielo y el suelo
+Me cuesta tanto olvidarte|Mecano|1986|Entre el cielo y el suelo
+Cruz de navajas|Mecano|1986|Entre el cielo y el suelo
+Mujer contra mujer|Mecano|1988|Descanso dominical
+La fuerza del destino|Mecano|1988|Descanso dominical
 Electricidad|Lucero|1991
 Olvídame y pega la vuelta|Pimpinela|1982
 #rk|e
-De música ligera|Soda Stereo|1990
-Persiana americana|Soda Stereo|1986
-Cuando pase el temblor|Soda Stereo|1985
-La célula que explota|Caifanes|1990
-Afuera|Caifanes|1994
-No dejes que...|Caifanes|1992
-Viento|Caifanes|1988
-Rayando el sol|Maná|1990
-Oye mi amor|Maná|1992
-De pies a cabeza|Maná|1992
-Clavado en un bar|Maná|1997
-En el muelle de San Blas|Maná|1997
-La ingrata|Café Tacvba|1994
-Las flores|Café Tacvba|1994
-Chilanga banda|Café Tacvba|1996
-Eres|Café Tacvba|2003
-Lamento boliviano|Enanitos Verdes|1994
-Gimme tha power|Molotov|1997
-Frijolero|Molotov|2003
-Devuélveme a mi chica|Hombres G|1985
-Marta tiene un marcapasos|Hombres G|1986
-Matador|Los Fabulosos Cadillacs|1993
-Kumbala|Maldita Vecindad|1991
-Pachuco|Maldita Vecindad|1991
-Flaca|Andrés Calamaro|1997
+De música ligera|Soda Stereo|1990|Canción Animal
+Persiana americana|Soda Stereo|1986|Signos
+Cuando pase el temblor|Soda Stereo|1985|Nada personal
+La célula que explota|Caifanes|1990|El diablito
+Afuera|Caifanes|1994|El nervio del volcán
+No dejes que...|Caifanes|1992|El silencio
+Viento|Caifanes|1988|Caifanes
+Rayando el sol|Maná|1990|Falta amor
+Oye mi amor|Maná|1992|¿Dónde jugarán los niños?
+De pies a cabeza|Maná|1992|¿Dónde jugarán los niños?
+Clavado en un bar|Maná|1997|Sueños líquidos
+En el muelle de San Blas|Maná|1997|Sueños líquidos
+La ingrata|Café Tacvba|1994|Re
+Las flores|Café Tacvba|1994|Re
+Chilanga banda|Café Tacvba|1996|Avalancha de éxitos
+Eres|Café Tacvba|2003|Cuatro caminos
+Lamento boliviano|Enanitos Verdes|1994|Big Bang
+Gimme tha power|Molotov|1997|¿Dónde jugarán las niñas?
+Frijolero|Molotov|2003|Dance and Dense Denso
+Devuélveme a mi chica|Hombres G|1985|Hombres G
+Marta tiene un marcapasos|Hombres G|1986|La cagaste... Burt Lancaster
+Matador|Los Fabulosos Cadillacs|1993|Vasos vacíos
+Kumbala|Maldita Vecindad|1991|El circo
+Pachuco|Maldita Vecindad|1991|El circo
+Flaca|Andrés Calamaro|1997|Alta suciedad
 La flaca|Jarabe de Palo|1996
-Entre dos tierras|Héroes del Silencio|1990
+Entre dos tierras|Héroes del Silencio|1990|Senderos de traición
 Labios rotos|Zoé|2011
 Fuentes de Ortiz|Ed Maverick|2018
-En la ciudad de la furia|Soda Stereo|1988
+En la ciudad de la furia|Soda Stereo|1988|Doble vida
 Nada personal|Soda Stereo|1985
-Prófugos|Soda Stereo|1986
+Prófugos|Soda Stereo|1986|Signos
 Trátame suavemente|Soda Stereo|1984
-Crimen|Gustavo Cerati|2006
-Puente|Gustavo Cerati|1999
-Adiós|Gustavo Cerati|2006
-Mátenme porque me muero|Caifanes|1988
+Crimen|Gustavo Cerati|2006|Ahí vamos
+Puente|Gustavo Cerati|1999|Bocanada
+Adiós|Gustavo Cerati|2006|Ahí vamos
+Mátenme porque me muero|Caifanes|1988|Caifanes
 La negra Tomasa|Caifanes|1988
-Nubes|Caifanes|1992
-Detrás de los cerros|Jaguares|1996
-Vivir sin aire|Maná|1992
-Cómo te deseo|Maná|1992
-Te lloré un río|Maná|1992
-Cachito|Maná|1992
-Hechicera|Maná|1997
-Corazón espinado|Santana y Maná|1999
-Mariposa traicionera|Maná|2002
-Ángel de amor|Maná|2002
-Labios compartidos|Maná|2006
-Lluvia al corazón|Maná|2011
-Cómo te extraño mi amor|Café Tacvba|1996
-Déjate caer|Café Tacvba|2002
-Volver a comenzar|Café Tacvba|2007
-Voto latino|Molotov|1997
-Amateur|Molotov|2004
-Venezia|Hombres G|1985
-El ataque de las chicas cocodrilo|Hombres G|1986
-Temblando|Hombres G|1987
+Nubes|Caifanes|1992|El silencio
+Detrás de los cerros|Jaguares|1996|El equilibrio de los jaguares
+Vivir sin aire|Maná|1992|¿Dónde jugarán los niños?
+Cómo te deseo|Maná|1992|¿Dónde jugarán los niños?
+Te lloré un río|Maná|1992|¿Dónde jugarán los niños?
+Cachito|Maná|1992|¿Dónde jugarán los niños?
+Hechicera|Maná|1997|Sueños líquidos
+Corazón espinado|Santana y Maná|1999|Supernatural
+Mariposa traicionera|Maná|2002|Revolución de amor
+Ángel de amor|Maná|2002|Revolución de amor
+Labios compartidos|Maná|2006|Amar es combatir
+Lluvia al corazón|Maná|2011|Drama y luz
+Cómo te extraño mi amor|Café Tacvba|1996|Avalancha de éxitos
+Déjate caer|Café Tacvba|2002|Vale callampa
+Volver a comenzar|Café Tacvba|2007|Sino
+Voto latino|Molotov|1997|¿Dónde jugarán las niñas?
+Amateur|Molotov|2004|Con todo respeto
+Venezia|Hombres G|1985|Hombres G
+El ataque de las chicas cocodrilo|Hombres G|1986|La cagaste... Burt Lancaster
+Temblando|Hombres G|1987|Estamos locos... ¿o qué?
 Vasos vacíos|Los Fabulosos Cadillacs|1988
-Siguiendo la luna|Los Fabulosos Cadillacs|1992
-Mal bicho|Los Fabulosos Cadillacs|1995
-Un poco de sangre|Maldita Vecindad|1991
+Siguiendo la luna|Los Fabulosos Cadillacs|1992|El león
+Mal bicho|Los Fabulosos Cadillacs|1995|Rey Azúcar
+Un poco de sangre|Maldita Vecindad|1991|El circo
 Vía láctea|Zoé|2006
 Reptilectric|Zoé|2008
-Arrullo de estrellas|Zoé|2013
-La muralla verde|Enanitos Verdes|1986
-Luz de día|Enanitos Verdes|1996
-Maldito duende|Héroes del Silencio|1990
-La chispa adecuada|Héroes del Silencio|1995
-Veneno vil|Fobia|1993
-Hipnotízame|Fobia|1995
+Arrullo de estrellas|Zoé|2013|Prográmaton
+La muralla verde|Enanitos Verdes|1986|Contrarreloj
+Luz de día|Enanitos Verdes|1996|Guerra gaucha
+Maldito duende|Héroes del Silencio|1990|Senderos de traición
+La chispa adecuada|Héroes del Silencio|1995|Avalancha
+Veneno vil|Fobia|1993|Leche
+Hipnotízame|Fobia|1995|Amor chiquito
 Más|Kinky|2002
-Los malaventurados no lloran|PXNDX|2005
-Narcisista por excelencia|PXNDX|2005
-Procedimientos para llegar a un común acuerdo|PXNDX|2005
+Los malaventurados no lloran|PXNDX|2005|Para ti con desprecio
+Narcisista por excelencia|PXNDX|2005|Para ti con desprecio
+Procedimientos para llegar a un común acuerdo|PXNDX|2005|Para ti con desprecio
 Frágil|Allison|2006
-Sognare|División Minúscula|2006
-Siento que|Jumbo|1999
-Llueve sobre la ciudad|Los Bunkers|2005
-Bailando solo|Los Bunkers|2013
+Sognare|División Minúscula|2006|Defensa personal
+Siento que|Jumbo|1999|Restaurant
+Llueve sobre la ciudad|Los Bunkers|2005|Vida de perros
+Bailando solo|Los Bunkers|2013|La velocidad de la luz
 Loco (Tu forma de ser)|Los Auténticos Decadentes|1989
-La guitarra|Los Auténticos Decadentes|1995
-Corazón|Los Auténticos Decadentes|1995
-Mr. P. Mosh|Plastilina Mosh|1998
+La guitarra|Los Auténticos Decadentes|1995|Mi vida loca
+Corazón|Los Auténticos Decadentes|1995|Mi vida loca
+Mr. P. Mosh|Plastilina Mosh|1998|Aquamosh
 Depende|Jarabe de Palo|1998
 Bonito|Jarabe de Palo|2003
-Mil horas|Los Abuelos de la Nada|1983
-Florecita rockera|Aterciopelados|1995
-Bolero falaz|Aterciopelados|1995
+Mil horas|Los Abuelos de la Nada|1983|Vasos y besos
+Florecita rockera|Aterciopelados|1995|El Dorado
+Bolero falaz|Aterciopelados|1995|El Dorado
 Sin documentos|Los Rodríguez|1993
-La raja de tu falda|Estopa|1999
+La raja de tu falda|Estopa|1999|Estopa
 #rg|e
-Dile|Don Omar|2003
-Danza kuduro|Don Omar|2010
-Gasolina|Daddy Yankee|2004
-Lo que pasó, pasó|Daddy Yankee|2004
-Rompe|Daddy Yankee|2005
-Rakata|Wisin & Yandel|2005
-Atrévete-te-te|Calle 13|2005
-Ay vamos|J Balvin|2014
-Ginza|J Balvin|2015
-Llamado de emergencia|Daddy Yankee|2008
-Lovumba|Daddy Yankee|2011
-Limbo|Daddy Yankee|2012
+Dile|Don Omar|2003|The Last Don
+Danza kuduro|Don Omar|2010|Meet the Orphans
+Gasolina|Daddy Yankee|2004|Barrio fino
+Lo que pasó, pasó|Daddy Yankee|2004|Barrio fino
+Rompe|Daddy Yankee|2005|Barrio fino en directo
+Rakata|Wisin & Yandel|2005|Pa'l mundo
+Atrévete-te-te|Calle 13|2005|Calle 13
+Ay vamos|J Balvin|2014|La familia
+Ginza|J Balvin|2015|Energía
+Llamado de emergencia|Daddy Yankee|2008|Talento de barrio
+Lovumba|Daddy Yankee|2011|Prestige
+Limbo|Daddy Yankee|2012|Prestige
 Dura|Daddy Yankee|2018
 Con calma|Daddy Yankee|2019
 Yo voy|Zion & Lennox|2004
-Dale Don dale|Don Omar|2003
+Dale Don dale|Don Omar|2003|The Last Don
 Reggaetón latino|Don Omar|2005
-Virtual diva|Don Omar|2009
+Virtual diva|Don Omar|2009|iDon
 Dutty love|Don Omar|2012
-Sexy movimiento|Wisin & Yandel|2007
-Ahora es|Wisin & Yandel|2007
-Abusadora|Wisin & Yandel|2009
-Algo me gusta de ti|Wisin & Yandel|2012
-El amor|Tito El Bambino|2009
-Llama al sol|Tito El Bambino|2011
-Candy|Plan B|2010
-Si no le contesto|Plan B|2010
-Es un secreto|Plan B|2010
-Fanática sensual|Plan B|2014
-Quiero bailar|Ivy Queen|2003
+Sexy movimiento|Wisin & Yandel|2007|Los extraterrestres
+Ahora es|Wisin & Yandel|2007|Los extraterrestres
+Abusadora|Wisin & Yandel|2009|La revolución
+Algo me gusta de ti|Wisin & Yandel|2012|Líderes
+El amor|Tito El Bambino|2009|El patrón
+Llama al sol|Tito El Bambino|2011|Invencible
+Candy|Plan B|2010|House of Pleasure
+Si no le contesto|Plan B|2010|House of Pleasure
+Es un secreto|Plan B|2010|House of Pleasure
+Fanática sensual|Plan B|2014|Love and Sex
+Quiero bailar|Ivy Queen|2003|Diva
 La pregunta|J Alvarez|2012
-No hay nadie como tú|Calle 13|2008
-La vuelta al mundo|Calle 13|2010
-Muerte en Hawái|Calle 13|2010
-Latinoamérica|Calle 13|2010
+No hay nadie como tú|Calle 13|2008|Los de atrás vienen conmigo
+La vuelta al mundo|Calle 13|2010|Entren los que quieran
+Muerte en Hawái|Calle 13|2010|Entren los que quieran
+Latinoamérica|Calle 13|2010|Entren los que quieran
 Travesuras|Nicky Jam|2014
-El perdón|Nicky Jam y Enrique Iglesias|2015
-Hasta el amanecer|Nicky Jam|2016
-6 AM|J Balvin y Farruko|2013
-Bobo|J Balvin|2016
-Safari|J Balvin|2016
-Borró cassette|Maluma|2015
-Sin contrato|Maluma|2015
+El perdón|Nicky Jam y Enrique Iglesias|2015|Fénix
+Hasta el amanecer|Nicky Jam|2016|Fénix
+6 AM|J Balvin y Farruko|2013|La familia
+Bobo|J Balvin|2016|Energía
+Safari|J Balvin|2016|Energía
+Borró cassette|Maluma|2015|Pretty Boy, Dirty Boy
+Sin contrato|Maluma|2015|Pretty Boy, Dirty Boy
 #ur|e
-El Makinón|Karol G|2021
+El Makinón|Karol G|2021|KG0516
 Mi ex tenía razón|Karol G|2023
 China|Anuel AA y Karol G|2019
 Secreto|Anuel AA y Karol G|2019
-Mi gente|J Balvin|2017
+Mi gente|J Balvin|2017|Vibras
 Reggaetón lento|CNCO|2016
-Felices los 4|Maluma|2017
-Hawái|Maluma|2020
-Provenza|Karol G|2022
-Si antes te hubiera conocido|Karol G|2024
+Felices los 4|Maluma|2017|F.A.M.E.
+Hawái|Maluma|2020|Papi Juancho
+Provenza|Karol G|2022|Mañana será bonito
+Si antes te hubiera conocido|Karol G|2024|Tropicoqueta
 La bebé (remix)|Yng Lvcas y Peso Pluma|2023
-El amante|Nicky Jam|2017
+El amante|Nicky Jam|2017|Fénix
 X (EQUIS)|Nicky Jam y J Balvin|2018
-Rojo|J Balvin|2020
-In da getto|J Balvin|2021
-Qué pretendes|J Balvin y Bad Bunny|2019
-La canción|J Balvin y Bad Bunny|2019
-El préstamo|Maluma|2018
-11 PM|Maluma|2019
-Dile que tú me quieres|Ozuna|2016
-Se preparó|Ozuna|2017
-El farsante|Ozuna|2017
+Rojo|J Balvin|2020|Colores
+In da getto|J Balvin|2021|Jose
+Qué pretendes|J Balvin y Bad Bunny|2019|Oasis
+La canción|J Balvin y Bad Bunny|2019|Oasis
+El préstamo|Maluma|2018|F.A.M.E.
+11 PM|Maluma|2019|11:11
+Dile que tú me quieres|Ozuna|2016|Odisea
+Se preparó|Ozuna|2017|Odisea
+El farsante|Ozuna|2017|Odisea
 La modelo|Ozuna y Cardi B|2017
-Caramelo|Ozuna|2020
+Caramelo|Ozuna|2020|ENOC
 Soy peor|Bad Bunny|2016
-Estamos bien|Bad Bunny|2018
-MÍA|Bad Bunny y Drake|2018
-Si veo a tu mamá|Bad Bunny|2020
-La noche de anoche|Bad Bunny y ROSALÍA|2020
-Ojitos lindos|Bad Bunny y Bomba Estéreo|2022
-Neverita|Bad Bunny|2022
-NUEVAYoL|Bad Bunny|2025
-Ahora me llama|Karol G y Bad Bunny|2017
+Estamos bien|Bad Bunny|2018|X 100PRE
+MÍA|Bad Bunny y Drake|2018|X 100PRE
+Si veo a tu mamá|Bad Bunny|2020|YHLQMDLG
+La noche de anoche|Bad Bunny y ROSALÍA|2020|El último tour del mundo
+Ojitos lindos|Bad Bunny y Bomba Estéreo|2022|Un verano sin ti
+Neverita|Bad Bunny|2022|Un verano sin ti
+NUEVAYoL|Bad Bunny|2025|Debí tirar más fotos
+Ahora me llama|Karol G y Bad Bunny|2017|Unstoppable
 Mi cama|Karol G|2018
-El barco|Karol G|2021
-MAMIII|Becky G y Karol G|2022
-Mientras me curo del cora|Karol G|2023
-Tattoo|Rauw Alejandro|2020
-Touching the sky|Rauw Alejandro|2024
+El barco|Karol G|2021|KG0516
+MAMIII|Becky G y Karol G|2022|Esquemas
+Mientras me curo del cora|Karol G|2023|Mañana será bonito
+Tattoo|Rauw Alejandro|2020|Afrodisíaco
+Touching the sky|Rauw Alejandro|2024|Cosa nuestra
 Feliz cumpleaños Ferxxo|Feid|2022
-Luna|Feid|2023
-Envolver|Anitta|2021
+Luna|Feid|2023|Mor, no le temas a la oscuridad
+Envolver|Anitta|2021|Versions of Me
 Downtown|Anitta y J Balvin|2017
 Mayores|Becky G y Bad Bunny|2017
 Sin pijama|Becky G y Natti Natasha|2018
@@ -524,85 +524,85 @@ Columbia|Quevedo|2023
 Criminal|Natti Natasha y Ozuna|2017
 Con altura|ROSALÍA y J Balvin|2019
 #ba|e
-Gavilán o paloma|José José|1977
+Gavilán o paloma|José José|1977|Reencuentro
 Lo pasado, pasado|José José|1978
 El Noa Noa|Juan Gabriel|1980
-Querida|Juan Gabriel|1984
-Hasta que te conocí|Juan Gabriel|1986
+Querida|Juan Gabriel|1984|Recuerdos II
+Hasta que te conocí|Juan Gabriel|1986|Pensamientos
 Vivir así es morir de amor|Camilo Sesto|1978
-Ahora te puedes marchar|Luis Miguel|1987
-Cuando calienta el sol|Luis Miguel|1987
-La incondicional|Luis Miguel|1988
-Suave|Luis Miguel|1993
+Ahora te puedes marchar|Luis Miguel|1987|Soy como quiero ser
+Cuando calienta el sol|Luis Miguel|1987|Soy como quiero ser
+La incondicional|Luis Miguel|1988|Busca una mujer
+Suave|Luis Miguel|1993|Aries
 Te amo|Franco de Vita|1988
-Amar y querer|José José|1977
+Amar y querer|José José|1977|Reencuentro
 Volcán|José José|1978
 Almohada|José José|1978
 Si me dejas ahora|José José|1979
 Preso|José José|1981
 Desesperado|José José|1982
-Lágrimas|José José|1983
-He renunciado a ti|José José|1983
+Lágrimas|José José|1983|Secretos
+He renunciado a ti|José José|1983|Secretos
 40 y 20|José José|1992
 Siempre en mi mente|Juan Gabriel|1978
-Caray|Juan Gabriel|1982
-Te lo pido por favor|Juan Gabriel|1986
-Pero qué necesidad|Juan Gabriel|1994
+Caray|Juan Gabriel|1982|Cosas de enamorados
+Te lo pido por favor|Juan Gabriel|1986|Pensamientos
+Pero qué necesidad|Juan Gabriel|1994|Gracias por esperar
 Abrázame muy fuerte|Juan Gabriel|2000
 La gata bajo la lluvia|Rocío Dúrcal|1981
 Palabra de honor|Luis Miguel|1984
-Culpable o no|Luis Miguel|1988
-Fría como el viento|Luis Miguel|1988
-Entrégate|Luis Miguel|1990
-Tengo todo excepto a ti|Luis Miguel|1990
-Inolvidable|Luis Miguel|1991
-No sé tú|Luis Miguel|1991
-La barca|Luis Miguel|1991
-Hasta que me olvides|Luis Miguel|1993
-Sueña|Luis Miguel|1996
-Por debajo de la mesa|Luis Miguel|1997
+Culpable o no|Luis Miguel|1988|Busca una mujer
+Fría como el viento|Luis Miguel|1988|Busca una mujer
+Entrégate|Luis Miguel|1990|20 años
+Tengo todo excepto a ti|Luis Miguel|1990|20 años
+Inolvidable|Luis Miguel|1991|Romance
+No sé tú|Luis Miguel|1991|Romance
+La barca|Luis Miguel|1991|Romance
+Hasta que me olvides|Luis Miguel|1993|Aries
+Sueña|Luis Miguel|1996|Nada es igual...
+Por debajo de la mesa|Luis Miguel|1997|Romances
 Ay amor|Ana Gabriel|1987
-Simplemente amigos|Ana Gabriel|1988
-Quién como tú|Ana Gabriel|1989
-Evidencias|Ana Gabriel|1992
+Simplemente amigos|Ana Gabriel|1988|Tierra de nadie
+Quién como tú|Ana Gabriel|1989|Tierra de nadie
+Evidencias|Ana Gabriel|1992|Silueta
 El amor de mi vida|Camilo Sesto|1978
 Perdóname|Camilo Sesto|1980
-Todo se derrumbó dentro de mí|Emmanuel|1980
-Quiero dormir cansado|Emmanuel|1980
-Toda la vida|Emmanuel|1986
-La chica de humo|Emmanuel|1989
-Bella señora|Emmanuel|1989
-No podrás|Cristian Castro|1992
-Nunca voy a olvidarte|Cristian Castro|1993
+Todo se derrumbó dentro de mí|Emmanuel|1980|Íntimamente
+Quiero dormir cansado|Emmanuel|1980|Íntimamente
+Toda la vida|Emmanuel|1986|Desnudo
+La chica de humo|Emmanuel|1989|Quisiera
+Bella señora|Emmanuel|1989|Quisiera
+No podrás|Cristian Castro|1992|Agua nueva
+Nunca voy a olvidarte|Cristian Castro|1993|Un segundo en el tiempo
 Lo mejor de mí|Cristian Castro|1997
 Azul|Cristian Castro|2001
-La soledad|Laura Pausini|1994
-Se fue|Laura Pausini|1994
-Amores extraños|Laura Pausini|1994
-Víveme|Laura Pausini|2004
-En cambio no|Laura Pausini|2008
-La cosa más bella|Eros Ramazzotti|1996
-Pisando fuerte|Alejandro Sanz|1991
-Mi soledad y yo|Alejandro Sanz|1995
-Corazón partío|Alejandro Sanz|1997
-Amiga mía|Alejandro Sanz|1997
-Quisiera ser|Alejandro Sanz|2000
+La soledad|Laura Pausini|1994|Laura Pausini
+Se fue|Laura Pausini|1994|Laura Pausini
+Amores extraños|Laura Pausini|1994|Laura Pausini
+Víveme|Laura Pausini|2004|Escucha
+En cambio no|Laura Pausini|2008|Primavera anticipada
+La cosa más bella|Eros Ramazzotti|1996|Donde hay música
+Pisando fuerte|Alejandro Sanz|1991|Viviendo deprisa
+Mi soledad y yo|Alejandro Sanz|1995|3
+Corazón partío|Alejandro Sanz|1997|Más
+Amiga mía|Alejandro Sanz|1997|Más
+Quisiera ser|Alejandro Sanz|2000|El alma al aire
 No es lo mismo|Alejandro Sanz|2003
-Mujeres|Ricardo Arjona|1993
-Te conozco|Ricardo Arjona|1993
-Historia de taxi|Ricardo Arjona|1994
-Señora de las cuatro décadas|Ricardo Arjona|1994
-Dime que no|Ricardo Arjona|1998
-El problema|Ricardo Arjona|2002
-Fuiste tú|Ricardo Arjona|2011
-No basta|Franco de Vita|1990
+Mujeres|Ricardo Arjona|1993|Animal nocturno
+Te conozco|Ricardo Arjona|1993|Animal nocturno
+Historia de taxi|Ricardo Arjona|1994|Historias
+Señora de las cuatro décadas|Ricardo Arjona|1994|Historias
+Dime que no|Ricardo Arjona|1998|Sin daños a terceros
+El problema|Ricardo Arjona|2002|Santo pecado
+Fuiste tú|Ricardo Arjona|2011|Independiente
+No basta|Franco de Vita|1990|Extranjero
 Tan enamorados|Ricardo Montaner|1988
-La cima del cielo|Ricardo Montaner|1989
-Me va a extrañar|Ricardo Montaner|1990
+La cima del cielo|Ricardo Montaner|1989|Un toque de misterio
+Me va a extrañar|Ricardo Montaner|1990|En el último lugar del mundo
 Como una ola|Rocío Jurado|1981
 Se nos rompió el amor|Rocío Jurado|1985
-Un velero llamado libertad|José Luis Perales|1979
-¿Y cómo es él?|José Luis Perales|1982
+Un velero llamado libertad|José Luis Perales|1979|Tiempo de otoño
+¿Y cómo es él?|José Luis Perales|1982|Entre el agua y el fuego
 Soy un truhán, soy un señor|Julio Iglesias|1977
 Me olvidé de vivir|Julio Iglesias|1978
 Hey|Julio Iglesias|1980
@@ -635,36 +635,36 @@ Secreto de amor|Joan Sebastian|2000
 La ley del monte|Vicente Fernández|1974
 Mujeres divinas|Vicente Fernández|1987
 Acá entre nos|Vicente Fernández|1992
-Estos celos|Vicente Fernández|2007
-Como quien pierde una estrella|Alejandro Fernández|1995
-Si tú supieras|Alejandro Fernández|1997
-No sé olvidar|Alejandro Fernández|1997
-Me dediqué a perderte|Alejandro Fernández|2004
-Hoy tengo ganas de ti|Alejandro Fernández|2013
-Caballero|Alejandro Fernández|2017
+Estos celos|Vicente Fernández|2007|Para siempre
+Como quien pierde una estrella|Alejandro Fernández|1995|Que seas muy feliz
+Si tú supieras|Alejandro Fernández|1997|Me estoy enamorando
+No sé olvidar|Alejandro Fernández|1997|Me estoy enamorando
+Me dediqué a perderte|Alejandro Fernández|2004|A corazón abierto
+Hoy tengo ganas de ti|Alejandro Fernández|2013|Confidencias
+Caballero|Alejandro Fernández|2017|Rompiendo fronteras
 Por mujeres como tú|Pepe Aguilar|1998
 Prometiste|Pepe Aguilar|2005
 Tatuajes|Joan Sebastian|1997
-Eso y más|Joan Sebastian|2006
+Eso y más|Joan Sebastian|2006|Más allá del sol
 Se me olvidó otra vez|Juan Gabriel|1975
 Fue tan poco tu cariño|Rocío Dúrcal|1978
 Amor eterno|Rocío Dúrcal|1984
 Costumbres|Rocío Dúrcal|1984
 Como tu mujer|Rocío Dúrcal|1988
-La media vuelta|Luis Miguel|1994
+La media vuelta|Luis Miguel|1994|Segundo romance
 #bn|e
 La puerta negra|Los Tigres del Norte|1986
 Jefe de jefes|Los Tigres del Norte|1997
 La Chona|Los Tucanes de Tijuana|1995
-Hermosa experiencia|Banda MS|2014
+Hermosa experiencia|Banda MS|2014|No me pidas perdón
 Te metiste|Ariel Camacho|2015
 La jaula de oro|Los Tigres del Norte|1984
 Golpes en el corazón|Los Tigres del Norte|1991
 La mesa del rincón|Los Tigres del Norte|1994
-Háblame de ti|Banda MS|2014
+Háblame de ti|Banda MS|2014|No me pidas perdón
 No me pidas perdón|Banda MS|2014
-Solo con verte|Banda MS|2016
-Tengo que colgar|Banda MS|2016
+Solo con verte|Banda MS|2016|Qué bendición
+Tengo que colgar|Banda MS|2016|Qué bendición
 El color de tus ojos|Banda MS|2017
 Te presumo|Banda El Recodo|2008
 Me gusta todo de ti|Banda El Recodo|2009
@@ -691,8 +691,8 @@ Te amo y te amo|La Adictiva|2014
 Mi vicio más grande|Banda El Recodo|2013
 Y llegaste tú|Banda El Recodo|2002
 #ct|e
-Adiós amor|Christian Nodal|2017
-De los besos que te di|Christian Nodal|2019
+Adiós amor|Christian Nodal|2017|Me dejé llevar
+De los besos que te di|Christian Nodal|2019|Ahora
 Botella tras botella|Gera MX y Christian Nodal|2021
 Ya no somos ni seremos|Christian Nodal|2022
 No se va|Grupo Frontera|2022
@@ -702,9 +702,9 @@ Bebe dame|Fuerza Regida y Grupo Frontera|2022
 Un x100to|Grupo Frontera y Bad Bunny|2023
 Ella baila sola|Eslabon Armado y Peso Pluma|2023
 La diabla|Xavi|2023
-Te fallé|Christian Nodal|2017
-Probablemente|Christian Nodal|2017
-No te contaron mal|Christian Nodal|2018
+Te fallé|Christian Nodal|2017|Me dejé llevar
+Probablemente|Christian Nodal|2017|Me dejé llevar
+No te contaron mal|Christian Nodal|2018|Ahora
 Dime cómo quieres|Christian Nodal y Ángela Aguilar|2020
 AYAYAY!|Christian Nodal|2020
 La boda del huitlacoche|Carin León|2021
@@ -715,312 +715,312 @@ Qué agonía|Yuridia y Ángela Aguilar|2022
 Está dañada|Ivan Cornejo|2021
 Con tus besos|Eslabon Armado|2020
 Jugaste y sufrí|Eslabon Armado|2020
-Nace un borracho|Christian Nodal|2019
+Nace un borracho|Christian Nodal|2019|Ahora
 Aquí abajo|Christian Nodal|2020
 La intención|Christian Nodal y Peso Pluma|2024
 Di que sí|Grupo Frontera|2022
 #cu|e
-Conga|Miami Sound Machine|1985
-Baila esta cumbia|Selena|1990
-Como la flor|Selena|1992
-Bidi bidi bom bom|Selena|1994
+Conga|Miami Sound Machine|1985|Primitive Love
+Baila esta cumbia|Selena|1990|Ven conmigo
+Como la flor|Selena|1992|Entre a mi mundo
+Bidi bidi bom bom|Selena|1994|Amor prohibido
 Amor prohibido|Selena|1994
 Cómo te voy a olvidar|Los Ángeles Azules|1996
 El listón de tu pelo|Los Ángeles Azules|1997
 17 años|Los Ángeles Azules|1997
-La carcacha|Selena|1992
-Si una vez|Selena|1994
-El chico del apartamento 512|Selena|1994
-Fotos y recuerdos|Selena|1994
-Techno cumbia|Selena|1994
-No me queda más|Selena|1994
+La carcacha|Selena|1992|Entre a mi mundo
+Si una vez|Selena|1994|Amor prohibido
+El chico del apartamento 512|Selena|1994|Amor prohibido
+Fotos y recuerdos|Selena|1994|Amor prohibido
+Techno cumbia|Selena|1994|Amor prohibido
+No me queda más|Selena|1994|Amor prohibido
 Tiene espinas el rosal|Grupo Cañaveral|1996
 Mi cucu|La Sonora Dinamita|1987
-Cumbia sobre el río|Celso Piña|2001
+Cumbia sobre el río|Celso Piña|2001|Barrio bravo
 Aunque no sea conmigo|Celso Piña|2002
 Oye mujer|Raymix|2017
-Tu cárcel|Los Bukis|1987
-Si no te hubieras ido|Marco Antonio Solís|1999
-Dónde estará mi primavera|Marco Antonio Solís|2001
-Más que tu amigo|Marco Antonio Solís|2003
-Y ahora te vas|Los Bukis|1987
-Cómo fui a enamorarme de ti|Los Bukis|1988
+Tu cárcel|Los Bukis|1987|Me volví a acordar de ti
+Si no te hubieras ido|Marco Antonio Solís|1999|Trozos de mi alma
+Dónde estará mi primavera|Marco Antonio Solís|2001|Más de mi alma
+Más que tu amigo|Marco Antonio Solís|2003|Tu amor o tu desprecio
+Y ahora te vas|Los Bukis|1987|Si me recuerdas
+Cómo fui a enamorarme de ti|Los Bukis|1988|Si me recuerdas
 A dónde vayas|Los Bukis|1989
-Mi mayor necesidad|Los Bukis|1992
+Mi mayor necesidad|Los Bukis|1992|Quiéreme
 #sa|e
-Periódico de ayer|Héctor Lavoe|1976
-El cantante|Héctor Lavoe|1978
-Pedro Navaja|Rubén Blades|1978
+Periódico de ayer|Héctor Lavoe|1976|De ti depende
+El cantante|Héctor Lavoe|1978|Comedia
+Pedro Navaja|Rubén Blades|1978|Siembra
 Ojalá que llueva café|Juan Luis Guerra|1989
-La bilirrubina|Juan Luis Guerra|1990
-La gota fría|Carlos Vives|1993
+La bilirrubina|Juan Luis Guerra|1990|Bachata rosa
+La gota fría|Carlos Vives|1993|Clásicos de la provincia
 La tierra del olvido|Carlos Vives|1995
 Idilio|Willie Colón|1993
-La vida es un carnaval|Celia Cruz|1998
+La vida es un carnaval|Celia Cruz|1998|Mi vida es cantar
 La negra tiene tumbao|Celia Cruz|2001
 Suavemente|Elvis Crespo|1998
-Valió la pena|Marc Anthony|2004
-Vivir mi vida|Marc Anthony|2013
-Yo no sé mañana|Luis Enrique|2009
-Te conozco bien|Marc Anthony|1995
-Y hubo alguien|Marc Anthony|1997
-Ahora quién|Marc Anthony|2004
-Qué precio tiene el cielo|Marc Anthony|2006
-Flor pálida|Marc Anthony|2013
-Parecen viernes|Marc Anthony|2019
+Valió la pena|Marc Anthony|2004|Amar sin mentiras
+Vivir mi vida|Marc Anthony|2013|3.0
+Yo no sé mañana|Luis Enrique|2009|Ciclos
+Te conozco bien|Marc Anthony|1995|Todo a su tiempo
+Y hubo alguien|Marc Anthony|1997|Contra la corriente
+Ahora quién|Marc Anthony|2004|Amar sin mentiras
+Qué precio tiene el cielo|Marc Anthony|2006|Sigo siendo yo
+Flor pálida|Marc Anthony|2013|3.0
+Parecen viernes|Marc Anthony|2019|Opus
 Quimbara|Celia Cruz|1974
 Yo viviré|Celia Cruz|2000
-Ríe y llora|Celia Cruz|2003
-Visa para un sueño|Juan Luis Guerra|1989
-A pedir su mano|Juan Luis Guerra|1990
-Rosalía|Juan Luis Guerra|1990
-El Niágara en bicicleta|Juan Luis Guerra|1998
-Las avispas|Juan Luis Guerra|2004
+Ríe y llora|Celia Cruz|2003|Regalo del alma
+Visa para un sueño|Juan Luis Guerra|1989|Ojalá que llueva café
+A pedir su mano|Juan Luis Guerra|1990|Bachata rosa
+Rosalía|Juan Luis Guerra|1990|Bachata rosa
+El Niágara en bicicleta|Juan Luis Guerra|1998|Ni es lo mismo ni es igual
+Las avispas|Juan Luis Guerra|2004|Para ti
 La llave de mi corazón|Juan Luis Guerra|2007
-Tu sonrisa|Elvis Crespo|1998
+Tu sonrisa|Elvis Crespo|1998|Suavemente
 Píntame|Elvis Crespo|1999
-Fruta fresca|Carlos Vives|1999
-Carito|Carlos Vives|2001
-Volví a nacer|Carlos Vives|2012
+Fruta fresca|Carlos Vives|1999|El amor de mi tierra
+Carito|Carlos Vives|2001|Déjame entrar
+Volví a nacer|Carlos Vives|2012|Corazón profundo
 Que alguien me diga|Gilberto Santa Rosa|1999
 Cali pachanguero|Grupo Niche|1984
 Una aventura|Grupo Niche|1990
 Gotas de lluvia|Grupo Niche|1994
 Es mentiroso|Olga Tañón|1996
-Plástico|Rubén Blades|1978
-Decisiones|Rubén Blades|1984
+Plástico|Rubén Blades|1978|Siembra
+Decisiones|Rubén Blades|1984|Buscando América
 Amor y control|Rubén Blades|1992
-Amor narcótico|Chichi Peralta|1997
-Procura|Chichi Peralta|1997
+Amor narcótico|Chichi Peralta|1997|Pa' otro la'o
+Procura|Chichi Peralta|1997|Pa' otro la'o
 Mi tierra|Gloria Estefan|1993
-Con los años que me quedan|Gloria Estefan|1993
+Con los años que me quedan|Gloria Estefan|1993|Mi tierra
 Abriendo puertas|Gloria Estefan|1995
 La gozadera|Gente de Zona y Marc Anthony|2015
 Llorarás|Dimensión Latina|1975
 Ven, devórame otra vez|Lalo Rodríguez|1988
 Gitana|Willie Colón|1984
 #bc|e
-Burbujas de amor|Juan Luis Guerra|1990
-Obsesión|Aventura|2002
-Ella y yo|Aventura|2005
-Corazón sin cara|Prince Royce|2010
-Darte un beso|Prince Royce|2013
-Propuesta indecente|Romeo Santos|2013
-Eres mía|Romeo Santos|2014
-Un beso|Aventura|2005
-Mi corazoncito|Aventura|2007
-El perdedor|Aventura|2007
-Por un segundo|Aventura|2009
-Dile al amor|Aventura|2009
+Burbujas de amor|Juan Luis Guerra|1990|Bachata rosa
+Obsesión|Aventura|2002|We Broke the Rules
+Ella y yo|Aventura|2005|God's Project
+Corazón sin cara|Prince Royce|2010|Prince Royce
+Darte un beso|Prince Royce|2013|Soy el mismo
+Propuesta indecente|Romeo Santos|2013|Fórmula, vol. 2
+Eres mía|Romeo Santos|2014|Fórmula, vol. 2
+Un beso|Aventura|2005|God's Project
+Mi corazoncito|Aventura|2007|K.O.B. Live
+El perdedor|Aventura|2007|K.O.B. Live
+Por un segundo|Aventura|2009|The Last
+Dile al amor|Aventura|2009|The Last
 Inmortal|Aventura|2019
-You|Romeo Santos|2011
-Promise|Romeo Santos|2011
-Odio|Romeo Santos y Drake|2014
-Imitadora|Romeo Santos|2017
-Stand by me|Prince Royce|2010
-Las cosas pequeñas|Prince Royce|2012
-Deja vu|Prince Royce y Shakira|2017
-Carita de inocente|Prince Royce|2020
+You|Romeo Santos|2011|Fórmula, vol. 1
+Promise|Romeo Santos|2011|Fórmula, vol. 1
+Odio|Romeo Santos y Drake|2014|Fórmula, vol. 2
+Imitadora|Romeo Santos|2017|Golden
+Stand by me|Prince Royce|2010|Prince Royce
+Las cosas pequeñas|Prince Royce|2012|Phase II
+Deja vu|Prince Royce y Shakira|2017|Five
+Carita de inocente|Prince Royce|2020|Alter Ego
 Bachata rosa|Juan Luis Guerra|1990
-Estrellitas y duendes|Juan Luis Guerra|1990
-Frío, frío|Juan Luis Guerra|1992
+Estrellitas y duendes|Juan Luis Guerra|1990|Bachata rosa
+Frío, frío|Juan Luis Guerra|1992|Areíto
 Hoja en blanco|Monchy & Alexandra|1999
 Dos locos|Monchy & Alexandra|2002
-Solo por un beso|Aventura|2002
+Solo por un beso|Aventura|2002|We Broke the Rules
 Volví|Aventura y Bad Bunny|2021
-Llévame contigo|Romeo Santos|2011
-Cancioncitas de amor|Romeo Santos|2014
-Yo también|Romeo Santos|2014
-La bachata|Manuel Turizo|2022
-Bachata en Fukuoka|Juan Luis Guerra|2010
+Llévame contigo|Romeo Santos|2011|Fórmula, vol. 1
+Cancioncitas de amor|Romeo Santos|2014|Fórmula, vol. 2
+Yo también|Romeo Santos|2014|Fórmula, vol. 2
+La bachata|Manuel Turizo|2022|2000
+Bachata en Fukuoka|Juan Luis Guerra|2010|A son de guerra
 Perdidos|Monchy & Alexandra|2004
 No es una novela|Monchy & Alexandra|2004
 Te extraño|Xtreme|2006
-Rechazame|Prince Royce|2010
-El amor que perdimos|Prince Royce|2010
+Rechazame|Prince Royce|2010|Prince Royce
+El amor que perdimos|Prince Royce|2010|Prince Royce
 #pi|i
-Firework|Katy Perry|2010
-Rolling in the deep|Adele|2010
+Firework|Katy Perry|2010|Teenage Dream
+Rolling in the deep|Adele|2010|21
 Party rock anthem|LMFAO|2011
-Uptown funk|Mark Ronson y Bruno Mars|2014
-Shake it off|Taylor Swift|2014
-Sorry|Justin Bieber|2015
-Shape of you|Ed Sheeran|2017
+Uptown funk|Mark Ronson y Bruno Mars|2014|Uptown Special
+Shake it off|Taylor Swift|2014|1989
+Sorry|Justin Bieber|2015|Purpose
+Shape of you|Ed Sheeran|2017|Divide
 Thank u, next|Ariana Grande|2018
-Bad guy|Billie Eilish|2019
-Blinding lights|The Weeknd|2019
-Levitating|Dua Lipa|2020
-As it was|Harry Styles|2022
-Flowers|Miley Cyrus|2023
-Espresso|Sabrina Carpenter|2024
-Birds of a feather|Billie Eilish|2024
+Bad guy|Billie Eilish|2019|When We All Fall Asleep, Where Do We Go?
+Blinding lights|The Weeknd|2019|After Hours
+Levitating|Dua Lipa|2020|Future Nostalgia
+As it was|Harry Styles|2022|Harry's House
+Flowers|Miley Cyrus|2023|Endless Summer Vacation
+Espresso|Sabrina Carpenter|2024|Short n' Sweet
+Birds of a feather|Billie Eilish|2024|Hit Me Hard and Soft
 Good luck, babe!|Chappell Roan|2024
-Only girl|Rihanna|2010
-We found love|Rihanna|2011
-Diamonds|Rihanna|2012
-Work|Rihanna|2016
+Only girl|Rihanna|2010|Loud
+We found love|Rihanna|2011|Talk That Talk
+Diamonds|Rihanna|2012|Unapologetic
+Work|Rihanna|2016|Anti
 Born this way|Lady Gaga|2011
-Shallow|Lady Gaga y Bradley Cooper|2018
-Die with a smile|Lady Gaga y Bruno Mars|2024
-Abracadabra|Lady Gaga|2025
-California gurls|Katy Perry|2010
+Shallow|Lady Gaga y Bradley Cooper|2018|A Star Is Born
+Die with a smile|Lady Gaga y Bruno Mars|2024|Mayhem
+Abracadabra|Lady Gaga|2025|Mayhem
+California gurls|Katy Perry|2010|Teenage Dream
 Teenage dream|Katy Perry|2010
-Last Friday night|Katy Perry|2010
-Roar|Katy Perry|2013
-Dark horse|Katy Perry|2013
-Blank space|Taylor Swift|2014
-Look what you made me do|Taylor Swift|2017
-Cruel summer|Taylor Swift|2019
-Anti-hero|Taylor Swift|2022
-Just the way you are|Bruno Mars|2010
-Grenade|Bruno Mars|2010
-The lazy song|Bruno Mars|2010
-Locked out of heaven|Bruno Mars|2012
-When I was your man|Bruno Mars|2012
+Last Friday night|Katy Perry|2010|Teenage Dream
+Roar|Katy Perry|2013|Prism
+Dark horse|Katy Perry|2013|Prism
+Blank space|Taylor Swift|2014|1989
+Look what you made me do|Taylor Swift|2017|Reputation
+Cruel summer|Taylor Swift|2019|Lover
+Anti-hero|Taylor Swift|2022|Midnights
+Just the way you are|Bruno Mars|2010|Doo-Wops & Hooligans
+Grenade|Bruno Mars|2010|Doo-Wops & Hooligans
+The lazy song|Bruno Mars|2010|Doo-Wops & Hooligans
+Locked out of heaven|Bruno Mars|2012|Unorthodox Jukebox
+When I was your man|Bruno Mars|2012|Unorthodox Jukebox
 24K magic|Bruno Mars|2016
-That's what I like|Bruno Mars|2016
-Mirrors|Justin Timberlake|2013
+That's what I like|Bruno Mars|2016|24K Magic
+Mirrors|Justin Timberlake|2013|The 20/20 Experience
 Can't stop the feeling!|Justin Timberlake|2016
-Baby|Justin Bieber|2010
-Love yourself|Justin Bieber|2015
-What do you mean?|Justin Bieber|2015
-Peaches|Justin Bieber|2021
+Baby|Justin Bieber|2010|My World 2.0
+Love yourself|Justin Bieber|2015|Purpose
+What do you mean?|Justin Bieber|2015|Purpose
+Peaches|Justin Bieber|2021|Justice
 Stay|The Kid LAROI y Justin Bieber|2021
-Problem|Ariana Grande|2014
-One last time|Ariana Grande|2014
-Into you|Ariana Grande|2016
-7 rings|Ariana Grande|2019
-We can't be friends|Ariana Grande|2024
-Thinking out loud|Ed Sheeran|2014
-Perfect|Ed Sheeran|2017
-Bad habits|Ed Sheeran|2021
-New rules|Dua Lipa|2017
-Don't start now|Dua Lipa|2019
-Houdini|Dua Lipa|2023
-Can't feel my face|The Weeknd|2015
+Problem|Ariana Grande|2014|My Everything
+One last time|Ariana Grande|2014|My Everything
+Into you|Ariana Grande|2016|Dangerous Woman
+7 rings|Ariana Grande|2019|Thank U, Next
+We can't be friends|Ariana Grande|2024|Eternal Sunshine
+Thinking out loud|Ed Sheeran|2014|X (Multiply)
+Perfect|Ed Sheeran|2017|Divide
+Bad habits|Ed Sheeran|2021|Equals
+New rules|Dua Lipa|2017|Dua Lipa
+Don't start now|Dua Lipa|2019|Future Nostalgia
+Houdini|Dua Lipa|2023|Radical Optimism
+Can't feel my face|The Weeknd|2015|Beauty Behind the Madness
 Starboy|The Weeknd|2016
-Save your tears|The Weeknd|2020
-Sign of the times|Harry Styles|2017
-Watermelon sugar|Harry Styles|2019
-Wrecking ball|Miley Cyrus|2013
-Please please please|Sabrina Carpenter|2024
-Taste|Sabrina Carpenter|2024
-Manchild|Sabrina Carpenter|2025
+Save your tears|The Weeknd|2020|After Hours
+Sign of the times|Harry Styles|2017|Harry Styles
+Watermelon sugar|Harry Styles|2019|Fine Line
+Wrecking ball|Miley Cyrus|2013|Bangerz
+Please please please|Sabrina Carpenter|2024|Short n' Sweet
+Taste|Sabrina Carpenter|2024|Short n' Sweet
+Manchild|Sabrina Carpenter|2025|Man's Best Friend
 Lovely|Billie Eilish y Khalid|2018
 What was I made for?|Billie Eilish|2023
-Drivers license|Olivia Rodrigo|2021
-Good 4 u|Olivia Rodrigo|2021
-Vampire|Olivia Rodrigo|2023
-Give me everything|Pitbull|2011
+Drivers license|Olivia Rodrigo|2021|Sour
+Good 4 u|Olivia Rodrigo|2021|Sour
+Vampire|Olivia Rodrigo|2023|Guts
+Give me everything|Pitbull|2011|Planet Pit
 Timber|Pitbull y Kesha|2013
-We r who we r|Kesha|2010
+We r who we r|Kesha|2010|Cannibal
 Moves like Jagger|Maroon 5|2011
-Sugar|Maroon 5|2014
-Chandelier|Sia|2014
-Unstoppable|Sia|2016
-What makes you beautiful|One Direction|2011
-Story of my life|One Direction|2013
-Night changes|One Direction|2014
-Someone like you|Adele|2011
-Set fire to the rain|Adele|2011
+Sugar|Maroon 5|2014|V
+Chandelier|Sia|2014|1000 Forms of Fear
+Unstoppable|Sia|2016|This Is Acting
+What makes you beautiful|One Direction|2011|Up All Night
+Story of my life|One Direction|2013|Midnight Memories
+Night changes|One Direction|2014|Four
+Someone like you|Adele|2011|21
+Set fire to the rain|Adele|2011|21
 Skyfall|Adele|2012
-Hello|Adele|2015
-Easy on me|Adele|2021
-Lose you to love me|Selena Gomez|2019
+Hello|Adele|2015|25
+Easy on me|Adele|2021|30
+Lose you to love me|Selena Gomez|2019|Rare
 Calm down|Rema y Selena Gomez|2022
 Stitches|Shawn Mendes|2015
 Señorita|Shawn Mendes y Camila Cabello|2019
-Havana|Camila Cabello|2017
+Havana|Camila Cabello|2017|Camila
 Call me maybe|Carly Rae Jepsen|2011
-Somebody that I used to know|Gotye|2011
-Happy|Pharrell Williams|2013
-All of me|John Legend|2013
-Royals|Lorde|2013
+Somebody that I used to know|Gotye|2011|Making Mirrors
+Happy|Pharrell Williams|2013|G I R L
+All of me|John Legend|2013|Love in the Future
+Royals|Lorde|2013|Pure Heroine
 Dance monkey|Tones And I|2019
 Lose control|Teddy Swims|2023
-Beautiful things|Benson Boone|2024
-Pink Pony Club|Chappell Roan|2020
+Beautiful things|Benson Boone|2024|Fireworks & Rollerblades
+Pink Pony Club|Chappell Roan|2020|The Rise and Fall of a Midwest Princess
 #p0|i
-Wannabe|Spice Girls|1996
+Wannabe|Spice Girls|1996|Spice
 ...Baby one more time|Britney Spears|1998
 Oops!... I did it again|Britney Spears|2000
-Toxic|Britney Spears|2003
-I want it that way|Backstreet Boys|1999
-Umbrella|Rihanna|2007
-Poker face|Lady Gaga|2008
-Bad romance|Lady Gaga|2009
-Black or white|Michael Jackson|1991
-Vogue|Madonna|1990
-Hung up|Madonna|2005
-I will always love you|Whitney Houston|1992
-(You drive me) crazy|Britney Spears|1999
-I'm a slave 4 U|Britney Spears|2001
-Gimme more|Britney Spears|2007
-Womanizer|Britney Spears|2008
+Toxic|Britney Spears|2003|In the Zone
+I want it that way|Backstreet Boys|1999|Millennium
+Umbrella|Rihanna|2007|Good Girl Gone Bad
+Poker face|Lady Gaga|2008|The Fame
+Bad romance|Lady Gaga|2009|The Fame Monster
+Black or white|Michael Jackson|1991|Dangerous
+Vogue|Madonna|1990|I'm Breathless
+Hung up|Madonna|2005|Confessions on a Dance Floor
+I will always love you|Whitney Houston|1992|The Bodyguard
+(You drive me) crazy|Britney Spears|1999|...Baby One More Time
+I'm a slave 4 U|Britney Spears|2001|Britney
+Gimme more|Britney Spears|2007|Blackout
+Womanizer|Britney Spears|2008|Circus
 Circus|Britney Spears|2008
-As long as you love me|Backstreet Boys|1997
+As long as you love me|Backstreet Boys|1997|Backstreet's Back
 Everybody (Backstreet's back)|Backstreet Boys|1997
-Larger than life|Backstreet Boys|1999
-Bye bye bye|*NSYNC|2000
-It's gonna be me|*NSYNC|2000
-Genie in a bottle|Christina Aguilera|1999
-Beautiful|Christina Aguilera|2002
-Ain't no other man|Christina Aguilera|2006
-SOS|Rihanna|2006
-Don't stop the music|Rihanna|2007
-Just dance|Lady Gaga|2008
-Paparazzi|Lady Gaga|2008
-Alejandro|Lady Gaga|2009
-Telephone|Lady Gaga y Beyoncé|2009
-I kissed a girl|Katy Perry|2008
-Hot n cold|Katy Perry|2008
-Love story|Taylor Swift|2008
-You belong with me|Taylor Swift|2008
-Cry me a river|Justin Timberlake|2002
-SexyBack|Justin Timberlake|2006
-Party in the U.S.A.|Miley Cyrus|2009
-Where is the love?|Black Eyed Peas|2003
-Pump it|Black Eyed Peas|2005
-I gotta feeling|Black Eyed Peas|2009
-Boom boom pow|Black Eyed Peas|2009
+Larger than life|Backstreet Boys|1999|Millennium
+Bye bye bye|*NSYNC|2000|No Strings Attached
+It's gonna be me|*NSYNC|2000|No Strings Attached
+Genie in a bottle|Christina Aguilera|1999|Christina Aguilera
+Beautiful|Christina Aguilera|2002|Stripped
+Ain't no other man|Christina Aguilera|2006|Back to Basics
+SOS|Rihanna|2006|A Girl like Me
+Don't stop the music|Rihanna|2007|Good Girl Gone Bad
+Just dance|Lady Gaga|2008|The Fame
+Paparazzi|Lady Gaga|2008|The Fame
+Alejandro|Lady Gaga|2009|The Fame Monster
+Telephone|Lady Gaga y Beyoncé|2009|The Fame Monster
+I kissed a girl|Katy Perry|2008|One of the Boys
+Hot n cold|Katy Perry|2008|One of the Boys
+Love story|Taylor Swift|2008|Fearless
+You belong with me|Taylor Swift|2008|Fearless
+Cry me a river|Justin Timberlake|2002|Justified
+SexyBack|Justin Timberlake|2006|FutureSex/LoveSounds
+Party in the U.S.A.|Miley Cyrus|2009|The Time of Our Lives
+Where is the love?|Black Eyed Peas|2003|Elephunk
+Pump it|Black Eyed Peas|2005|Monkey Business
+I gotta feeling|Black Eyed Peas|2009|The E.N.D.
+Boom boom pow|Black Eyed Peas|2009|The E.N.D.
 I know you want me|Pitbull|2009
-Tik tok|Kesha|2009
-This love|Maroon 5|2002
-She will be loved|Maroon 5|2002
+Tik tok|Kesha|2009|Animal
+This love|Maroon 5|2002|Songs About Jane
+She will be loved|Maroon 5|2002|Songs About Jane
 Believe|Cher|1998
-Barbie girl|Aqua|1997
+Barbie girl|Aqua|1997|Aquarium
 My heart will go on|Céline Dion|1997
 Mambo No. 5|Lou Bega|1999
 Murder on the dancefloor|Sophie Ellis-Bextor|2001
-Whenever, wherever|Shakira|2001
-Hips don't lie|Shakira y Wyclef Jean|2006
+Whenever, wherever|Shakira|2001|Laundry Service
+Hips don't lie|Shakira y Wyclef Jean|2006|Oral Fixation, vol. 2
 #di|i
-Dancing queen|ABBA|1976
-Stayin' alive|Bee Gees|1977
+Dancing queen|ABBA|1976|Arrival
+Stayin' alive|Bee Gees|1977|Saturday Night Fever
 I will survive|Gloria Gaynor|1978
-Billie Jean|Michael Jackson|1982
-Girls just want to have fun|Cyndi Lauper|1983
-Material girl|Madonna|1984
+Billie Jean|Michael Jackson|1982|Thriller
+Girls just want to have fun|Cyndi Lauper|1983|She's So Unusual
+Material girl|Madonna|1984|Like a Virgin
 Like a prayer|Madonna|1989
-Take on me|a-ha|1985
-I wanna dance with somebody|Whitney Houston|1987
-Don't stop 'til you get enough|Michael Jackson|1979
-Rock with you|Michael Jackson|1979
-Beat it|Michael Jackson|1982
+Take on me|a-ha|1985|Hunting High and Low
+I wanna dance with somebody|Whitney Houston|1987|Whitney
+Don't stop 'til you get enough|Michael Jackson|1979|Off the Wall
+Rock with you|Michael Jackson|1979|Off the Wall
+Beat it|Michael Jackson|1982|Thriller
 Thriller|Michael Jackson|1982
 Bad|Michael Jackson|1987
-Smooth criminal|Michael Jackson|1987
+Smooth criminal|Michael Jackson|1987|Bad
 Like a virgin|Madonna|1984
 Into the groove|Madonna|1985
-La isla bonita|Madonna|1986
-How will I know|Whitney Houston|1985
+La isla bonita|Madonna|1986|True Blue
+How will I know|Whitney Houston|1985|Whitney Houston
 Waterloo|ABBA|1974
-Mamma mia|ABBA|1975
+Mamma mia|ABBA|1975|ABBA
 Fernando|ABBA|1976
 Gimme! Gimme! Gimme!|ABBA|1979
-The winner takes it all|ABBA|1980
+The winner takes it all|ABBA|1980|Super Trouper
 Night fever|Bee Gees|1977
-How deep is your love|Bee Gees|1977
+How deep is your love|Bee Gees|1977|Saturday Night Fever
 September|Earth, Wind & Fire|1978
 Boogie wonderland|Earth, Wind & Fire|1979
 Y.M.C.A.|Village People|1978
@@ -1028,86 +1028,86 @@ Hot stuff|Donna Summer|1979
 Le freak|CHIC|1978
 Ring my bell|Anita Ward|1979
 It's raining men|The Weather Girls|1982
-Time after time|Cyndi Lauper|1983
+Time after time|Cyndi Lauper|1983|She's So Unusual
 Sweet dreams|Eurythmics|1983
 Tainted love|Soft Cell|1981
 What a feeling|Irene Cara|1983
-Wake me up before you go-go|Wham!|1984
+Wake me up before you go-go|Wham!|1984|Make It Big
 Last Christmas|Wham!|1984
-Careless whisper|George Michael|1984
+Careless whisper|George Michael|1984|Make It Big
 Faith|George Michael|1987
 Purple rain|Prince|1984
-Kiss|Prince|1986
-Never gonna give you up|Rick Astley|1987
+Kiss|Prince|1986|Parade
+Never gonna give you up|Rick Astley|1987|Whenever You Need Somebody
 #hh|i
-Crazy in love|Beyoncé|2003
-Say my name|Destiny's Child|1999
+Crazy in love|Beyoncé|2003|Dangerously in Love
+Say my name|Destiny's Child|1999|The Writing's on the Wall
 Survivor|Destiny's Child|2001
-Irreplaceable|Beyoncé|2006
-Halo|Beyoncé|2008
-Single ladies|Beyoncé|2008
-Love on top|Beyoncé|2011
-Texas hold 'em|Beyoncé|2024
+Irreplaceable|Beyoncé|2006|B'Day
+Halo|Beyoncé|2008|I Am... Sasha Fierce
+Single ladies|Beyoncé|2008|I Am... Sasha Fierce
+Love on top|Beyoncé|2011|4
+Texas hold 'em|Beyoncé|2024|Cowboy Carter
 Gangsta's paradise|Coolio|1995
 All I want for Christmas is you|Mariah Carey|1994
-We belong together|Mariah Carey|2005
-The real slim shady|Eminem|2000
-Without me|Eminem|2002
-Lose yourself|Eminem|2002
-Love the way you lie|Eminem y Rihanna|2010
-Hot in herre|Nelly|2002
-Hey ya!|OutKast|2003
-In da club|50 Cent|2003
-Yeah!|USHER|2004
-Low|Flo Rida|2007
-Say so|Doja Cat|2019
-Paint the town red|Doja Cat|2023
-Sunflower|Post Malone y Swae Lee|2018
-Circles|Post Malone|2019
-Kill Bill|SZA|2022
+We belong together|Mariah Carey|2005|The Emancipation of Mimi
+The real slim shady|Eminem|2000|The Marshall Mathers LP
+Without me|Eminem|2002|The Eminem Show
+Lose yourself|Eminem|2002|8 Mile
+Love the way you lie|Eminem y Rihanna|2010|Recovery
+Hot in herre|Nelly|2002|Nellyville
+Hey ya!|OutKast|2003|Speakerboxxx/The Love Below
+In da club|50 Cent|2003|Get Rich or Die Tryin'
+Yeah!|USHER|2004|Confessions
+Low|Flo Rida|2007|Mail on Sunday
+Say so|Doja Cat|2019|Hot Pink
+Paint the town red|Doja Cat|2023|Scarlet
+Sunflower|Post Malone y Swae Lee|2018|Hollywood's Bleeding
+Circles|Post Malone|2019|Hollywood's Bleeding
+Kill Bill|SZA|2022|SOS (SZA)
 Not like us|Kendrick Lamar|2024
 A bar song (tipsy)|Shaboozey|2024
 Ice ice baby|Vanilla Ice|1990
 U can't touch this|MC Hammer|1990
 Jump around|House Of Pain|1992
-Waterfalls|TLC|1994
-No scrubs|TLC|1999
+Waterfalls|TLC|1994|CrazySexyCool
+No scrubs|TLC|1999|FanMail
 California love|2Pac|1995
 No diggity|Blackstreet|1996
-Killing me softly with his song|Fugees|1996
+Killing me softly with his song|Fugees|1996|The Score
 It wasn't me|Shaggy|2000
-Fallin'|Alicia Keys|2001
-If I ain't got you|Alicia Keys|2003
-No one|Alicia Keys|2007
-Get busy|Sean Paul|2002
-Temperature|Sean Paul|2005
-Dilemma|Nelly|2002
-Stronger|Kanye West|2007
+Fallin'|Alicia Keys|2001|Songs in A Minor
+If I ain't got you|Alicia Keys|2003|The Diary of Alicia Keys
+No one|Alicia Keys|2007|As I Am
+Get busy|Sean Paul|2002|Dutty Rock
+Temperature|Sean Paul|2005|The Trinity
+Dilemma|Nelly|2002|Nellyville
+Stronger|Kanye West|2007|Graduation
 Airplanes|B.o.B|2010
 DJ got us fallin' in love|USHER|2010
-Can't hold us|Macklemore & Ryan Lewis|2011
-Thrift shop|Macklemore & Ryan Lewis|2012
+Can't hold us|Macklemore & Ryan Lewis|2011|The Heist
+Thrift shop|Macklemore & Ryan Lewis|2012|The Heist
 See you again|Wiz Khalifa|2015
-One dance|Drake|2016
+One dance|Drake|2016|Views
 Old town road|Lil Nas X|2019
-Fantasy|Mariah Carey|1995
-Always be my baby|Mariah Carey|1995
+Fantasy|Mariah Carey|1995|Daydream
+Always be my baby|Mariah Carey|1995|Daydream
 Rapper's delight|The Sugarhill Gang|1979
 #el|i
-Get lucky|Daft Punk|2013
+Get lucky|Daft Punk|2013|Random Access Memories
 One kiss|Calvin Harris y Dua Lipa|2018
-Titanium|David Guetta y Sia|2011
+Titanium|David Guetta y Sia|2011|Nothing but the Beat
 Rhythm is a dancer|Snap!|1992
 What is love|Haddaway|1993
 The rhythm of the night|Corona|1993
 Blue (Da ba dee)|Eiffel 65|1998
 Levels|Avicii|2011
-Wake me up|Avicii|2013
+Wake me up|Avicii|2013|True
 I'm good (blue)|David Guetta y Bebe Rexha|2022
-Summer|Calvin Harris|2014
-Around the world|Daft Punk|1997
-One more time|Daft Punk|2000
-Harder, better, faster, stronger|Daft Punk|2001
+Summer|Calvin Harris|2014|Motion
+Around the world|Daft Punk|1997|Homework
+One more time|Daft Punk|2000|Discovery
+Harder, better, faster, stronger|Daft Punk|2001|Discovery
 Don't you worry child|Swedish House Mafia|2012
 Animals|Martin Garrix|2013
 Faded|Alan Walker|2015
@@ -1130,35 +1130,35 @@ Porcelain|Moby|1999
 Children|Robert Miles|1995
 Insomnia|Faithless|1995
 L'amour toujours|Gigi D'Agostino|1999
-Hey brother|Avicii|2013
+Hey brother|Avicii|2013|True
 The nights|Avicii|2014
 Waiting for love|Avicii|2015
-Memories|David Guetta|2009
-Without you|David Guetta|2011
-Feel so close|Calvin Harris|2011
+Memories|David Guetta|2009|One Love
+Without you|David Guetta|2011|Nothing but the Beat
+Feel so close|Calvin Harris|2011|18 Months
 This is what you came for|Calvin Harris|2016
 Latch|Disclosure|2012
 #kp|i
 APT.|ROSÉ y Bruno Mars|2024
-Golden|HUNTR/X|2025
+Golden|HUNTR/X|2025|KPop Demon Hunters
 Gangnam style|PSY|2012
 Dynamite|BTS|2020
 Butter|BTS|2021
-Boy with luv|BTS|2019
+Boy with luv|BTS|2019|Map of the Soul: Persona
 Permission to dance|BTS|2021
-DNA|BTS|2017
-Fake love|BTS|2018
-Spring day|BTS|2017
+DNA|BTS|2017|Love Yourself: Her
+Fake love|BTS|2018|Love Yourself: Tear
+Spring day|BTS|2017|You Never Walk Alone
 DDU-DU DDU-DU|BLACKPINK|2018
-How you like that|BLACKPINK|2020
+How you like that|BLACKPINK|2020|The Album
 Kill this love|BLACKPINK|2019
-Pink venom|BLACKPINK|2022
+Pink venom|BLACKPINK|2022|Born Pink
 Boombayah|BLACKPINK|2016
-Standing next to you|Jung Kook|2023
-Seven|Jung Kook|2023
-Who|Jimin|2024
-Super shy|NewJeans|2023
-Hype boy|NewJeans|2022
+Standing next to you|Jung Kook|2023|Golden
+Seven|Jung Kook|2023|Golden
+Who|Jimin|2024|Muse
+Super shy|NewJeans|2023|Get Up
+Hype boy|NewJeans|2022|New Jeans
 Ditto|NewJeans|2022
 TT|TWICE|2016
 Fancy|TWICE|2019
@@ -1167,24 +1167,24 @@ Fantastic baby|BIGBANG|2012
 God's menu|Stray Kids|2020
 Antifragile|LE SSERAFIM|2022
 Love dive|IVE|2022
-Soda pop|Saja Boys|2025
-Your idol|Saja Boys|2025
+Soda pop|Saja Boys|2025|KPop Demon Hunters
+Your idol|Saja Boys|2025|KPop Demon Hunters
 Gentleman|PSY|2013
 Gee|Girls' Generation|2009
 Sorry, sorry|Super Junior|2009
 Magnetic|ILLIT|2024
 #rc|i
 Hound dog|Elvis Presley|1956
-Twist and shout|The Beatles|1963
+Twist and shout|The Beatles|1963|Please Please Me
 Hey Jude|The Beatles|1968
 Let it be|The Beatles|1970
 (I can't get no) Satisfaction|The Rolling Stones|1965
-Stairway to heaven|Led Zeppelin|1971
-Bohemian rhapsody|Queen|1975
-We will rock you|Queen|1977
-Don't stop me now|Queen|1978
+Stairway to heaven|Led Zeppelin|1971|Led Zeppelin IV
+Bohemian rhapsody|Queen|1975|A Night at the Opera
+We will rock you|Queen|1977|News of the World
+Don't stop me now|Queen|1978|Jazz
 Hotel California|Eagles|1976
-Another brick in the wall|Pink Floyd|1979
+Another brick in the wall|Pink Floyd|1979|The Wall
 Rock around the clock|Bill Haley|1954
 Tutti frutti|Little Richard|1955
 Jailhouse rock|Elvis Presley|1957
@@ -1200,236 +1200,237 @@ California dreamin'|The Mamas & The Papas|1965
 She loves you|The Beatles|1963
 I want to hold your hand|The Beatles|1963
 Help!|The Beatles|1965
-Yesterday|The Beatles|1965
-Yellow submarine|The Beatles|1966
-All you need is love|The Beatles|1967
-Here comes the sun|The Beatles|1969
-Come together|The Beatles|1969
-Paint it, black|The Rolling Stones|1966
-Sympathy for the devil|The Rolling Stones|1968
-Angie|The Rolling Stones|1973
-Light my fire|The Doors|1967
-Riders on the storm|The Doors|1971
-Purple haze|Jimi Hendrix|1967
+Yesterday|The Beatles|1965|Help!
+Yellow submarine|The Beatles|1966|Revolver
+All you need is love|The Beatles|1967|Magical Mystery Tour
+Here comes the sun|The Beatles|1969|Abbey Road
+Come together|The Beatles|1969|Abbey Road
+Paint it, black|The Rolling Stones|1966|Aftermath
+Sympathy for the devil|The Rolling Stones|1968|Beggars Banquet
+Angie|The Rolling Stones|1973|Goats Head Soup
+Light my fire|The Doors|1967|The Doors
+Riders on the storm|The Doors|1971|L.A. Woman
+Purple haze|Jimi Hendrix|1967|Are You Experienced
 Born to be wild|Steppenwolf|1968
-Fortunate son|Creedence Clearwater Revival|1969
-Have you ever seen the rain|Creedence Clearwater Revival|1970
+Fortunate son|Creedence Clearwater Revival|1969|Willy and the Poor Boys
+Have you ever seen the rain|Creedence Clearwater Revival|1970|Pendulum
 Space oddity|David Bowie|1969
-Starman|David Bowie|1972
+Starman|David Bowie|1972|The Rise and Fall of Ziggy Stardust
 Heroes|David Bowie|1977
-Your song|Elton John|1970
-Rocket man|Elton John|1972
-Whole lotta love|Led Zeppelin|1969
-Immigrant song|Led Zeppelin|1970
-Smoke on the water|Deep Purple|1972
-Money|Pink Floyd|1973
+Your song|Elton John|1970|Elton John
+Rocket man|Elton John|1972|Honky Château
+Whole lotta love|Led Zeppelin|1969|Led Zeppelin II
+Immigrant song|Led Zeppelin|1970|Led Zeppelin III
+Smoke on the water|Deep Purple|1972|Machine Head
+Money|Pink Floyd|1973|The Dark Side of the Moon
 Wish you were here|Pink Floyd|1975
-Sweet home Alabama|Lynyrd Skynyrd|1974
-Somebody to love|Queen|1976
-We are the champions|Queen|1977
-Crazy little thing called love|Queen|1979
-Go your own way|Fleetwood Mac|1976
-Dreams|Fleetwood Mac|1977
+Sweet home Alabama|Lynyrd Skynyrd|1974|Second Helping
+Somebody to love|Queen|1976|A Day at the Races
+We are the champions|Queen|1977|News of the World
+Crazy little thing called love|Queen|1979|The Game
+Go your own way|Fleetwood Mac|1976|Rumours
+Dreams|Fleetwood Mac|1977|Rumours
 London calling|The Clash|1979
-Heart of glass|Blondie|1978
-Roxanne|The Police|1978
-Message in a bottle|The Police|1979
+Heart of glass|Blondie|1978|Parallel Lines
+Roxanne|The Police|1978|Outlandos d'Amour
+Message in a bottle|The Police|1979|Reggatta de Blanc
 Boys don't cry|The Cure|1979
-Hold the line|Toto|1978
+Hold the line|Toto|1978|Toto
 #r8|i
-Every breath you take|The Police|1983
-With or without you|U2|1987
-Start me up|The Rolling Stones|1981
+Every breath you take|The Police|1983|Synchronicity
+With or without you|U2|1987|The Joshua Tree
+Start me up|The Rolling Stones|1981|Tattoo You
 Let's dance|David Bowie|1983
-I'm still standing|Elton John|1983
-Another one bites the dust|Queen|1980
-Under pressure|Queen y David Bowie|1981
-I want to break free|Queen|1984
-Radio ga ga|Queen|1984
-Should I stay or should I go|The Clash|1982
+I'm still standing|Elton John|1983|Too Low for Zero
+Another one bites the dust|Queen|1980|The Game
+Under pressure|Queen y David Bowie|1981|Hot Space
+I want to break free|Queen|1984|The Works
+Radio ga ga|Queen|1984|The Works
+Should I stay or should I go|The Clash|1982|Combat Rock
 Call me|Blondie|1980
-Just like heaven|The Cure|1987
-Just can't get enough|Depeche Mode|1981
-Personal Jesus|Depeche Mode|1989
-Africa|Toto|1982
-Don't stop believin'|Journey|1981
+Just like heaven|The Cure|1987|Kiss Me, Kiss Me, Kiss Me
+Just can't get enough|Depeche Mode|1981|Speak & Spell
+Personal Jesus|Depeche Mode|1989|Violator
+Africa|Toto|1982|Toto IV
+Don't stop believin'|Journey|1981|Escape
 I love rock 'n' roll|Joan Jett & The Blackhearts|1981
 Eye of the tiger|Survivor|1982
-Sunday bloody Sunday|U2|1983
-I still haven't found what I'm looking for|U2|1987
+Sunday bloody Sunday|U2|1983|War
+I still haven't found what I'm looking for|U2|1987|The Joshua Tree
 Blue Monday|New Order|1983
 This charming man|The Smiths|1983
-There is a light that never goes out|The Smiths|1986
-Dancing in the dark|Bruce Springsteen|1984
+There is a light that never goes out|The Smiths|1986|The Queen Is Dead
+Dancing in the dark|Bruce Springsteen|1984|Born in the U.S.A.
 Born in the U.S.A.|Bruce Springsteen|1984
 Don't you (forget about me)|Simple Minds|1985
-Walk like an Egyptian|The Bangles|1986
+Walk like an Egyptian|The Bangles|1986|Different Light
 #me|i
-I was made for lovin' you|KISS|1979
+I was made for lovin' you|KISS|1979|Dynasty
 Highway to hell|AC/DC|1979
 Back in black|AC/DC|1980
-Livin' on a prayer|Bon Jovi|1986
-Sweet child o' mine|Guns N' Roses|1987
-Enter sandman|Metallica|1991
+Livin' on a prayer|Bon Jovi|1986|Slippery When Wet
+Sweet child o' mine|Guns N' Roses|1987|Appetite for Destruction
+Enter sandman|Metallica|1991|Metallica
 Paranoid|Black Sabbath|1970
-Crazy train|Ozzy Osbourne|1980
-Dream on|Aerosmith|1973
-Walk this way|Aerosmith|1975
-Crazy|Aerosmith|1993
-I don't want to miss a thing|Aerosmith|1998
-You shook me all night long|AC/DC|1980
-Thunderstruck|AC/DC|1990
-Run to the hills|Iron Maiden|1982
-Jump|Van Halen|1983
-We're not gonna take it|Twisted Sister|1984
-Rock you like a hurricane|Scorpions|1984
-Still loving you|Scorpions|1984
-Wind of change|Scorpions|1990
+Crazy train|Ozzy Osbourne|1980|Blizzard of Ozz
+Dream on|Aerosmith|1973|Aerosmith
+Walk this way|Aerosmith|1975|Toys in the Attic
+Crazy|Aerosmith|1993|Get a Grip
+I don't want to miss a thing|Aerosmith|1998|Armageddon
+You shook me all night long|AC/DC|1980|Back in Black
+Thunderstruck|AC/DC|1990|The Razors Edge
+Run to the hills|Iron Maiden|1982|The Number of the Beast
+Jump|Van Halen|1983|1984
+We're not gonna take it|Twisted Sister|1984|Stay Hungry
+Rock you like a hurricane|Scorpions|1984|Love at First Sting
+Still loving you|Scorpions|1984|Love at First Sting
+Wind of change|Scorpions|1990|Crazy World
 The final countdown|Europe|1986
-You give love a bad name|Bon Jovi|1986
+You give love a bad name|Bon Jovi|1986|Slippery When Wet
 Always|Bon Jovi|1994
-It's my life|Bon Jovi|2000
-Pour some sugar on me|Def Leppard|1987
-Welcome to the jungle|Guns N' Roses|1987
-Paradise city|Guns N' Roses|1987
-November rain|Guns N' Roses|1991
-Don't cry|Guns N' Roses|1991
+It's my life|Bon Jovi|2000|Crush
+Pour some sugar on me|Def Leppard|1987|Hysteria
+Welcome to the jungle|Guns N' Roses|1987|Appetite for Destruction
+Paradise city|Guns N' Roses|1987|Appetite for Destruction
+November rain|Guns N' Roses|1991|Use Your Illusion I
+Don't cry|Guns N' Roses|1991|Use Your Illusion I
 Master of puppets|Metallica|1986
-One|Metallica|1988
-Nothing else matters|Metallica|1991
-Killing in the name|Rage Against The Machine|1992
-Freak on a leash|Korn|1998
-Chop suey!|System Of A Down|2001
+One|Metallica|1988|...And Justice for All
+Nothing else matters|Metallica|1991|Metallica
+Killing in the name|Rage Against The Machine|1992|Rage Against the Machine
+Freak on a leash|Korn|1998|Follow the Leader
+Chop suey!|System Of A Down|2001|Toxicity
 Toxicity|System Of A Down|2001
 #al|i
-Smells like teen spirit|Nirvana|1991
-Losing my religion|R.E.M.|1991
-Creep|Radiohead|1992
-Zombie|The Cranberries|1994
-Wonderwall|Oasis|1995
-Don't speak|No Doubt|1995
+Smells like teen spirit|Nirvana|1991|Nevermind
+Losing my religion|R.E.M.|1991|Out of Time
+Creep|Radiohead|1992|Pablo Honey
+Zombie|The Cranberries|1994|No Need to Argue
+Wonderwall|Oasis|1995|(What's the Story) Morning Glory?
+Don't speak|No Doubt|1995|Tragic Kingdom
 Californication|Red Hot Chili Peppers|1999
-Friday I'm in love|The Cure|1992
-Enjoy the silence|Depeche Mode|1990
-Come as you are|Nirvana|1991
-Lithium|Nirvana|1991
-Heart-shaped box|Nirvana|1993
-Alive|Pearl Jam|1991
-Black|Pearl Jam|1991
-Under the bridge|Red Hot Chili Peppers|1991
-Otherside|Red Hot Chili Peppers|1999
-Scar tissue|Red Hot Chili Peppers|1999
-What's up?|4 Non Blondes|1992
-Everybody hurts|R.E.M.|1992
-Linger|The Cranberries|1993
-Loser|Beck|1993
-Black hole sun|Soundgarden|1994
-Live forever|Oasis|1994
-Don't look back in anger|Oasis|1995
-Ironic|Alanis Morissette|1995
-1979|The Smashing Pumpkins|1995
-Karma police|Radiohead|1997
-No surprises|Radiohead|1997
-Bitter sweet symphony|The Verve|1997
-Song 2|Blur|1997
-Torn|Natalie Imbruglia|1997
-Everlong|Foo Fighters|1997
-Iris|Goo Goo Dolls|1998
-All star|Smash Mouth|1999
-Smooth|Santana y Rob Thomas|1999
+Friday I'm in love|The Cure|1992|Wish
+Enjoy the silence|Depeche Mode|1990|Violator
+Come as you are|Nirvana|1991|Nevermind
+Lithium|Nirvana|1991|Nevermind
+Heart-shaped box|Nirvana|1993|In Utero
+Alive|Pearl Jam|1991|Ten
+Black|Pearl Jam|1991|Ten
+Under the bridge|Red Hot Chili Peppers|1991|Blood Sugar Sex Magik
+Otherside|Red Hot Chili Peppers|1999|Californication
+Scar tissue|Red Hot Chili Peppers|1999|Californication
+What's up?|4 Non Blondes|1992|Bigger, Better, Faster, More!
+Everybody hurts|R.E.M.|1992|Automatic for the People
+Linger|The Cranberries|1993|Everybody Else Is Doing It, So Why Can't We?
+Loser|Beck|1993|Mellow Gold
+Black hole sun|Soundgarden|1994|Superunknown
+Live forever|Oasis|1994|Definitely Maybe
+Don't look back in anger|Oasis|1995|(What's the Story) Morning Glory?
+Ironic|Alanis Morissette|1995|Jagged Little Pill
+1979|The Smashing Pumpkins|1995|Mellon Collie and the Infinite Sadness
+Karma police|Radiohead|1997|OK Computer
+No surprises|Radiohead|1997|OK Computer
+Bitter sweet symphony|The Verve|1997|Urban Hymns
+Song 2|Blur|1997|Blur
+Torn|Natalie Imbruglia|1997|Left of the Middle
+Everlong|Foo Fighters|1997|The Colour and the Shape
+Iris|Goo Goo Dolls|1998|Dizzy Up the Girl
+All star|Smash Mouth|1999|Astro Lounge
+Smooth|Santana y Rob Thomas|1999|Supernatural
 #ri|i
-Yellow|Coldplay|2000
+Yellow|Coldplay|2000|Parachutes
 Viva la vida|Coldplay|2008
-In the end|Linkin Park|2000
-Mr. Brightside|The Killers|2003
-Seven nation army|The White Stripes|2003
-Use somebody|Kings of Leon|2008
-Radioactive|Imagine Dragons|2012
-Do I wanna know?|Arctic Monkeys|2013
-Stressed out|Twenty One Pilots|2015
-Beautiful day|U2|2000
-Vertigo|U2|2004
-Can't stop|Red Hot Chili Peppers|2002
-Best of you|Foo Fighters|2005
-The pretender|Foo Fighters|2007
-Last resort|Papa Roach|2000
-How you remind me|Nickelback|2001
-Last nite|The Strokes|2001
-Reptilia|The Strokes|2003
-Clint Eastwood|Gorillaz|2001
-Feel good Inc.|Gorillaz|2005
-Crawling|Linkin Park|2000
-Numb|Linkin Park|2003
-What I've done|Linkin Park|2007
-Clocks|Coldplay|2002
-The scientist|Coldplay|2002
-Fix you|Coldplay|2005
-Paradise|Coldplay|2011
-A sky full of stars|Coldplay|2014
-Bring me to life|Evanescence|2003
-My immortal|Evanescence|2003
+In the end|Linkin Park|2000|Hybrid Theory
+Mr. Brightside|The Killers|2003|Hot Fuss
+Seven nation army|The White Stripes|2003|Elephant
+Use somebody|Kings of Leon|2008|Only by the Night
+Radioactive|Imagine Dragons|2012|Night Visions
+Do I wanna know?|Arctic Monkeys|2013|AM
+Stressed out|Twenty One Pilots|2015|Blurryface
+Beautiful day|U2|2000|All That You Can't Leave Behind
+Vertigo|U2|2004|How to Dismantle an Atomic Bomb
+Can't stop|Red Hot Chili Peppers|2002|By the Way
+Best of you|Foo Fighters|2005|In Your Honor
+The pretender|Foo Fighters|2007|Echoes, Silence, Patience & Grace
+Last resort|Papa Roach|2000|Infest
+How you remind me|Nickelback|2001|Silver Side Up
+Last nite|The Strokes|2001|Is This It
+Reptilia|The Strokes|2003|Room on Fire
+Clint Eastwood|Gorillaz|2001|Gorillaz
+Feel good Inc.|Gorillaz|2005|Demon Days
+Crawling|Linkin Park|2000|Hybrid Theory
+Numb|Linkin Park|2003|Meteora
+What I've done|Linkin Park|2007|Minutes to Midnight
+Clocks|Coldplay|2002|A Rush of Blood to the Head
+The scientist|Coldplay|2002|A Rush of Blood to the Head
+Fix you|Coldplay|2005|X&Y
+Paradise|Coldplay|2011|Mylo Xyloto
+A sky full of stars|Coldplay|2014|Ghost Stories
+Bring me to life|Evanescence|2003|Fallen
+My immortal|Evanescence|2003|Fallen
 The reason|Hoobastank|2003
-Somebody told me|The Killers|2004
-When you were young|The Killers|2006
-Human|The Killers|2008
-Take me out|Franz Ferdinand|2004
-Time is running out|Muse|2003
-Starlight|Muse|2006
-Supermassive black hole|Muse|2006
-Uprising|Muse|2009
-I bet you look good on the dancefloor|Arctic Monkeys|2005
-505|Arctic Monkeys|2007
-R U mine?|Arctic Monkeys|2012
-Chasing cars|Snow Patrol|2006
-Sex on fire|Kings of Leon|2008
-Pumped up kicks|Foster The People|2010
-Demons|Imagine Dragons|2012
-Believer|Imagine Dragons|2017
-Thunder|Imagine Dragons|2017
-Sweater weather|The Neighbourhood|2012
-Take me to church|Hozier|2013
+Somebody told me|The Killers|2004|Hot Fuss
+When you were young|The Killers|2006|Sam's Town
+Human|The Killers|2008|Day & Age
+Take me out|Franz Ferdinand|2004|Franz Ferdinand
+Time is running out|Muse|2003|Absolution
+Starlight|Muse|2006|Black Holes and Revelations
+Supermassive black hole|Muse|2006|Black Holes and Revelations
+Uprising|Muse|2009|The Resistance
+I bet you look good on the dancefloor|Arctic Monkeys|2005|Whatever People Say I Am, That's What I'm Not
+505|Arctic Monkeys|2007|Favourite Worst Nightmare
+R U mine?|Arctic Monkeys|2012|AM
+Chasing cars|Snow Patrol|2006|Eyes Open
+Sex on fire|Kings of Leon|2008|Only by the Night
+Pumped up kicks|Foster The People|2010|Torches
+Demons|Imagine Dragons|2012|Night Visions
+Believer|Imagine Dragons|2017|Evolve
+Thunder|Imagine Dragons|2017|Evolve
+Sweater weather|The Neighbourhood|2012|I Love You.
+Take me to church|Hozier|2013|Hozier
 Riptide|Vance Joy|2013
-Ride|Twenty One Pilots|2015
+Ride|Twenty One Pilots|2015|Blurryface
 Heathens|Twenty One Pilots|2016
 Beggin'|Måneskin|2017
-Heat waves|Glass Animals|2020
+Heat waves|Glass Animals|2020|Dreamland
 #pk|i
-Basket case|Green Day|1994
-All the small things|blink-182|1999
-Blitzkrieg bop|Ramones|1976
-Self esteem|The Offspring|1994
-The kids aren't alright|The Offspring|1998
-When I come around|Green Day|1994
-Wake me up when September ends|Green Day|2004
-What's my age again?|blink-182|1999
-I miss you|blink-182|2003
-Complicated|Avril Lavigne|2002
-Sk8er boi|Avril Lavigne|2002
-Girlfriend|Avril Lavigne|2007
-Helena|My Chemical Romance|2004
+Basket case|Green Day|1994|Dookie
+All the small things|blink-182|1999|Enema of the State
+Blitzkrieg bop|Ramones|1976|Ramones
+Self esteem|The Offspring|1994|Smash
+The kids aren't alright|The Offspring|1998|Americana
+When I come around|Green Day|1994|Dookie
+Wake me up when September ends|Green Day|2004|American Idiot
+What's my age again?|blink-182|1999|Enema of the State
+I miss you|blink-182|2003|Blink-182
+Complicated|Avril Lavigne|2002|Let Go
+Sk8er boi|Avril Lavigne|2002|Let Go
+Girlfriend|Avril Lavigne|2007|The Best Damn Thing
+Helena|My Chemical Romance|2004|Three Cheers for Sweet Revenge
 Welcome to the black parade|My Chemical Romance|2006
-Teenagers|My Chemical Romance|2006
-Sugar, we're goin down|Fall Out Boy|2005
-I write sins not tragedies|Panic! At The Disco|2005
-High hopes|Panic! At The Disco|2018
-Misery business|Paramore|2007
-Still into you|Paramore|2013
-Fat lip|Sum 41|2001
-Welcome to my life|Simple Plan|2004
-I'm just a kid|Simple Plan|2002
-Thnks fr th mmrs|Fall Out Boy|2007
+Teenagers|My Chemical Romance|2006|The Black Parade
+Sugar, we're goin down|Fall Out Boy|2005|From Under the Cork Tree
+I write sins not tragedies|Panic! At The Disco|2005|A Fever You Can't Sweat Out
+High hopes|Panic! At The Disco|2018|Pray for the Wicked
+Misery business|Paramore|2007|Riot!
+Still into you|Paramore|2013|Paramore
+Fat lip|Sum 41|2001|All Killer No Filler
+Welcome to my life|Simple Plan|2004|Still Not Getting Any...
+I'm just a kid|Simple Plan|2002|No Pads, No Helmets... Just Balls
+Thnks fr th mmrs|Fall Out Boy|2007|Infinity on High
 Ocean avenue|Yellowcard|2003
 The anthem|Good Charlotte|2002
 Decode|Paramore|2008
-21 guns|Green Day|2009
-First date|blink-182|2001
-Why don't you get a job?|The Offspring|1998`;
+21 guns|Green Day|2009|21st Century Breakdown
+First date|blink-182|2001|Take Off Your Pants and Jacket
+Why don't you get a job?|The Offspring|1998|Americana`;
 const CATS = {
   dec:{n:'Década',ti:'Adivina la década',how:'Elige en qué década salió esta canción.',hex:'#ffc93c'},
-  ano:{n:'Año',ti:'Adivina el año',how:'Escribe en qué año salió. Se vale fallar por 2.',hex:'#ff6f91'},
+  ano:{n:'Año',ti:'Adivina el año',how:'',hex:'#ff6f91'},
   ref:{n:'Antes o después',ti:'¿Antes o después?',how:'',hex:'#66ccf5'},
   art:{n:'Artista',ti:'Adivina el artista',how:'Búscalo en la lista o escríbelo.',hex:'#ff9248'},
   tit:{n:'Título',ti:'Adivina el título',how:'Búscala en la lista o escríbela.',hex:'#b9e45a'},
+  alb:{n:'Álbum',ti:'Adivina el álbum',how:'¿En qué disco viene esta canción? Si le atinas, tachas la casilla que quieras.',hex:'#b99cff'},
   sing:{n:'¡A cantar!',ti:'¡A cantar!',how:'Cuando pare la música, continúa tú la letra. Si te sale, tachas la casilla que quieras.',hex:'#ffffff'}
 };
 const KEYS = ['dec','ano','ref','art','tit'], DECS=[1950,1960,1970,1980,1990,2000,2010,2020];
@@ -1440,7 +1441,7 @@ const rnd = n => Math.floor(Math.random()*n), pick = a => a[rnd(a.length)];
 const shuf = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const store = {get(k){try{return JSON.parse(localStorage.getItem('rb_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('rb_'+k,JSON.stringify(v))}catch{}}};
 const uid = () => Math.random().toString(36).slice(2,10);
-const parseSongs = t => t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&p[1]&&/^(19|20)\d\d$/.test(p[2])).map(p=>({t:p[0],a:p[1],y:+p[2],l:'x',g:'x'}));
+const parseSongs = t => t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&p[1]&&/^(19|20)\d\d$/.test(p[2])).map(p=>({t:p[0],a:p[1],y:+p[2],l:'x',g:'x',al:p[3]||''}));
 let curG=[];const CATALOG=SONGS.split('\n').flatMap(l=>{if(l[0]==='#'){curG=l.slice(1).split('|');return[]}return parseSongs(l).map(x=>({...x,g:curG[0],l:curG[1]}))});
 const HOSTED = location.protocol.startsWith('http') && !window.claude && !/claude/.test(location.hostname);
 const PREFIX = 'rolabingo-v1-';
@@ -1522,15 +1523,15 @@ const newBoard=()=>{let b,t=0;do b=makeBoard();while(++t<200&&G?.players.some(p=
 const newPlayer=(id,name,bot)=>({id,name,bot:!!bot,board:newBoard(),marks:[],on:true,seen:Date.now(),wins:0,pts:0,streak:0,gain:0,gen:bot?shuf(Object.keys(GENRES)).slice(0,2):[]});
 function newGame(code,demo){
   return {code,demo,phase:'lobby',round:0,players:[],dj:null,cat:null,song:null,refY:0,ans:{},val:{},votes:{},hits:[],pend:[],winners:[],
-    opt:Object.assign({secs:25,need:5,lang:'todas',from:1950,sing:true,extra:''},store.get('opt')||{}),used:store.get('used')||[],audio:HOSTED?'preview':'none',fails:0}
+    opt:Object.assign({secs:25,need:5,tol:2,lang:'todas',from:1950,sing:true,alb:true,extra:''},store.get('opt')||{}),used:store.get('used')||[],audio:HOSTED?'preview':'none',fails:0}
 }
 const P=id=>G.players.find(p=>p.id===id);
 const freeName=(name,id)=>{let n=name,i=2;while(G.players.some(p=>p.id!==id&&norm(p.name)===norm(n)))n=name.slice(0,16)+' '+i++;return n};
 function removePlayer(id){
   const c=conns[id];c?.({kick:1});delete conns[id];G.players=G.players.filter(p=>p.id!==id);
   for(const k of ['pend','hits','winners','turns'])G[k]=(G[k]||[]).filter(x=>x!==id);
-  delete G.ans[id];delete G.votes[id];ahead=null;if(c===drawPh)localForm();
-  if(G.phase==='play')allDone();if(G.phase==='mark'&&G.winners.length&&!G.pend.some(x=>P(x).on))bingo();else push();
+  delete G.ans[id];delete G.votes[id];dropAhead();if(c===drawPh)localForm();
+  if(G.phase==='play')allDone();sync();if(canPick()&&G.winners.length&&!blockers().length)bingo();else push();
 }
 const online=()=>G.players.filter(p=>p.on);
 const LINES=[0,1,2,3,4].flatMap(i=>[[0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i)]).concat([[0,6,12,18,24],[4,8,12,16,20]]);
@@ -1546,8 +1547,8 @@ function nextGen(){
   const p=P(id),mine=(p?.gen||[]).filter(g=>has.has(g));if(!mine.length)return pick(all.length?all:['x']);
   p.gi=(p.gi??rnd(3))+1;return mine[p.gi%mine.length];
 }
-function takeSong(gen){
-  const k=s=>norm(s.t+s.a),lead=s=>norm(s.a.split(/ y | & /)[0]);let all=pool();if(!all.length)all=CATALOG;
+function takeSong(gen,cat){
+  const k=s=>norm(s.t+s.a),lead=s=>norm(s.a.split(/ y | & /)[0]);let all=pool();if(!all.length)all=CATALOG;if(cat==='alb'&&all.some(s=>s.al))all=all.filter(s=>s.al);
   const mine=all.filter(s=>s.g===gen);if(mine.length)all=mine;
   let left=all.filter(s=>!G.used.includes(k(s)));if(!left.length){const ks=new Set(all.map(k));G.used=G.used.filter(x=>!ks.has(x));left=all}
   G.recent??=[];for(const f of [s=>!G.recent.some(x=>x.a===lead(s)),s=>G.recent.at(-1)?.d!==Math.floor(s.y/10)]){const x=left.filter(f);if(x.length)left=x}
@@ -1571,31 +1572,36 @@ async function addArtist(){
   const q=$('artIn').value.trim();if(norm(q).length<2)return;artMsg='Buscando…';push();const g=G;
   try{const songs=await findArtist(q);if(G!==g)return;
     if(!songs.length)artMsg=`No encontré canciones nuevas de «${q}».`;
-    else{const n=songs[0].a;G.opt.arts=[...(G.opt.arts||[]).filter(a=>norm(a.n)!==norm(n)),{n,songs}].slice(-12);ahead=null;artMsg=`Agregué ${songs.length} de ${n}.`;$('artIn').value=''}
+    else{const n=songs[0].a;G.opt.arts=[...(G.opt.arts||[]).filter(a=>norm(a.n)!==norm(n)),{n,songs}].slice(-12);dropAhead();artMsg=`Agregué ${songs.length} de ${n}.`;$('artIn').value=''}
   }catch{artMsg='iTunes no respondió. Intenta otra vez en un minuto.'}
   push();
 }
-async function nextSong(){
-  const g=nextGen();if(G.audio==='none')return takeSong(g);
-  if(G.audio==='manual'){const s=takeSong(g);try{s.url=s.url||await findPreview(s)}catch{}if(s.url){G.audio='preview';G.fails=0}return s}
-  for(let i=0;i<6;i++){const s=takeSong(g);try{s.url=s.url||await findPreview(s);if(s.url){G.fails=0;return s}}catch{await new Promise(f=>setTimeout(f,1500*(G.fails+1)));if(++G.fails>=5){G.audio='manual';return s}}}
-  G.audio='manual';return takeSong(g);
+async function nextSong(cat){
+  const g=nextGen();if(G.audio==='none')return takeSong(g,cat);
+  if(G.audio==='manual'){const s=takeSong(g,cat);try{s.url=s.url||await findPreview(s)}catch{}if(s.url){G.audio='preview';G.fails=0}return s}
+  for(let i=0;i<6;i++){const s=takeSong(g,cat);try{s.url=s.url||await findPreview(s);if(s.url){G.fails=0;return s}}catch{await new Promise(f=>setTimeout(f,1500*(G.fails+1)));if(++G.fails>=5){G.audio='manual';return s}}}
+  G.audio='manual';return takeSong(g,cat);
 }
 /* Sorteo parejo: los cinco colores salen una vez cada cinco giros, en orden al azar y sin repetir seguido.
-   «¡A cantar!» entra una vez cada diez giros. */
+   «Adivina el álbum» entra una vez en cada vuelta y «¡A cantar!» cada dos. Ambos son comodín. */
+const wild=c=>c==='sing'||c==='alb';
 function nextCat(){
   if(G.demo&&G.force)return G.force;
-  G.bag??=[];G.bagN??=0;if(!G.opt.sing)G.bag=G.bag.filter(c=>c!=='sing');
-  if(!G.bag.length){const b=shuf(KEYS);if(b[0]===G.cat)b.push(b.shift());if(G.opt.sing&&G.bagN%2)b.splice(1+rnd(4),0,'sing');G.bagN++;G.bag=b}
+  const ok=c=>c==='sing'?G.opt.sing:c==='alb'?G.opt.alb!==false&&pool().some(s=>s.al):true;
+  G.bag=(G.bag||[]).filter(ok);G.bagN??=0;
+  if(!G.bag.length){const b=shuf(KEYS);if(b[0]===G.cat)b.push(b.shift());b.splice(1+rnd(4),0,'alb');if(G.bagN%2){const i=b.indexOf('alb');b.splice(i>2?1:5,0,'sing')}G.bagN++;G.bag=b.filter(ok)}
   return G.bag.shift();
 }
+/* El reto se decide junto con la canción, porque el de álbum necesita una cuyo disco conozcamos */
+function prefetch(){const forced=!!(G.demo&&G.force),cat=nextCat();return{cat,forced,p:nextSong(cat)}}
+function dropAhead(){if(ahead&&!ahead.forced)(G.bag??=[]).unshift(ahead.cat);ahead=null}
 let ahead=null;
 const T=(f,ms)=>{const r=G.round,g=G;setTimeout(()=>{if(G===g&&G.round===r)f()},ms)};
 async function spin(){
-  if(!['lobby','ready'].includes(G.phase)||G.busy||!G.players.length)return;
-  G.busy=true;push();const g=G;let s;try{s=await(ahead||nextSong())}catch{s=takeSong()}ahead=null;if(G!==g)return;if(!G.players.length){G.busy=false;return push()}
+  if(!['lobby','ready'].includes(G.phase)||G.busy||!G.players.length)return;sync();if(blockers().length)return push();
+  G.busy=true;push();const g=G;const nx=ahead||prefetch();ahead=null;let s;try{s=await nx.p}catch{s=takeSong(null,nx.cat)}if(G!==g)return;if(!G.players.length||!['lobby','ready'].includes(G.phase)){G.busy=false;return push()}
   G.busy=false;G.round++;G.song=s;G.ans={};G.val={};G.votes={};G.hits=[];G.pend=[];G.sure={};G.peek=false;
-  G.cat=nextCat();
+  G.cat=nx.cat;
   if(s.u&&auto(G.cat)&&!(G.demo&&G.force)){const i=G.bag.findIndex(c=>c==='art'||c==='tit');if(i>=0)[G.cat,G.bag[i]]=[G.bag[i],G.cat]}
   if(G.cat==='ref'){do{G.refY=s.y+(rnd(2)?1:-1)*(1+rnd(9))}while(G.refY>new Date().getFullYear())}
   G.phase='spin';push();T(()=>{G.phase='call';push();T(play,3000)},3300);
@@ -1603,7 +1609,7 @@ async function spin(){
 function play(){
   buildList();G.phase='play';G.wait=G.audio!=='none'&&!G.song.url;G.end=Date.now()+G.opt.secs*1000;
   if(G.song.url){player.src=G.song.url;player.loop=true;player.play().then(()=>{if(G?.mute){G.mute=false;push()}},e=>{if(e.name==='NotAllowedError'){G.mute=true;push()}})}
-  push();if(G.audio==='preview')ahead=nextSong();
+  push();if(G.audio==='preview')ahead=prefetch();
   G.players.filter(p=>p.bot).forEach(p=>T(()=>{if(G.phase==='play'){G.ans[p.id]={v:botAnswer(),done:true,at:Date.now()};allDone();push()}},1500+rnd(7000)));
 }
 function allDone(){const w=online().filter(p=>p.id!==G.peek);if(w.length&&w.every(p=>G.ans[p.id]?.done))T(close,500)}
@@ -1611,7 +1617,7 @@ function close(){if(G.phase!=='play')return;G.phase='answers';if(G.cat==='sing')
 const auto=c=>['dec','ano','ref'].includes(c);
 const good=v=>{const y=G.song.y;if(v===''||v==null)return false;
   if(G.cat==='dec')return +v===Math.floor(y/10)*10;
-  if(G.cat==='ano')return Math.abs(+v-y)<=2;
+  if(G.cat==='ano')return Math.abs(+v-y)<=(G.opt.tol??2);
   if(G.cat==='ref')return y===G.refY||(v==='antes')===(y<G.refY)};
 const gkey=id=>G.cat==='sing'?id:'='+(norm(G.ans[id]?.v)||G.ans[id]?.v);
 function groups(){const m={};for(const p of G.players){const v=G.ans[p.id]?.v;if(!v)continue;const k=gkey(p.id);(m[k]??={k,v,ids:[]}).ids.push(p.id)}
@@ -1634,65 +1640,76 @@ function award(){
 }
 function confirmHits(){
   if(G.phase!=='reveal')return;if(!auto(G.cat)&&groups().some(g=>!g.vote&&G.val[g.k]===undefined))return;
-  score();award();G.phase='mark';G.pend=G.hits.filter(id=>free(P(id)).length);push();
+  score();award();G.phase='mark';G.hits.forEach(id=>{const p=P(id);p.owe=[...(p.owe||[]),G.cat]});push();
   G.players.filter(p=>p.bot&&G.pend.includes(p.id)).forEach(p=>T(()=>mark(p.id,smart(p)),700+rnd(1500)));
 }
-const free=p=>p.board.map((c,i)=>i).filter(i=>!p.marks.includes(i)&&(G.cat==='sing'||p.board[i]===G.cat));
+/* Cada acierto se queda apuntado en p.owe hasta que la persona elige. Nunca se elige por ella:
+   quien esté conectado detiene la ronda, y quien perdió señal elige cuando vuelve. */
+const free=(p,c=p.owe?.[0])=>c?p.board.map((_,i)=>i).filter(i=>!p.marks.includes(i)&&(wild(c)||p.board[i]===c)):[];
+const canPick=()=>['mark','ready','lobby'].includes(G.phase);
+function sync(){for(const p of G.players)while(p.owe?.length&&!free(p).length)p.owe.shift();G.pend=canPick()?G.players.filter(p=>p.owe?.length).map(p=>p.id):[]}
+const blockers=()=>G.pend.filter(id=>P(id)?.on&&!P(id).later);
 const smart=p=>free(p).sort((a,b)=>rank(p,b)-rank(p,a))[0];
 const rank=(p,i)=>Math.max(...LINES.filter(l=>l.includes(i)).map(l=>l.filter(j=>p.marks.includes(j)).length));
 function mark(id,i){
-  const p=P(id);if(G.phase!=='mark'||!p||!G.pend.includes(id)||!free(p).includes(i))return;
-  p.marks.push(i);G.pend=G.pend.filter(x=>x!==id);if(best(p)>=G.opt.need)G.winners.push(id);
-  if(G.winners.length&&!G.pend.some(x=>P(x).on))bingo();else push();
+  const p=P(id);if(!canPick()||!p?.owe?.length||!free(p).includes(i))return;
+  p.marks.push(i);p.owe.shift();p.later=false;if(best(p)>=G.opt.need&&!G.winners.includes(id))G.winners.push(id);
+  sync();if(G.winners.length&&!blockers().length)bingo();else push();
 }
-function settle(){for(const id of G.pend){const p=P(id),i=p&&smart(p);if(i!=null){p.marks.push(i);if(best(p)>=G.opt.need&&!G.winners.includes(id))G.winners.push(id)}}G.pend=[]}
-function bingo(){settle();G.phase='bingo';G.winners.forEach(id=>P(id).wins++);push()}
-function next(){if(G.phase!=='mark')return;settle();if(G.winners.length)return bingo();player.pause();G.phase='ready';push()}
-function again(){if(G.phase!=='bingo')return;player.pause();G.players.forEach(p=>{p.board=newBoard();p.marks=[];p.pts=p.gain=p.streak=0});G.winners=[];G.phase='ready';push()}
+function bingo(){G.phase='bingo';G.players.forEach(p=>{p.owe=[];p.later=false});G.winners.forEach(id=>P(id).wins++);push()}
+function next(){if(G.phase!=='mark')return;sync();if(blockers().length)return;if(G.winners.length)return bingo();player.pause();G.phase='ready';push()}
+function again(){if(G.phase!=='bingo')return;player.pause();G.players.forEach(p=>{p.board=newBoard();p.marks=[];p.pts=p.gain=p.streak=0;p.owe=[];p.later=false});G.winners=[];G.phase='ready';push()}
 const djDo={spin,close,reveal,ok:confirmHits,next,again,
   val(m){if(G.phase==='reveal'&&!groups().some(g=>g.lock&&g.k===m.k)){G.val[m.k]=!!m.v;score();push()}},
   year(m){if(G.phase==='reveal'&&+m.v>=1900&&+m.v<=2100){G.song.y=+m.v;score();push()}},
   peek(){if(G.phase==='play'&&!G.song.url&&G.audio!=='none'){G.peek=G.dj;delete G.ans[G.dj];push()}},
   go(){if(G.phase==='play'&&G.wait){G.wait=false;G.end=Date.now()+G.opt.secs*1000;push()}}};
+/* A cada quien le tocan ocho géneros distintos, repartidos como baraja entre todos */
+function deal(p){
+  const all=Object.keys(GENRES),old=p.deal||[];
+  const draw=(k,src)=>{const o=[];while(o.length<4){G[k]??=[];let i=G[k].findIndex(x=>!o.includes(x)&&!old.includes(x));if(i<0){G[k]=shuf(src);continue}o.push(G[k].splice(i,1)[0])}return o};
+  p.deal=[...draw('dE',all.slice(0,ES_GEN)),...draw('dI',all.slice(ES_GEN))];
+}
 const cleanGen=g=>Array.isArray(g)?[...new Set(g)].filter(x=>Object.hasOwn(GENRES,x)).slice(-3):[];
 /* Un doble toque no debe saltarse un paso */
 function djAct(m){if(!Object.hasOwn(djDo,m.a)||!['val','year','peek'].includes(m.a)&&Date.now()-(G.at||0)<350)return;djDo[m.a](m)}
 function recv(id,m){
   const p=P(id);if(!p)return;p.seen=Date.now();
-  if(m.t==='ans'&&G.phase==='play'&&id!==G.peek){const old=G.ans[id],was=old?.done,val=String(m.v??'').slice(0,60);G.ans[id]={v:val,done:!!m.done,at:old&&old.v===val?old.at:Date.now()};if(m.done){allDone();push()}else if(was)push()}
+  if(m.t==='ans'&&G.phase==='play'&&id!==G.peek){const old=G.ans[id],was=old?.done,val=String(m.v??'').slice(0,120);G.ans[id]={v:val,done:!!m.done,at:old&&old.v===val?old.at:Date.now()};if(m.done){allDone();push()}else if(was)push()}
   if(m.t==='mark')mark(id,+m.i);
-  if(m.t==='gen'){p.gen=cleanGen(m.g);ahead=null;push()}
+  if(m.t==='deal'){deal(p);push()}
+  if(m.t==='gen'){p.gen=cleanGen(m.g);dropAhead();push()}
   if(m.t==='vote'&&G.phase==='reveal'&&id!==G.dj){G.votes[id]=!!m.v;score();push()}
   if(m.t==='dj'&&id===G.dj)djAct(m);
 }
 function botAnswer(){const s=G.song,hit=Math.random()<.5,o=pick(CATALOG);
   return{dec:()=>String(hit?Math.floor(s.y/10)*10:pick(DECS)),ano:()=>String(s.y+(hit?rnd(5)-2:rnd(24)-12)),ref:()=>hit===(s.y<G.refY)?'antes':'despues',
-    art:()=>hit?s.a:pick([o.a,'La de la boda de mi prima','El del bigote']),tit:()=>hit?s.t:pick([o.t,'La que ponen en el súper','Tararará']),sing:()=>rnd(3)?'':'canto'}[G.cat]()}
+    art:()=>hit?s.a:pick([o.a,'La de la boda de mi prima','El del bigote']),tit:()=>hit?s.t:pick([o.t,'La que ponen en el súper','Tararará']),alb:()=>hit?s.al:pick(G.list||['El de la portada azul']),sing:()=>rnd(3)?'':'canto'}[G.cat]()}
 /* La correcta y hasta 39 más, primero del mismo género */
 function buildList(){
-  const k={tit:'t',art:'a'}[G.cat];G.list=null;if(!k)return;const s=G.song,m=new Map([[norm(s[k]),s[k]]]),all=shuf(pool());
-  const near=x=>Math.abs(x.y-s.y)+(x.l===s.l?0:40)+(x.g===s.g?-200:0)+rnd(6),parts=a=>a.split(/ y | & |, /).map(norm),right=parts(s.a);
+  const k={tit:'t',art:'a',alb:'al'}[G.cat];G.list=null;if(!k||!G.song[k])return;const s=G.song,m=new Map([[norm(s[k]),s[k]]]),all=shuf(pool()).filter(x=>x[k]);
+  const near=x=>Math.abs(x.y-s.y)+(x.l===s.l?0:40)+(x.g===s.g?-200:0)+(k==='al'&&x.a===s.a?-400:0)+rnd(6),parts=a=>a.split(/ y | & |, /).map(norm),right=parts(s.a);
   for(const x of all.map(x=>[near(x),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])){if(m.size>=40)break;if(k==='a'&&parts(x.a).some(q=>right.includes(q)))continue;if(!m.has(norm(x[k])))m.set(norm(x[k]),x[k])}
   G.list=[...m.values()].sort((a,b)=>norm(a).localeCompare(norm(b)));
 }
 /* Lo elegido de la lista se califica solo; lo escrito a mano lo valida el DJ */
-function judge(){G.sure={};if(G.cat!=='tit'&&G.cat!=='art')return;const right=norm(G.cat==='tit'?G.song.t:G.song.a),known=new Set((G.list||[]).map(x=>'='+norm(x)));
+function judge(){G.sure={};const f={tit:'t',art:'a',alb:'al'}[G.cat];if(!f)return;const right=norm(G.song[f]),known=new Set((G.list||[]).map(x=>'='+norm(x)));
   for(const p of G.players){const k=G.ans[p.id]?.v&&gkey(p.id);if(k&&known.has(k)){G.sure[k]=true;G.val[k]=k==='='+right}}}
 function view(id){
   const p=P(id),ph=G.phase,shown=['answers','reveal','mark','bingo'].includes(ph),rev=['reveal','mark','bingo'].includes(ph),dj=id==='tv'||id===G.dj;
-  const v={phase:ph,busy:!!G.busy,round:G.round,code:G.code,demo:G.demo,audio:G.audio,mute:G.mute,force:G.force||'',cat:G.cat,refY:G.refY,wait:ph==='play'&&!!G.wait,left:ph==='play'?G.wait?G.opt.secs*1000:Math.max(0,G.end-Date.now()):0,opt:{secs:G.opt.secs,need:G.opt.need},
+  const v={phase:ph,busy:!!G.busy,round:G.round,code:G.code,demo:G.demo,audio:G.audio,mute:G.mute,force:G.force||'',cat:G.cat,refY:G.refY,wait:ph==='play'&&!!G.wait,left:ph==='play'?G.wait?G.opt.secs*1000:Math.max(0,G.end-Date.now()):0,opt:{secs:G.opt.secs,need:G.opt.need,tol:G.opt.tol??2},
     players:G.players.map(q=>({id:q.id,name:q.name,on:q.on,dj:q.id===G.dj,board:q.board,marks:q.marks,best:best(q),wins:q.wins,pts:q.pts||0,gain:q.gain||0,streak:q.streak||0,was:q.was??0,gen:(q.gen||[]).map(g=>GENRES[g]),done:!!G.ans[q.id]?.done,say:shown?G.ans[q.id]?.v||'':'',ok:rev&&G.hits.includes(q.id),pend:G.pend.includes(q.id)})),
-    song:rev?{t:G.song.t,a:G.song.a,y:G.song.y,g:GENRES[G.song.g]||'',fans:G.players.filter(q=>q.gen?.includes(G.song.g)).map(q=>q.name)}:null,winners:ph==='bingo'?G.winners.map(x=>P(x).name):[]};
+    song:rev?{t:G.song.t,a:G.song.a,y:G.song.y,al:G.song.al||'',g:GENRES[G.song.g]||'',fans:G.players.filter(q=>q.gen?.includes(G.song.g)).map(q=>q.name)}:null,winners:ph==='bingo'?G.winners.map(x=>P(x).name):[],block:blockers().map(x=>P(x).name)};
   if(ph==='reveal'&&!auto(G.cat)){const gs=groups();v.vote=gs.find(g=>g.vote)?{who:P(G.dj).name,what:G.ans[G.dj].v,n:tally(),mine:G.votes[id]}:null;
     if(dj)v.groups=gs.map(g=>({k:g.k,v:G.cat==='sing'?P(g.ids[0]).name:g.v,names:g.ids.map(x=>P(x).name),vote:g.vote,lock:g.lock,val:G.val[g.k]??null}))}
-  if(ph==='play'&&(G.cat==='tit'||G.cat==='art'))v.list=G.list||null;
+  if(ph==='play'&&G.list)v.list=G.list;
   if(ph==='play'&&G.audio==='none'){const s=G.song;v.clue=G.cat==='art'?`«${s.t}»`:G.cat==='tit'?`es de ${s.a} y salió en ${s.y}`:`«${s.t}», de ${s.a}`}
   if(ph==='play'&&G.audio!=='none'&&!G.song.url&&dj)v.peek=G.peek?{t:G.song.t,a:G.song.a}:true;
-  if(p)v.me={id,best:best(p),gen:p.gen||[],pts:p.pts||0,gain:p.gain||0,streak:p.streak||0,place:table().indexOf(id)+1,name:p.name,dj:id===G.dj,board:p.board,marks:p.marks,done:!!G.ans[id]?.done,say:G.ans[id]?.v||'',ok:rev&&G.hits.includes(id),pend:G.pend.includes(id),can:G.pend.includes(id)?free(p):[],win:G.winners.includes(id),line:ph==='bingo'?LINES.filter(l=>l.filter(i=>p.marks.includes(i)).length>=G.opt.need).flat().filter(i=>p.marks.includes(i)):[],out:id===G.peek};
+  if(p)v.me={id,best:best(p),gen:p.gen||[],pts:p.pts||0,gain:p.gain||0,streak:p.streak||0,place:table().indexOf(id)+1,name:p.name,dj:id===G.dj,board:p.board,marks:p.marks,done:!!G.ans[id]?.done,say:G.ans[id]?.v||'',ok:rev&&G.hits.includes(id),pend:G.pend.includes(id),can:G.pend.includes(id)?free(p):[],owe:p.owe?.length||0,deal:p.deal||[],win:G.winners.includes(id),line:ph==='bingo'?LINES.filter(l=>l.filter(i=>p.marks.includes(i)).length>=G.opt.need).flat().filter(i=>p.marks.includes(i)):[],out:id===G.peek};
   return v;
 }
 function push(){
-  if(!G)return;if(P(G.djw)?.on)G.dj=G.djw;else if(!P(G.dj)?.on)G.dj=(online().find(p=>!p.bot)||{}).id??G.dj;
+  if(!G)return;sync();G.players.forEach(p=>{if(!p.deal)deal(p)});if(P(G.djw)?.on)G.dj=G.djw;else if(!P(G.dj)?.on)G.dj=(online().find(p=>!p.bot)||{}).id??G.dj;
   if(!P(G.djw))G.djw=G.dj;if(G.ph0!==G.phase){G.ph0=G.phase;G.at=Date.now()}
   for(const id in conns)conns[id](view(id));drawTv(view('tv'));
   store.set('opt',G.opt);if(!G.demo)store.set('game',{...G,busy:false,at:Date.now()});
@@ -1737,7 +1754,7 @@ let showQr=false,netMsg='',tvKey='',tvBall=null,lastSpin=0,myLocal=false;
 const mini=p=>`<div class="mini" aria-hidden="true">${p.board.map((c,i)=>`<i class="${c}${p.marks.includes(i)?' x':''}"></i>`).join('')}</div>`;
 const sayTxt=(cat,s)=>cat==='dec'?(s<2000?'Los '+String(s).slice(2):'Los '+s):cat==='ref'?(s==='antes'?'Antes':'Después'):cat==='sing'?'¡Yo canto!':s;
 const title=v=>v.cat==='ref'?`¿Antes o después de ${v.refY}?`:CATS[v.cat].ti;
-const how=v=>v.cat==='ref'?`Di si la canción salió antes o después de ${v.refY}.`:CATS[v.cat].how;
+const how=v=>v.cat==='ano'?`Escribe en qué año salió. ${v.opt.tol?`Se vale fallar por ${v.opt.tol}.`:'Tiene que ser exacto.'}`:v.cat==='ref'?`Di si la canción salió antes o después de ${v.refY}.`:CATS[v.cat].how;
 const pill=v=>`<span class="pill ${v.cat}">${title(v)}</span>`;
 let pressing=0;const held={};
 const release=()=>{clearTimeout(pressing);pressing=0;for(const k in held){const f=held[k];delete held[k];f()}};
@@ -1747,15 +1764,16 @@ function keepFocus(el,html){const f=document.activeElement,id=el.contains(f)&&f.
   el.innerHTML=html;open.forEach(i=>$(i)&&($(i).open=true));if(id&&$(id)){const n=$(id);if(val!=null&&/INPUT|TEXTAREA/.test(n.tagName)&&n.type!=='checkbox')n.value=val;n.focus({preventScroll:true})}}
 const OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19.2 7.4"/></svg>',NO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></svg>';
 function valHtml(v,pre){return `<div class="val">${v.groups.length?v.groups.map((g,i)=>`<div class="${g.val===true?'yes':g.val===false?'nope':''}"><span><b>${esc(g.v)}</b><small>${v.cat==='sing'?'¿La siguió bien?':esc(g.names.join(', '))}</small></span>${g.vote?`<span class="tal"><small>Vota el grupo</small><b>${v.vote.n[0]} a ${v.vote.n[1]}</b></span>`:g.lock?`<span class="tal"><small>La app dice</small><b>${g.val?'Correcta':'Incorrecta'}</b></span>`:`<span class="yn"><button class="y" id="${pre}y${i}" data-val="1" data-k="${esc(g.k)}" aria-pressed="${g.val===true}" aria-label="Vale: ${esc(g.v)}">${OK}</button><button class="n" id="${pre}n${i}" data-val="0" data-k="${esc(g.k)}" aria-pressed="${g.val===false}" aria-label="No vale: ${esc(g.v)}">${NO}</button></span>`}</div>`).join(''):'<p>Nadie contestó.</p>'}</div>`}
-const forceHtml=(v,pre)=>v.demo?`<div style="text-align:left"><label for="${pre}force">Reto que quieres probar</label><select id="${pre}force" data-force><option value="">Al azar</option>${[...KEYS,'sing'].map(k=>`<option value="${k}" ${v.force===k?'selected':''}>${CATS[k].n}</option>`).join('')}</select></div>`:'';
+const forceHtml=(v,pre)=>v.demo?`<div style="text-align:left"><label for="${pre}force">Reto que quieres probar</label><select id="${pre}force" data-force><option value="">Al azar</option>${[...KEYS,'alb','sing'].map(k=>`<option value="${k}" ${v.force===k?'selected':''}>${CATS[k].n}</option>`).join('')}</select></div>`:'';
 function djHtml(v,pre){
+  const wait=v.block?.length?`Falta que elija${v.block.length>1?'n':''} casilla: ${esc(names(v.block))}`:'';
   const b=(a,t,x='')=>`<button class="go" id="${pre}${a}" data-dj="${a}" ${x}>${t}</button>`;
-  if(v.phase==='ready')return forceHtml(v,pre)+b('spin',v.busy?'Buscando canción…':'Girar la bola',v.busy?'disabled':'');
+  if(v.phase==='ready')return forceHtml(v,pre)+b('spin',wait||(v.busy?'Buscando canción…':'Girar la bola'),v.busy||wait?'disabled':'');
   if(v.phase==='play')return (v.peek?(v.peek===true?`<button class="fill art" id="${pre}peek" data-dj="peek">Ver qué canción poner</button><p class="soft">No hay audio automático: el DJ la pone en Spotify y no contesta esta ronda.</p>`:`<p><b>${esc(v.peek.t)}</b>, de ${esc(v.peek.a)}. <a target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(v.peek.t+' '+v.peek.a)}">Abrir en Spotify</a></p>${v.wait?`<button class="go" id="${pre}go" data-dj="go">Ya está sonando</button>`:''}`):'')+`<button class="ghost" id="${pre}close" data-dj="close">Cerrar respuestas ya</button>`;
   if(v.phase==='answers')return b('reveal','Revelar la canción');
   if(v.phase==='reveal'){const miss=v.groups?v.groups.filter(g=>!g.vote&&g.val==null).length:0;
     return (v.groups?valHtml(v,pre):'')+(auto(v.cat)?`<div class="yr"><label for="${pre}yr">Año de la canción (corrígelo si está mal)</label><input id="${pre}yr" type="number" inputmode="numeric" data-year value="${v.song.y}"></div>`:'')+b('ok',miss?`${miss===1?'Falta 1':'Faltan '+miss} por validar`:'Confirmar aciertos',miss?'disabled':'')}
-  if(v.phase==='mark')return b('next','Siguiente ronda');
+  if(v.phase==='mark')return b('next',wait||'Siguiente ronda',wait?'disabled':'');
   if(v.phase==='bingo')return b('again','Jugar otra con tableros nuevos');
   return '';
 }
@@ -1765,17 +1783,17 @@ function drawTv(v){
   const el=$('tv');v.net=netMsg;v.qr=showQr;v.artMsg=artMsg;v.arts=(G.opt.arts||[]).map(a=>a.n);const key=JSON.stringify({...v,left:0});if(key===tvKey)return;tvKey=key;
   if(v.phase==='lobby')return drawLobby(el,v);
   const c=v.cat,dj=v.players.find(p=>p.dj);let s='';
-  if(v.phase==='ready')s=v.round?`<h2>Ronda ${v.round+1}</h2><p>${dj?esc(dj.name)+' es DJ y gira la bola':''}</p>`:`<h2>¡Arrancamos!</h2>`;
+  if(v.phase==='ready')s=v.round?`<h2>Ronda ${v.round+1}</h2>${v.block.length?`<p class="warn">Falta que elija${v.block.length>1?'n':''} casilla: ${esc(names(v.block))}</p>`:''}<p>${dj?esc(dj.name)+' es DJ y gira la bola':''}</p>`:`<h2>¡Arrancamos!</h2>`;
   if(v.phase==='spin')s=`<h2>¿Qué reto saldrá?</h2>`;
   if(v.phase==='call')s=`<div class="chal ${c}"><h2>${title(v)}</h2><p>${how(v)}</p></div><p class="soft">Ahí viene la canción…</p>`;
   if(v.phase==='play')s=`<div class="chal ${c}"><h2>${title(v)}</h2><p>${how(v)}</p></div>${v.clue?`<p class="soft">Demo sin audio. Pista: ${esc(v.clue)}</p>`:''}${v.mute?'<button class="fill dec" id="unmute">Toca para activar el sonido</button>':''}${v.wait?'<p><b>El DJ está poniendo la canción…</b></p>':`<div class="time"><div class="bar ${c}"><i data-bar></i></div><b data-sec></b></div>`}<p>${v.players.filter(p=>p.done).length} de ${v.players.filter(p=>p.on).length} listos</p>`;
   if(v.phase==='answers')s=`${pill(v)}<h2>${c==='sing'?(v.players.some(p=>p.say)?'¡Que se escuche!':'Nadie se animó'):'Esto contestaron'}</h2><p>${c==='sing'?'La música paró: siga cada quien donde se quedó.':'¿Quién le habrá atinado?'}</p>`;
-  if(['reveal','mark'].includes(v.phase))s=`${pill(v)}<h2>${v.phase==='mark'?cheer(v):esc(v.song.t)}</h2><p>${v.phase==='mark'?`<b>${esc(v.song.t)}</b>, `:''}${esc(v.song.a)}, ${v.song.y}</p>${v.song.g?`<p class="soft">${esc(v.song.g)}${v.song.fans.length?', del gusto de '+esc(names(v.song.fans)):''}</p>`:''}<p class="soft">${v.phase==='mark'?(v.players.some(p=>p.pend)?'Elijan qué casilla tachar en su celular':'Listos para la que sigue'):v.vote?`El grupo decide si vale «${esc(v.vote.what)}» de ${esc(v.vote.who)}`:auto(c)?'':'El DJ está validando'}</p>`;
+  if(['reveal','mark'].includes(v.phase))s=`${pill(v)}<h2>${v.phase==='mark'?cheer(v):esc(v.song.t)}</h2>${v.phase==='mark'&&v.block.length?`<p class="warn">Falta que elija${v.block.length>1?'n':''} casilla: ${esc(names(v.block))}</p>`:''}<p>${v.phase==='mark'?`<b>${esc(v.song.t)}</b>, `:''}${esc(v.song.a)}, ${v.song.y}</p>${v.song.al?`<p>Álbum: <b>${esc(v.song.al)}</b></p>`:''}${v.song.g?`<p class="soft">${esc(v.song.g)}${v.song.fans.length?', del gusto de '+esc(names(v.song.fans)):''}</p>`:''}<p class="soft">${v.phase==='mark'?(v.block.length?'':'Listos para la que sigue'):v.vote?`El grupo decide si vale «${esc(v.vote.what)}» de ${esc(v.vote.who)}`:auto(c)?'':'El DJ está validando'}</p>`;
   if(v.phase==='bingo')s=`<h2 style="font-size:clamp(64px,11vw,130px)">¡Bingo!</h2><p style="font-size:26px"><b>${esc(v.winners.join(' y '))}</b></p>`;
   keepFocus(el,`<div class="head"><b>Tararola</b><span class="soft">${v.demo?'Demo':'Sala '+v.code} · gana con ${v.opt.need} en línea</span><span class="hb">${v.demo?'':`<button class="line ref" id="inv" aria-pressed="${showQr}">${showQr?'Ocultar QR':'Invitar'}</button>`}${v.phase==='ready'?'<button class="line dec" id="sets">Ajustes</button>':''}</span></div>${v.net?`<p class="warn">${esc(v.net)}</p>`:''}
   <div class="tvgrid"><div class="stage"><div id="ballBox" style="display:contents"></div>${s}</div>
   <div style="display:grid;gap:16px">${showQr&&!v.demo?`<div class="invite"><div class="qr">${qrSvg(location.origin+location.pathname+'#'+v.code)}</div><div><div class="big" style="font-size:44px">${v.code}</div><p>${esc((location.host+location.pathname).replace(/\/$/,''))}</p></div></div>`:''}${['mark','bingo'].includes(v.phase)?board(v):`<div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}${p.ok&&v.phase!=='bingo'?' ok '+c:''}${p.best===v.opt.need-1&&v.phase!=='bingo'?' near':''}">${mini(p)}<div>${p.say&&v.phase!=='bingo'?`<span class="say">${esc(sayTxt(c,p.say))}</span>`:''}<strong>${esc(p.name)}</strong><small>${[p.dj&&'DJ',!p.on&&'desconectado',v.phase==='play'?(p.done?'listo':'pensando…'):p.pend?'eligiendo casilla':(p.best===v.opt.need-1&&v.phase!=='bingo'?'¡le falta 1!':`${p.best} de ${v.opt.need}`),p.wins&&(p.wins===1?'1 bingo ganado':p.wins+' bingos ganados')].filter(Boolean).join(' · ')}</small></div></div>`).join('')}</div>`}
-  ${myLocal&&v.players.find(p=>p.dj)?.id===store.get('pid')&&innerWidth>820?'':`<details id="ctl"><summary>Mostrar controles del DJ aquí</summary><div class="ask plain">${djHtml(v,'tv')||'<p>Espera un momento…</p>'}</div></details>`}${v.demo?'':`<details id="mng"><summary>Jugadores: cambiar DJ o sacar</summary><div class="ask plain">${v.players.map(p=>`<div class="mg"><strong>${esc(p.name)}${p.dj?' (DJ)':''}</strong>${p.dj?'':`<button class="line tit" data-mkdj="${esc(p.id)}">Hacer DJ</button>`}<button class="line ano" data-kick="${esc(p.id)}">Sacar</button></div>`).join('')}</div></details>`}</div></div>`);
+  ${myLocal&&v.players.find(p=>p.dj)?.id===store.get('pid')&&innerWidth>820?'':`<details id="ctl"><summary>Mostrar controles del DJ aquí</summary><div class="ask plain">${djHtml(v,'tv')||'<p>Espera un momento…</p>'}</div></details>`}${v.demo?'':`<details id="mng"><summary>Jugadores: cambiar DJ o sacar</summary><div class="ask plain">${v.players.map(p=>`<div class="mg"><strong>${esc(p.name)}${p.dj?' (DJ)':''}</strong>${p.dj?'':`<button class="line tit" data-mkdj="${esc(p.id)}">Hacer DJ</button>`}${p.pend&&p.on?`<button class="line dec" data-later="${esc(p.id)}">Elige después</button>`:''}<button class="line ano" data-kick="${esc(p.id)}">Sacar</button></div>`).join('')}</div></details>`}</div></div>`);
   if(!tvBall||!balls.has(tvBall)&&!tvBall.cv){const cv=document.createElement('canvas');tvBall=new Ball(cv)}
   $('ballBox').append(tvBall.cv);tvBall.cv.style.setProperty('--glow',c&&['call','play','answers','reveal','mark'].includes(v.phase)?CATS[c].hex:'#fff');balls.add(tvBall);
   if(v.phase==='spin'&&lastSpin!==v.round){lastSpin=v.round;tvBall.spin(c)}
@@ -1788,19 +1806,22 @@ function drawLobby(el,v){
   const o=G.opt,url=location.origin+location.pathname+'#'+v.code,sel=(id,val,a)=>`<select id="${id}">${a.map(([x,t])=>`<option value="${x}" ${String(x)===String(val)?'selected':''}>${t}</option>`).join('')}</select>`;
   keepFocus(el,`${v.net?`<p class="warn">${esc(v.net)}</p>`:''}<div class="tvgrid"><div class="lobby" style="text-align:center">
   ${v.demo?'<h2 style="font-size:44px">Demo</h2><p>Tú eres DJ y también juegas.</p>'+forceHtml(v,'lob'):`<p>Escanea para entrar</p><div class="qr">${qrSvg(url)}</div><div class="big code">${v.code}</div><div class="share"><p>¿Sin cámara? Entra a <b>${esc((location.host+location.pathname).replace(/\/$/,''))}</b> y escribe el código.</p><button class="line ref" id="copy" data-url="${esc(url)}">Copiar enlace de la sala</button></div><p class="soft">Todos en el mismo wifi de preferencia. Quien entre primero es DJ. Cada quien elige hasta tres géneros en su celular.</p>`}
-  <button class="go" id="start" ${v.players.length&&!v.busy?'':'disabled'}>${v.busy?'Buscando canción…':v.players.length?(v.round?'Seguir jugando':`Empezar con ${v.players.length}`):'Esperando jugadores…'}</button></div>
+  <button class="go" id="start" ${v.players.length&&!v.busy&&!v.block.length?'':'disabled'}>${v.block.length?`Falta que elija${v.block.length>1?'n':''}: ${esc(names(v.block))}`:v.busy?'Buscando canción…':v.players.length?(v.round?'Seguir jugando':`Empezar con ${v.players.length}`):'Esperando jugadores…'}</button></div>
   <div style="display:grid;gap:16px"><div class="players">${v.players.map(p=>`<div class="pl${p.on?'':' off'}">${mini(p)}<div><strong>${esc(p.name)}</strong><small>${[p.dj&&'DJ',...p.gen].filter(Boolean).map(esc).join(' · ')||'sin géneros elegidos'}</small>${v.demo?'':`<div class="mini2">${p.dj?'':`<button class="line tit" data-mkdj="${esc(p.id)}">Hacer DJ</button>`}<button class="line ano" data-kick="${esc(p.id)}">Sacar</button></div>`}</div></div>`).join('')}</div>
   <div class="set"><div class="two"><div><label for="oLang">Canciones</label>${sel('oLang',o.lang,[['todas','Todas'],['e','En español'],['i','En inglés']])}</div><div><label for="oFrom">Desde</label>${sel('oFrom',o.from,DECS.map(d=>[d,d]))}</div>
   <div><label for="oSecs">Tiempo</label>${sel('oSecs',o.secs,[[15,'15 s'],[25,'25 s'],[40,'40 s']])}</div><div><label for="oNeed">Partida</label>${sel('oNeed',o.need,[[5,'5 en línea'],[4,'Rápida: 4'],[3,'Exprés: 3']]).replace('<select',G.players.some(p=>p.marks.length)?'<select disabled':'<select')}</div></div>
+  <div><label for="oTol">Margen para adivinar el año</label>${sel('oTol',o.tol??2,[[0,'Año exacto'],[1,'± 1 año'],[2,'± 2 años (original)'],[3,'± 3 años'],[5,'± 5 años']])}</div>
+  <label class="chk"><input type="checkbox" id="oAlb" ${o.alb!==false?'checked':''}>Reto comodín «Adivina el álbum»</label>
   <label class="chk"><input type="checkbox" id="oSing" ${o.sing?'checked':''}>Reto sorpresa «¡A cantar!»</label>
   ${v.audio==='none'?'':`<div><label for="artIn">¿Falta alguien? Agrega un artista</label><div class="join" style="margin-bottom:10px"><input id="artIn" maxlength="40" autocomplete="off" placeholder="Nombre del artista" style="text-transform:none;letter-spacing:0;font-weight:600"><button class="fill tit" id="artAdd">Agregar</button></div><div class="arts">${(o.arts||[]).map((a,i)=>`<button class="line art" data-rmart="${i}" aria-label="Quitar ${esc(a.n)}">${esc(a.n)} ✕</button>`).join('')}</div>${artMsg?`<p class="soft" style="margin-top:8px">${esc(artMsg)}</p>`:''}</div>`}
-  <details id="ex"><summary>Agregar mis canciones +</summary><label for="oExtra" class="soft">Una por línea: título | artista | año</label><textarea id="oExtra" rows="5" placeholder="Título | Artista | 2024">${esc(o.extra)}</textarea></details>
+  <details id="ex"><summary>Agregar mis canciones +</summary><label for="oExtra" class="soft">Una por línea: título | artista | año | álbum (opcional)</label><textarea id="oExtra" rows="5" placeholder="Título | Artista | 2024">${esc(o.extra)}</textarea></details>
   <p class="soft" id="cnt">${pool().length} canciones disponibles</p></div></div></div>`);
 }
 let barEnd=0;
 setInterval(()=>{document.querySelectorAll('[data-bar]').forEach(b=>{if(!b.offsetParent)return;const l=Math.max(0,(b.closest('#ph')?phEnd:barEnd)-Date.now());b.style.width=Math.min(100,l/10/(secs||25))+'%';b.closest('.time').lastChild.textContent=Math.ceil(l/1000)})},200);
 
 /* ---------- Celular ---------- */
+let pendNow=false,pickAt=0;setInterval(()=>{if(pendNow)navigator.vibrate?.([120,90,120])},6000);
 let phBall=null,phSpin=0,phKey='',phEnd=0,secs=25,draft='',draftR=0;
 function drawPh(v){
   if(pressing){const t=Date.now();held.ph=()=>{if(v.left)v.left=Math.max(0,v.left-(Date.now()-t));drawPh(v)};return}
@@ -1819,14 +1840,17 @@ function drawPh(v){
     else if(c==='dec')a+=`<div class="opts">${DECS.map(d=>`<button data-a="${d}" aria-pressed="${draft==d}">${d<2000?String(d).slice(2)+'s':d+'s'}</button>`).join('')}</div>`;
     else if(c==='ref')a+=`<div class="opts o2"><button data-a="antes" aria-pressed="${draft==='antes'}">Antes</button><button data-a="despues" aria-pressed="${draft==='despues'}">Después</button></div>`;
     else if(c==='sing')a+=`<div class="opts o2"><button data-a="canto" aria-pressed="${draft==='canto'}">¡Yo canto!</button><button data-a="" aria-pressed="${m.done&&!draft}">Paso</button></div>`;
-    else a+=`<form id="af" style="display:grid;gap:10px"><input id="ai" ${v.list?`placeholder="${c==='tit'?'Busca la canción':'Busca al artista'}" maxlength="60"`:c==='ano'?'type="text" inputmode="numeric" maxlength="4" placeholder="1998"':'maxlength="60"'} autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Tu respuesta" value="${esc(draft)}">${v.list?'<div class="sug" id="sug" role="listbox" aria-label="Respuestas posibles"></div>':''}<button ${v.list?'id="free" hidden':''}>${m.done&&!v.list?'Listo. Puedes cambiarla':'Enviar'}</button></form>`}
+    else a+=`<form id="af" style="display:grid;gap:10px"><input id="ai" ${v.list?`placeholder="${{tit:'Busca la canción',art:'Busca al artista',alb:'Busca el álbum'}[c]}" maxlength="120"`:c==='ano'?'type="text" inputmode="numeric" maxlength="4" placeholder="1998"':'maxlength="60"'} autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Tu respuesta" value="${esc(draft)}">${v.list?'<div class="sug" id="sug" role="listbox" aria-label="Respuestas posibles"></div>':''}<button ${v.list?'id="free" hidden':''}>${m.done&&!v.list?'Listo. Puedes cambiarla':'Enviar'}</button></form>`}
   if(v.phase==='answers')a=`<h2>${c==='sing'?(m.say?'¡Te toca cantar!':'Oídos listos'):'¡Tiempo!'}</h2><p>${c==='sing'?(m.say?'Síguele donde se quedó.':'A ver quién se la sabe.'):m.say?`Pusiste: <b>${esc(sayTxt(c,m.say))}</b>`:'No alcanzaste a contestar.'}</p>`;
-  if(['lobby','ready'].includes(v.phase)&&m.gen)gh=(v.phase==='ready'?'<details id="gd"><summary>Cambiar mis géneros</summary>':'<div>')+`<p style="margin-bottom:8px"><b>Tus géneros</b> <span class="soft">elige hasta tres</span></p>${[['En español',0,ES_GEN],['En inglés y más',ES_GEN,99]].map(([h,x,y])=>`<p class="soft" style="margin:12px 0 8px">${h}</p><div class="gens">${Object.entries(GENRES).slice(x,y).map(([k,n],i)=>`<button class="${['ano','dec','ref','art','tit'][i%5]}" data-gen="${k}" aria-pressed="${m.gen.includes(k)}">${esc(n)}</button>`).join('')}</div>`).join('')}`+(v.phase==='ready'?'</details>':'</div>');
+  const chips=ks=>ks.map((k,i)=>`<button class="${['ano','dec','ref','art','tit'][i%5]}" data-gen="${k}" aria-pressed="${m.gen.includes(k)}">${esc(GENRES[k])}</button>`).join('');
+  if(['lobby','ready'].includes(v.phase)&&m.gen)gh=(v.phase==='ready'?'<details id="gd"><summary>Cambiar mis géneros</summary>':'<div>')+`<p style="margin-bottom:8px"><b>Tus géneros</b> <span class="soft">elige hasta tres</span></p><div class="gens">${chips([...new Set([...m.deal,...m.gen])])}</div><button class="line ref" data-deal style="width:100%;margin-top:10px">Ver otras opciones</button><details id="allg"><summary>Ver los ${Object.keys(GENRES).length} géneros</summary>${[['En español',0,ES_GEN],['En inglés y más',ES_GEN,99]].map(([h,x,y])=>`<p class="soft" style="margin:12px 0 8px">${h}</p><div class="gens">${chips(Object.keys(GENRES).slice(x,y))}</div>`).join('')}</details>`+(v.phase==='ready'?'</details>':'</div>');
   const canVote=v.vote&&!m.dj;
-  if(v.phase==='reveal')a=`<h2>${esc(v.song.t)}</h2><p>${esc(v.song.a)}, ${v.song.y}</p>${canVote?`<p>¿Le valemos «${esc(sayTxt(c,v.vote.what))}» a ${esc(v.vote.who)}?</p><div class="opts o2"><button class="vt tit" data-vote="1" aria-pressed="${v.vote.mine===true}">Sí vale</button><button class="vt ano" data-vote="0" aria-pressed="${v.vote.mine===false}">No vale</button></div>`:auto(c)?`<p><b>${m.ok?'¡Le atinaste!':'Esta vez no.'}</b></p>`:m.dj?'':'<p>El DJ está validando…</p>'}`;
+  if(v.phase==='reveal')a=`<h2>${esc(v.song.t)}</h2><p>${esc(v.song.a)}, ${v.song.y}${v.song.al?`<br>Álbum: <b>${esc(v.song.al)}</b>`:''}</p>${canVote?`<p>¿Le valemos «${esc(sayTxt(c,v.vote.what))}» a ${esc(v.vote.who)}?</p><div class="opts o2"><button class="vt tit" data-vote="1" aria-pressed="${v.vote.mine===true}">Sí vale</button><button class="vt ano" data-vote="0" aria-pressed="${v.vote.mine===false}">No vale</button></div>`:auto(c)?`<p><b>${m.ok?'¡Le atinaste!':'Esta vez no.'}</b></p>`:m.dj?'':'<p>El DJ está validando…</p>'}`;
   if(v.phase==='mark')a=m.pend?`<h2>¡Acertaste!</h2><p>Toca la casilla que quieres tachar.</p>`:`<h2>${m.ok?'¡Bien ahí!':'A la próxima'}</h2><p>${esc(v.song.t)}, de ${esc(v.song.a)}, ${v.song.y}</p>`;
   if(v.phase==='mark'&&m.place)a+=`<div class="got"><b>${m.gain?'+'+fmt(m.gain):'+0'}</b><span>${fmt(m.pts)} puntos, vas en ${m.place}.º lugar${m.streak>1?`. ¡Racha de ${m.streak}!`:''}</span></div>`;
   if(v.phase==='bingo'){a=`<h2>${m.win?'¡Bingo! Ganaste':'¡Bingo!'}</h2><p>${m.win?'Presume, te lo ganaste.':'Ganó '+esc(v.winners.join(' y '))+'.'}</p>`;if(m.win)confetti()}
+  if(m.pend&&v.phase!=='mark')a=`<h2>Te falta una casilla</h2><p>La ganaste antes. Tócala en tu tablero para que siga el juego.</p>`+(m.dj?a:'');
+  if(m.owe&&!m.pend)a+='<p><b>Tienes una casilla pendiente: la eliges al terminar la ronda.</b></p>';
   if(['answers','reveal','mark'].includes(v.phase))a=`<div>${pill(v)}</div>`+a;
   if(m.dj)a+=djHtml(v,'ph');
   a+=gh;
@@ -1835,7 +1859,7 @@ function drawPh(v){
   if(v.phase==='spin'){phBall??=new Ball(document.createElement('canvas'));$('pball').append(phBall.cv);balls.add(phBall);if(phSpin!==v.round){phSpin=v.round;phBall.spin(c)}}
   sugList=v.phase==='play'?v.list||null:null;if(sugList&&$('sug')){fillSug(newPhase?'':sugQ);$('sug').scrollTop=newPhase?0:sugTop}
   if(v.phase==='play'&&newPhase&&!v.list&&$('ai'))$('ai').focus({preventScroll:true});
-  if(m.pend&&newPhase)navigator.vibrate?.(120);
+  if(m.pend&&!pendNow){navigator.vibrate?.(150);el.querySelector('.board').scrollIntoView({block:'center'});pickAt=Date.now()+350}pendNow=m.pend;
 }
 /* Lista con buscador: filtra mientras escribes; si nada coincide, puedes mandar tu texto */
 let sugList=null,sugTop=0,sugQ='';
@@ -1874,17 +1898,19 @@ $('game').addEventListener('click',e=>{
   if(d.val!=null)act({a:'val',k:d.k,v:d.val==='1'});
   if(d.a!=null){draft=d.a;send({t:'ans',v:draft,done:true});b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   if(d.pick!=null){draft=d.pick;sugTop=$('sug').scrollTop;$('ai').value=draft;$('ai').blur();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));$('free').hidden=true;send({t:'ans',v:draft,done:true})}
-  if(d.gen){let g=[...$('ph').querySelectorAll('[data-gen][aria-pressed=true]')].map(x=>x.dataset.gen);const mem=(store.get('gen')||[]).filter(x=>g.includes(x));g=[...mem,...g.filter(x=>!mem.includes(x))];g=g.includes(d.gen)?g.filter(x=>x!==d.gen):[...g,d.gen].slice(-3);store.set('gen',g);send({t:'gen',g})}
-  if(d.cell!=null)send({t:'mark',i:+d.cell});
+  if(d.gen){let g=[...new Set([...$('ph').querySelectorAll('[data-gen][aria-pressed=true]')].map(x=>x.dataset.gen))];const mem=(store.get('gen')||[]).filter(x=>g.includes(x));g=[...mem,...g.filter(x=>!mem.includes(x))];g=g.includes(d.gen)?g.filter(x=>x!==d.gen):[...g,d.gen].slice(-3);store.set('gen',g);send({t:'gen',g})}
+  if(d.cell!=null&&Date.now()>=pickAt)send({t:'mark',i:+d.cell});
   if(d.vote!=null)send({t:'vote',v:d.vote==='1'});
   if(b.id==='copy'){const t=x=>{b.textContent=x;setTimeout(()=>{if(b.isConnected)b.textContent='Copiar enlace de la sala'},2500)};(navigator.clipboard?.writeText(d.url)||Promise.reject()).then(()=>t('¡Copiado! Pégalo en WhatsApp'),()=>t('No se pudo copiar'))}
   if(b.id==='inv'){showQr=!showQr;push()}
   if(b.id==='sets'&&G.phase==='ready'){showQr=false;G.phase='lobby';push()}
   if(b.id==='artAdd')addArtist();
-  if(d.rmart){G.opt.arts.splice(+d.rmart,1);artMsg='';ahead=null;push()}
+  if(d.rmart){G.opt.arts.splice(+d.rmart,1);artMsg='';dropAhead();push()}
   if(b.id==='start'){unlock();awake();spin()}
   if(b.id==='unmute'){G.mute=false;player.play().catch(()=>{});push()}
   if(d.mkdj){G.dj=G.djw=d.mkdj;push()}
+  if(d.later&&P(d.later)){P(d.later).later=true;sync();if(G.winners.length&&!blockers().length)bingo();else push()}
+  if(d.deal!=null){send({t:'deal'})}
   if(d.kick){removePlayer(d.kick)}
 });
 $('game').addEventListener('keydown',e=>{if(e.target.id==='artIn'&&e.key==='Enter')addArtist()});
@@ -1893,9 +1919,9 @@ $('game').addEventListener('input',e=>{if(e.target.id==='ai'){draft=e.target.val
 $('game').addEventListener('submit',e=>{if(e.target.id==='af'){e.preventDefault();draft=$('ai').value;$('ai').blur();send({t:'ans',v:draft,done:!!draft.trim()})}});
 $('game').addEventListener('change',e=>{const t=e.target;
   if('year'in t.dataset){$('ph').contains(t)?send({t:'dj',a:'year',v:t.value}):djDo.year({v:t.value})}
-  if('force'in t.dataset){G.force=t.value;push()}
-  const o=G?.opt,m={oLang:['lang',String],oFrom:['from',Number],oSecs:['secs',Number],oNeed:['need',Number]}[t.id];
-  if(m){o[m[0]]=m[1](t.value);tvKey='';ahead=null;push()}if(t.id==='oSing'){o.sing=t.checked;push()}});
+  if('force'in t.dataset){dropAhead();G.force=t.value;push()}
+  const o=G?.opt,m={oLang:['lang',String],oFrom:['from',Number],oSecs:['secs',Number],oNeed:['need',Number],oTol:['tol',Number]}[t.id];
+  if(m){o[m[0]]=m[1](t.value);tvKey='';dropAhead();push()}if(t.id==='oSing'||t.id==='oAlb'){o[t.id==='oSing'?'sing':'alb']=t.checked;dropAhead();push()}});
 $('bNew').onclick=()=>{if(!HOSTED)return note('Para conectar varios celulares, el juego tiene que estar publicado en su propia dirección web. Aquí puedes probar la demo.');
   unlock();awake();const L='ABCDEFGHJKLMNPQRSTUVWXYZ';G=newGame(Array.from({length:4},()=>L[rnd(L.length)]).join(''),false);hostStart()};
 function localForm(){$('ph').innerHTML='<form id="nf2" class="ask plain"><h2>¿También juegas en este aparato?</h2><div><label for="nm2">Tu nombre de batalla</label><input id="nm2" maxlength="18" autocomplete="off"></div><button class="go">Entrar a jugar</button></form>';phKey='';
