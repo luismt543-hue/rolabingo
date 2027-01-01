@@ -1503,12 +1503,14 @@ const pv=store.get('pv')||{};
 async function findPreview(s){const k=norm(s.t+s.a);if(pv[k])return pv[k];const u=await searchPreview(s);if(u){pv[k]=u;store.set('pv',pv)}return u}
 async function searchPreview(s){
   const first=norm(s.a.split(/ y | & |,| feat/i)[0]),title=norm(s.t.replace(/\(.*?\)/g,''));
+  let err=null;
   for(const c of ['MX','US']){
-    const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&country='+c+'&term='+encodeURIComponent(title+' '+first));
+    let d;try{d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&country='+c+'&term='+encodeURIComponent(title+' '+first))}catch(e){err=e;continue}
     const m=(d.results||[]).filter(r=>r.previewUrl&&norm(r.artistName).includes(first)&&norm(r.trackName).includes(title)&&!/karaoke|tribute/i.test(r.artistName+r.trackName));
     const best=m.find(r=>!/live|en vivo|remix|version|versión/i.test(r.trackName))||m[0];
     if(best)return best.previewUrl;
   }
+  if(err)throw err;
   return null;
 }
 
@@ -1576,7 +1578,7 @@ async function addArtist(){
 async function nextSong(){
   const g=nextGen();if(G.audio==='none')return takeSong(g);
   if(G.audio==='manual'){const s=takeSong(g);try{s.url=s.url||await findPreview(s)}catch{}if(s.url){G.audio='preview';G.fails=0}return s}
-  for(let i=0;i<6;i++){const s=takeSong(g);try{s.url=s.url||await findPreview(s);if(s.url){G.fails=0;return s}}catch{await new Promise(f=>setTimeout(f,1500*(G.fails+1)));if(++G.fails>=3){G.audio='manual';return s}}}
+  for(let i=0;i<6;i++){const s=takeSong(g);try{s.url=s.url||await findPreview(s);if(s.url){G.fails=0;return s}}catch{await new Promise(f=>setTimeout(f,1500*(G.fails+1)));if(++G.fails>=5){G.audio='manual';return s}}}
   G.audio='manual';return takeSong(g);
 }
 /* Sorteo parejo: los cinco colores salen una vez cada cinco giros, en orden al azar y sin repetir seguido.
